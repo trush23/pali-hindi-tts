@@ -102,6 +102,21 @@ Voice availability (verified on model cards, 2026-12-17):
 
 - **SYSPIN** is the most useful find: 11 languages with male and female VITS voices each, including Bhojpuri, Magahi, Maithili, Chhattisgarhi and Kannada. They load with `coqui-tts` and are small enough for a Mac CPU [U]. Note that the repo swaps the Telugu M/F labels [V].
 - **Awadhi** has only MMS (non-commercial, single voice).
+
+**Training data per voice** (data size is a confound in the listening test; record it next to each arm):
+
+| Model | Hindi | Kannada | Sanskrit | Maithili | Bhojpuri | Magahi | Chhattisgarhi | Awadhi |
+|---|---|---|---|---|---|---|---|---|
+| SYSPIN corpus, human-checked h, M / F [V] | 55.0 / 54.9 | 49.3 / 52.4 | – | 55.8 / 59.7 | 48.0 / 49.1 | 54.7 / 51.4 | 49.8 / 54.8 | – |
+| Indic Parler-TTS, total h (all speakers) [V] | 107.0 | 125.0 | 19.9 | not listed | – | – | 80.1 | – |
+| MMS-TTS (one Bible-reading speaker) | ~32 h average per language (sd 19) across MMS-lab; per-language figure not published [V/U] | | | | | | | |
+
+- SYSPIN also has 3–14 h per speaker of non-human-checked data [V]. The released VITS checkpoints are said to be trained on "SySpin data", but the exact hours used are not stated [U].
+- The SYSPIN voices are **not** small (about 50 h per speaker). Indic Parler's Sanskrit (19.9 h) is the smallest set among the main candidates.
+- MMS is a single-speaker model trained on read New Testament audio, so expect liturgical prosody.
+
+**Which project did the owner remember?** I am not certain. The best fit for "all those languages" is **Meta MMS-TTS**, the only one that covers all five eastern languages including Awadhi. Its data is ~32 h per language on average, with one speaker and Bible readings, which is small for a VITS voice. **SYSPIN** covers four of the five but has ~50 h per voice. **DhVaani** covers four but is a cloning model.
+
 - **VAANI** (IISc/ARTPARK) is a CC-BY-4.0 speech dataset: 31,278 h recorded, 2,122 h transcribed, 105 languages [V]. It is useful for fine-tuning later. No TTS models are released from it.
 
 ## 3. Text sources
