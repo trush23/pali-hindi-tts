@@ -88,10 +88,12 @@ Also: punctuation `.` → `।`; strip SuttaCentral’s `—`, curly quotes and 
 | Source | Content | License | Notes |
 |---|---|---|---|
 | **SuttaCentral `bilara-data`** (branch `published`) | Mahāsaṅgīti Pali root, IAST, 5,764 sutta root files; translations in 33 language folders [V] | Translations CC0 (`LICENSE.md`) [V]; root text: SC says public domain [U, re-verify on suttacentral.net/licensing] | Segment IDs (`mn1:1.2`) align root ↔ translation ↔ HTML [V] |
-| **Hindi in bilara-data** | `translation/hi/trush/sutta/mn/`: MN 1, 2, 3, 4, 9, 10, 118 (1,375 segments). Gujarati: 9 MN suttas [V] | CC0. The statement asking that it not be used for AI is SuttaCentral's standard policy text, which makes an exception for accessibility; TTS is accessibility use [confirmed by translator] | Translated by the project owner (trush23). Cleared for this app. |
+| **Hindi in bilara-data** | `translation/hi/trush/sutta/mn/`: MN 1, 2, 3, 4, 9, 10, 118 as of 2026-12-17 (1,375 segments); **growing**, as translation is ongoing. Gujarati: 9 MN suttas [V] | CC0. The statement asking that it not be used for AI is SuttaCentral's standard policy text, which makes an exception for accessibility; TTS is accessibility use [confirmed by translator] | Translated by the project owner (trush23). Cleared for this app. |
 | **VRI / tipitaka.org** (`VipassanaTech/tipitaka-xml`) | Chaṭṭha Saṅgāyana; Devanagari master + `romn` and other scripts, XML [V] | No license file; README: "freely available for **non-commercial** use", attribute VRI [V] | Not segment-aligned with any Hindi; Hindi PDFs (Suttasaar, Dhammapada, AN vol 1) on tipitaka.org/hindi-docs, no license stated [V] |
 | **Dhamma Society (World Tipiṭaka, Roman script)** | Full Tipiṭaka, Roman | Terms not found [U] | Lower priority |
 | **Rahul Sankrityayan** (d. 14 Apr 1963) Hindi MN etc. | Hindi translations | **Public domain in India from 1 Jan 2024** (life + 60) — listed on "2024 in Indian public domain" [V]. US/other status unclear [U]; co-translator or later-editor contributions may carry separate copyright [U] | Needs OCR (scans on archive.org / IGNCA) [U]; not segment-aligned → align with Pali using sentence alignment |
+
+**Corpus growth:** the Hindi set will keep growing. The pipeline must not hard-code sutta IDs. It should discover available suttas at run time by globbing `translation/hi/trush/**/*_translation-hi-trush.json` in a pulled `bilara-data` checkout (or reading `_publication.json`, entry `scpub60`). The set of playable suttas = Pali roots ∩ Hindi files found. Re-pull `bilara-data` (`git pull` on branch `published`) to pick up new translations; cache audio by segment content hash so edited segments re-synthesize and unchanged ones don't.
 
 ## 4. Speaker segmentation
 
