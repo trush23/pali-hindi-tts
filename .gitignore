@@ -47,3 +47,6 @@ output/
 *.mp3
 *.flac
 data/raw/
+
+# Listening test
+cache/

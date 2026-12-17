@@ -1,0 +1,12 @@
+# env: palitts-parler (python 3.11) — Indic Parler-TTS only
+# parler-tts pins transformers==4.46.1; install from git with Homebrew git on PATH.
+torch==2.5.1
+torchaudio==2.5.1
+transformers==4.46.1
+sentencepiece==0.2.0
+git+https://github.com/descriptinc/audiotools
+descript-audio-codec
+protobuf>=4
+git+https://github.com/huggingface/parler-tts.git
+aksharamukha==2.3
+soundfile

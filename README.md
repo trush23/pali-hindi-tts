@@ -20,4 +20,5 @@ Candidates to evaluate (not yet chosen):
 
 ## Status
 
-Scaffold only. Nothing implemented yet.
+- `docs/tts-survey.md`: survey of voices, texts and the test plan.
+- `listening_test/` + `notebooks/pali_voice_listening_test.ipynb`: blind MOS test of candidate voices for Pali (see [listening_test/README.md](listening_test/README.md)).
