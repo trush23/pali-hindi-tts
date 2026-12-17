@@ -11,11 +11,12 @@ Legend: **[V]** = verified on a primary source (model card, repo, paper) during 
 | Layer | Recommendation | Why |
 |---|---|---|
 | Pali text | SuttaCentral `bilara-data` root (Mahāsaṅgīti, IAST) | Segment-ID aligned with translations, 5,764 root files, clean JSON [V] |
-| Hindi text | Your own CC0 MN translations in `bilara-data` (7 suttas, same segment IDs) + Rahul Sankrityayan (public domain in India since 2024) for coverage | Segment alignment for free; see §3 |
+| Hindi text | Your own CC0 MN translations in `bilara-data` (7 suttas, same segment IDs; TTS is accessibility use, which SuttaCentral's AI policy permits) + Rahul Sankrityayan (public domain in India since 2024) for coverage | Segment alignment for free; see §3 |
 | Transliteration | `aksharamukha` `IASTPali → Devanagari` after normalizing `ṁ → ṃ` | Only combo that got ṁ→ं **and** ḷ→ळ right in my test (§2.2) [V] |
 | TTS v0 (prototype) | **AI4Bharat Indic Parler-TTS** (Apache-2.0, 0.9B) | Hindi + **Sanskrit** speakers, text-prompted voice control → per-character voices without cloning [V] |
 | TTS v1 (quality) | **Indic-Speak** (3.78B, 23 langs, 95 voices, Sanskrit preview, MLX port) or **IndicF5** (MIT, cloning, MLX port) | Better MOS / fixed named voices / runs on Apple Silicon via MLX [V] |
 | Baseline / fallback | IIT-M **Fastspeech2_HS** (CC-BY-4.0, Hindi + Sanskrit M/F, CPU-friendly) | The engine behind Bhashini; tiny, deterministic |
+| Comparison baseline | **SuttaCentral Voice** (AWS Polly; Aditi hi-IN for Hindi/Pali) | Existing production reference to beat (§2, §5) |
 | Speaker tagging | Rule-based quote state machine on **Pali** + LLM pass only for speaker naming; propagate labels to Hindi by segment ID | Pali quotes are balanced (3,316 open / 3,316 close in MN) [V] |
 
 ---
@@ -39,6 +40,12 @@ Legend: **[V]** = verified on a primary source (model card, repo, paper) during 
 Notes
 - AI4Bharat's own Parler-TTS and IndicF5 cards now say **Indic-Speak is recommended** over them [V].
 - MOS numbers are **not comparable across rows**: different raters, test sets and scales (NSS %, NORESQA-MOS, human MOS).
+
+### 1.1 Baseline: SuttaCentral Voice (SC-Voice)
+- SuttaCentral's own sutta reader (`sc-voice`), built on **AWS Polly** (commercial cloud TTS) [V].
+- Voices: **Aditi (hi-IN)** is the closest match for Pali ("full Hindi phonemes", but conversational cadence and wrong vowel lengths); Raveena (en-IN), Amy (en-GB, the default recitation voice), Russell (en-AU), Matthew (en-US) [V]. Aditi is a Polly *standard* (non-neural) voice [U].
+- Has a hand-curated pronunciation-fix workflow for Pali [V].
+- Use: render the same 20 test segments through SC-Voice / Polly Aditi and include them in the blind MOS comparison (§6). Any open model we pick should match or beat Aditi on Pali and Hindi.
 
 ## 2. Pali
 
@@ -81,7 +88,7 @@ Also: punctuation `.` → `।`; strip SuttaCentral’s `—`, curly quotes and 
 | Source | Content | License | Notes |
 |---|---|---|---|
 | **SuttaCentral `bilara-data`** (branch `published`) | Mahāsaṅgīti Pali root, IAST, 5,764 sutta root files; translations in 33 language folders [V] | Translations CC0 (`LICENSE.md`) [V]; root text: SC says public domain [U, re-verify on suttacentral.net/licensing] | Segment IDs (`mn1:1.2`) align root ↔ translation ↔ HTML [V] |
-| **Hindi in bilara-data** | `translation/hi/trush/sutta/mn/`: MN 1, 2, 3, 4, 9, 10, 118 (1,375 segments). Gujarati: 9 MN suttas [V] | CC0 + translator's request **not** to use it in AI training / AI-derived technologies [V] | This is your translation. Inference-only TTS is arguably not "training", but "AI-derived technologies" is broad; your call as author. |
+| **Hindi in bilara-data** | `translation/hi/trush/sutta/mn/`: MN 1, 2, 3, 4, 9, 10, 118 (1,375 segments). Gujarati: 9 MN suttas [V] | CC0. The statement asking that it not be used for AI is SuttaCentral's standard policy text, which makes an exception for accessibility; TTS is accessibility use [confirmed by translator] | Translated by the project owner (trush23). Cleared for this app. |
 | **VRI / tipitaka.org** (`VipassanaTech/tipitaka-xml`) | Chaṭṭha Saṅgāyana; Devanagari master + `romn` and other scripts, XML [V] | No license file; README: "freely available for **non-commercial** use", attribute VRI [V] | Not segment-aligned with any Hindi; Hindi PDFs (Suttasaar, Dhammapada, AN vol 1) on tipitaka.org/hindi-docs, no license stated [V] |
 | **Dhamma Society (World Tipiṭaka, Roman script)** | Full Tipiṭaka, Roman | Terms not found [U] | Lower priority |
 | **Rahul Sankrityayan** (d. 14 Apr 1963) Hindi MN etc. | Hindi translations | **Public domain in India from 1 Jan 2024** (life + 60) — listed on "2024 in Indian public domain" [V]. US/other status unclear [U]; co-translator or later-editor contributions may carry separate copyright [U] | Needs OCR (scans on archive.org / IGNCA) [U]; not segment-aligned → align with Pali using sentence alignment |
@@ -114,7 +121,7 @@ Pipeline:
 
 ## 6. Next steps (not done)
 1. Notebook: load MN 1 from bilara-data, transliterate, synthesize 20 segments with Parler (Sanskrit + Hindi voices) on the Mac; time it (RTF).
-2. Quick blind MOS (you, 1–5) Sanskrit-voice vs Hindi-voice for Pali.
+2. Quick blind MOS (you, 1–5): Parler Sanskrit voice vs Parler Hindi voice vs SC-Voice/Polly Aditi, for Pali and Hindi.
 3. Build the quote parser and evaluate on MN 1–10.
 
 ## Sources
