@@ -13,6 +13,7 @@ Legend: **[V]** = verified on a primary source (model card, repo, paper) during 
 | Pali text | SuttaCentral `bilara-data` root (Mahāsaṅgīti, IAST) | Segment-ID aligned with translations, 5,764 root files, clean JSON [V] |
 | Hindi text | Your own CC0 MN translations in `bilara-data` (7 suttas, same segment IDs; TTS is accessibility use, which SuttaCentral's AI policy permits) + Rahul Sankrityayan (public domain in India since 2024) for coverage | Segment alignment for free; see §3 |
 | Transliteration | `aksharamukha` `IASTPali → Devanagari` after normalizing `ṁ → ṃ` | Only combo that got ṁ→ं **and** ḷ→ळ right in my test (§2.2) [V] |
+| Pali voice candidates | Sanskrit, Kannada; test Maithili/Magahi/Bhojpuri/Chhattisgarhi via **SYSPIN VITS** (MIT) | Owner's empirical note and hypothesis (§2.4) |
 | TTS v0 (prototype) | **AI4Bharat Indic Parler-TTS** (Apache-2.0, 0.9B) | Hindi + **Sanskrit** speakers, text-prompted voice control → per-character voices without cloning [V] |
 | TTS v1 (quality) | **Indic-Speak** (3.78B, 23 langs, 95 voices, Sanskrit preview, MLX port) or **IndicF5** (MIT, cloning, MLX port) | Better MOS / fixed named voices / runs on Apple Silicon via MLX [V] |
 | Baseline / fallback | IIT-M **Fastspeech2_HS** (CC-BY-4.0, Hindi + Sanskrit M/F, CPU-friendly) | The engine behind Bhashini; tiny, deterministic |
@@ -60,7 +61,7 @@ No production Pali TTS exists that I could find [U: absence is hard to prove]. P
 | Pali in Devanagari → **Marathi** voice | Native `ळ` phoneme | Same schwa issue in part [U]; fewer voices |
 | Fine-tune on Pali chant audio (later) | Best fidelity | Needs ~5–20 h aligned audio [U]; licensing of recordings |
 
-**Recommended:** Sanskrit voice for Pali, Hindi voice for Hindi. A/B test against Hindi voice on 20 segments with a simple MOS sheet.
+**Recommended:** Sanskrit or Kannada voice for Pali (eastern-language voices to be tested, §2.4), Hindi voice for Hindi. A/B test against Hindi voice on 20 segments with a simple MOS sheet.
 
 ### 2.2 Transliteration (tested here, Python 3.13)
 
@@ -82,6 +83,26 @@ Also: punctuation `.` → `।`; strip SuttaCentral’s `—`, curly quotes and 
 4. `v`: Theravāda traditions vary (v/w) — choose by voice, not text.
 5. No schwa deletion in Pali; prefer Sanskrit voices or insert virama-safe text.
 6. Abbreviations (`pe`, `…pa…`) in roots expand to repeated passages; decide skip vs. expand.
+
+### 2.4 Kannada and eastern Indo-Aryan voices for Pali
+
+Practitioner observation (from the project owner): Pali read by **Kannada**-trained voices tends to sound better than by Hindi voices. That was originally because no other options existed. Owner's hypothesis: languages near the Pali homeland (**Maithili, Bhojpuri, Magahi, Awadhi, Chhattisgarhi**) may do even better. Magahi is the modern language of the old Magadha region. A plausible mechanism is that Kannada and Sanskrit readers do not delete schwas and keep full vowels, whereas Hindi does delete schwas [U: untested]. Vāgdhenu's authors route Sanskrit through Kannada script to avoid Hindi schwa deletion [V].
+
+Voice availability (verified on model cards, 2026-12-17):
+
+| Model | License | Kannada | Maithili | Bhojpuri | Magahi | Chhattisgarhi | Awadhi |
+|---|---|---|---|---|---|---|---|
+| **SYSPIN VITS** (IISc SPIRE lab) | MIT (card) [V] | M + F [V] | M + F [V] | M + F [V] | M + F [V] | M + F [V] | – |
+| Indic Parler-TTS | Apache-2.0 | Suresh, Anu (+ Chetan, Vidya) [V] | official, no named speaker [V] | – | – | unofficial: Bhanu, Champa [V] | – |
+| Indic-Speak | Indic OML v1.0 | Adarsh, Deepika [V] | preview: Madhukar, Vaidehi [V] | – | – | – | – |
+| IndicF5 | MIT | cloning [V] | – | – | – | – | – |
+| Fastspeech2_HS / Bhashini | CC-BY-4.0 | M + F [V] | listed in coverage table [V] | – | – | – | – |
+| DhVaani-0.5 (ARTPARK-IISc, ZipVoice, 0.1B, cloning) | CC-BY-NC-4.0, gated [V] | yes [V] | yes [V] | yes [V] | yes [V] | yes [V] | – |
+| MMS-TTS (VITS, 1 voice) | CC-BY-NC-4.0 | `kan` [U] | `mai` [V] | `bho` not confirmed (page failed) [U] | `mag` [V] | `hne` [V] | `awa` [V] |
+
+- **SYSPIN** is the most useful find: 11 languages with male and female VITS voices each, including Bhojpuri, Magahi, Maithili, Chhattisgarhi and Kannada. They load with `coqui-tts` and are small enough for a Mac CPU [U]. Note that the repo swaps the Telugu M/F labels [V].
+- **Awadhi** has only MMS (non-commercial, single voice).
+- **VAANI** (IISc/ARTPARK) is a CC-BY-4.0 speech dataset: 31,278 h recorded, 2,122 h transcribed, 105 languages [V]. It is useful for fine-tuning later. No TTS models are released from it.
 
 ## 3. Text sources
 
@@ -123,7 +144,12 @@ Pipeline:
 
 ## 6. Next steps (not done)
 1. Notebook: load MN 1 from bilara-data, transliterate, synthesize 20 segments with Parler (Sanskrit + Hindi voices) on the Mac; time it (RTF).
-2. Quick blind MOS (you, 1–5): Parler Sanskrit voice vs Parler Hindi voice vs SC-Voice/Polly Aditi, for Pali and Hindi.
+2. Blind listening test (you, MOS 1–5, randomized order, same 20 Pali segments rendered in Devanagari, plus Kannada script for Kannada voices):
+   - Arms: SC-Voice/Polly Aditi (baseline) · Hindi (Parler Rohit) · Sanskrit (Parler Aryan) · Kannada (Parler Suresh, SYSPIN) · Maithili (SYSPIN, Indic-Speak Madhukar) · Magahi (SYSPIN) · Bhojpuri (SYSPIN) · Chhattisgarhi (SYSPIN, Parler Bhanu).
+   - Hypotheses: H1, Kannada or Sanskrit > Hindi for Pali; H2, eastern languages (Magahi/Maithili/Bhojpuri) ≥ Kannada/Sanskrit.
+   - Control for model quality: SYSPIN has Hindi + Kannada + eastern voices from one architecture, so compare languages *within SYSPIN* to separate language effect from model effect.
+   - With 20 segments × 1 rater, only large differences (≈ ≥0.5 MOS) are meaningful [U]; add raters if results are close.
+   - Hindi text: Hindi voices only (good models already exist).
 3. Build the quote parser and evaluate on MN 1–10.
 
 ## Sources
@@ -140,5 +166,8 @@ Pipeline:
 - SC-Voice voices: https://unpkg.com/sc-voice@2.8.19/docs/en/201-voices.md
 - bilara-data: https://github.com/suttacentral/bilara-data
 - tipitaka-xml: https://github.com/vipassanatech/tipitaka-xml ; Hindi docs https://tipitaka.org/hindi-docs
+- SYSPIN models: https://github.com/labspire/Syspin ; https://huggingface.co/SYSPIN/vits_Hindi_Male
+- DhVaani: https://huggingface.co/ARTPARK-IISc/DhVaani-0.5 ; VAANI dataset: https://vaani.iisc.ac.in/dataset/syspindataset
+- MMS: https://huggingface.co/facebook/mms-tts-mag , -hne, -awa, -mai
 - Indian public domain 2024: https://en.wikipedia.org/wiki/2024_in_Indian_public_domain
 - Transliteration: https://github.com/indic-transliteration/indic_transliteration_py , https://github.com/virtualvinodh/aksharamukha/
