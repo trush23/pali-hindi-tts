@@ -13,7 +13,7 @@ Gujarati script for those voices. Quote marks are dropped; the quotative *ti* is
 |---|---|---|---|
 | SYSPIN VITS (coqui-tts) | Hindi, Kannada, Maithili, Bhojpuri, Magahi, Chhattisgarhi, Gujarati × M/F | MIT | yes, CPU, ~0.15 RTF |
 | MMS-TTS (transformers) | Hindi, Kannada, Maithili, Magahi, Chhattisgarhi, Awadhi, Gujarati | CC-BY-NC-4.0 | yes, CPU |
-| Indic Parler-TTS | Sanskrit Aryan, Hindi Rohit/Divya, Kannada Suresh/Anu, Chhattisgarhi Bhanu | Apache-2.0 (gated) | yes, MPS; needs HF login |
+| Indic Parler-TTS | Sanskrit Aryan, Hindi Rohit/Divya, Kannada Suresh/Anu, Chhattisgarhi Bhanu | Apache-2.0 (gated) | yes, CPU, ~2.5 RTF; needs HF login |
 | SC-Voice Aditi (AWS Polly) | baseline, fetched from SC-Voice's API | – | download only |
 
 Not available: MMS has no Sanskrit (`san`) or Bhojpuri (`bho`) model. Gujarati is an
@@ -42,8 +42,14 @@ conda activate palitts-parler
 pip install -r listening_test/requirements-parler.txt
 ```
 
-For Parler: accept the terms at https://huggingface.co/ai4bharat/indic-parler-tts and run
-`hf auth login` once.
+Indic Parler-TTS is gated, so do this once before rendering it:
+
+1. Sign in to Hugging Face and accept the terms at https://huggingface.co/ai4bharat/indic-parler-tts.
+2. Run `conda activate palitts`, then `hf auth login`. Read access is enough, and no
+   organization access is needed. Both envs use the saved login.
+
+Parler runs on the CPU because its audio decoder fails on the Mac GPU (MPS) with
+"Output channels > 65536 not supported". `PYTORCH_ENABLE_MPS_FALLBACK=1` does not fix that.
 
 ## Render, rate, score
 

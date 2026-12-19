@@ -114,12 +114,22 @@ def render_mms(voices, segs):
         print(f"  {v.id}: ok")
 
 
+PARLER_TRIES = 5
+
+
+def _failed(wav, sr, iast: str) -> bool:
+    """True for clips that are near-silent or far too short to contain the text."""
+    return wav.size < 2 or abs(wav).max() < 0.03 or len(iast) / (wav.size / sr) > 30
+
+
 def render_parler(voices, segs):
     import torch
     from parler_tts import ParlerTTSForConditionalGeneration
     from transformers import AutoTokenizer
 
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    # CPU on purpose: on MPS the audio decoder fails with "Output channels > 65536 not
+    # supported", and PYTORCH_ENABLE_MPS_FALLBACK=1 does not avoid it (torch 2.5.1).
+    device = "cpu"
     repo = "ai4bharat/indic-parler-tts"
     model = tok = desc_tok = None
     for v in voices:
@@ -134,22 +144,29 @@ def render_parler(voices, segs):
                 model = ParlerTTSForConditionalGeneration.from_pretrained(repo).to(device)
                 tok = AutoTokenizer.from_pretrained(repo)
                 desc_tok = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
-            torch.manual_seed(_seed(s.scid))
             d = desc_tok(desc, return_tensors="pt").to(device)
             p = tok(text, return_tensors="pt").to(device)
-            t0 = time.time()
-            with torch.no_grad():
-                out = model.generate(
-                    input_ids=d.input_ids,
-                    attention_mask=d.attention_mask,
-                    prompt_input_ids=p.input_ids,
-                    prompt_attention_mask=p.attention_mask,
-                )
-            dt = time.time() - t0
-            wav = out.cpu().numpy().squeeze()
-            sr = model.config.sampling_rate
+            # Sampling occasionally yields a near-silent or cut-off clip; retry with a new seed.
+            for attempt in range(PARLER_TRIES):
+                torch.manual_seed(_seed(s.scid) + attempt)
+                t0 = time.time()
+                with torch.no_grad():
+                    out = model.generate(
+                        input_ids=d.input_ids,
+                        attention_mask=d.attention_mask,
+                        prompt_input_ids=p.input_ids,
+                        prompt_attention_mask=p.attention_mask,
+                    )
+                dt = time.time() - t0
+                wav = out.cpu().numpy().squeeze()
+                sr = model.config.sampling_rate
+                if not _failed(wav, sr, s.clean_iast):
+                    break
+                print(f"  {v.id} {s.scid}: failed generation, attempt {attempt + 1}")
+            else:
+                raise RuntimeError(f"{v.id} {s.scid}: no usable audio in {PARLER_TRIES} tries")
             _write_wav(cache.wav(s), wav, sr)
-            cache.put(s, text=key, subs={}, sr=sr, seconds=len(wav) / sr, synth_s=round(dt, 2), device=device)
+            cache.put(s, text=key, subs={}, sr=sr, seconds=len(wav) / sr, synth_s=round(dt, 2), device=device, attempts=attempt + 1)
         print(f"  {v.id}: ok")
 
 
