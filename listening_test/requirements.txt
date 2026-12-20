@@ -1,0 +1,14 @@
+# env: palitts (python 3.11) — SYSPIN (coqui-tts), MMS (transformers), notebook
+torch
+coqui-tts[codec]==0.28.0
+six
+transformers>=4.57
+aksharamukha==2.3
+soundfile
+scipy
+numpy
+pandas
+matplotlib
+ipywidgets
+ipykernel
+pedalboard  # pitch-preserving slow-down for round 2

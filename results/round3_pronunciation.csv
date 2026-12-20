@@ -1,0 +1,25 @@
+rater,voice,issue,phrase,variant,mark,timestamp
+trush,indicspeak_sanskrit_bharati,ññ,nn2,ny,right,2026-12-20T11:12:25
+trush,indicspeak_sanskrit_bharati,ññ,nn2,as is,right,2026-12-20T11:12:25
+trush,indicspeak_sanskrit_bharati,ññ,nn2,nny,almost,2026-12-20T11:12:25
+trush,syspin_kannada_m,ññ,nn1,as is,right,2026-12-20T11:12:48
+trush,syspin_kannada_m,ññ,nn1,nny,right,2026-12-20T11:12:48
+trush,syspin_kannada_m,ññ,nn1,ny,right,2026-12-20T11:12:48
+trush,indicspeak_sanskrit_bharati,ññ,nn1,nny,right,2026-12-20T11:13:42
+trush,indicspeak_sanskrit_bharati,ññ,nn1,ny,right,2026-12-20T11:13:42
+trush,indicspeak_sanskrit_bharati,ññ,nn1,as is,right,2026-12-20T11:13:42
+trush,syspin_kannada_m,ḷ,l2,d-flap,wrong,2026-12-20T11:14:05
+trush,syspin_kannada_m,ḷ,l2,as is,right,2026-12-20T11:14:05
+trush,syspin_kannada_m,ḷ,l2,l,almost,2026-12-20T11:14:05
+trush,indicspeak_sanskrit_bharati,ca,ca1,extra a,right,2026-12-20T11:15:01
+trush,indicspeak_sanskrit_bharati,ca,ca1,joined to next word,almost,2026-12-20T11:15:01
+trush,indicspeak_sanskrit_bharati,ca,ca1,as is,right,2026-12-20T11:15:01
+trush,indicspeak_sanskrit_bharati,ḷ,l1,l,wrong,2026-12-20T11:15:19
+trush,indicspeak_sanskrit_bharati,ḷ,l1,d-flap,wrong,2026-12-20T11:15:19
+trush,indicspeak_sanskrit_bharati,ḷ,l1,as is,right,2026-12-20T11:15:19
+trush,indicspeak_sanskrit_bharati,ca,ca2,long ā,almost,2026-12-20T11:15:44
+trush,indicspeak_sanskrit_bharati,ca,ca2,as is,right,2026-12-20T11:15:44
+trush,indicspeak_sanskrit_bharati,ca,ca2,extra a,right,2026-12-20T11:15:44
+trush,indicspeak_sanskrit_bharati,ḷ,l2,as is,almost,2026-12-20T11:16:18
+trush,indicspeak_sanskrit_bharati,ḷ,l2,l,wrong,2026-12-20T11:16:18
+trush,indicspeak_sanskrit_bharati,ḷ,l2,d-flap,wrong,2026-12-20T11:16:18

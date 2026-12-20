@@ -1,0 +1,2245 @@
+{
+ "salt": "da60b566eba73907",
+ "clips": {
+  "b967a96147": {
+   "voice": "mms_awa",
+   "scid": "mn4:1.1"
+  },
+  "2e7ca56b8e": {
+   "voice": "mms_awa",
+   "scid": "mn4:1.2"
+  },
+  "b6f71714c5": {
+   "voice": "mms_awa",
+   "scid": "mn4:2.1"
+  },
+  "bad67fa21a": {
+   "voice": "mms_awa",
+   "scid": "mn4:2.2"
+  },
+  "133c865767": {
+   "voice": "mms_awa",
+   "scid": "mn4:2.3"
+  },
+  "479e057afe": {
+   "voice": "mms_awa",
+   "scid": "mn4:2.5"
+  },
+  "68da1a1f11": {
+   "voice": "mms_awa",
+   "scid": "mn4:2.8"
+  },
+  "f382b9888f": {
+   "voice": "mms_awa",
+   "scid": "mn4:19.3"
+  },
+  "ae077f1a69": {
+   "voice": "mms_awa",
+   "scid": "mn4:19.7"
+  },
+  "048e75231d": {
+   "voice": "mms_awa",
+   "scid": "mn4:20.3"
+  },
+  "4e3e9fb154": {
+   "voice": "mms_awa",
+   "scid": "mn4:20.8"
+  },
+  "2d63b54c6b": {
+   "voice": "mms_awa",
+   "scid": "mn4:20.12"
+  },
+  "3a8cc90c9c": {
+   "voice": "mms_awa",
+   "scid": "mn4:21.1"
+  },
+  "bd6090143e": {
+   "voice": "mms_awa",
+   "scid": "mn4:22-26.2"
+  },
+  "60c244beeb": {
+   "voice": "mms_awa",
+   "scid": "mn4:28.2"
+  },
+  "fbb47a24f0": {
+   "voice": "mms_awa",
+   "scid": "mn4:32.2"
+  },
+  "05f03622da": {
+   "voice": "mms_awa",
+   "scid": "mn4:32.3"
+  },
+  "803c5fe444": {
+   "voice": "mms_awa",
+   "scid": "mn4:35.2"
+  },
+  "e82d1665bb": {
+   "voice": "mms_awa",
+   "scid": "mn4:35.4"
+  },
+  "f37d1ae457": {
+   "voice": "mms_awa",
+   "scid": "mn4:35.5"
+  },
+  "6c5ac13a10": {
+   "voice": "mms_guj",
+   "scid": "mn4:1.1"
+  },
+  "0ba5b21f7b": {
+   "voice": "mms_guj",
+   "scid": "mn4:1.2"
+  },
+  "d8f64071e2": {
+   "voice": "mms_guj",
+   "scid": "mn4:2.1"
+  },
+  "46271fecd7": {
+   "voice": "mms_guj",
+   "scid": "mn4:2.2"
+  },
+  "8c8c1bfe59": {
+   "voice": "mms_guj",
+   "scid": "mn4:2.3"
+  },
+  "eecb261a07": {
+   "voice": "mms_guj",
+   "scid": "mn4:2.5"
+  },
+  "4bff4a588e": {
+   "voice": "mms_guj",
+   "scid": "mn4:2.8"
+  },
+  "7877235386": {
+   "voice": "mms_guj",
+   "scid": "mn4:19.3"
+  },
+  "f0d948799c": {
+   "voice": "mms_guj",
+   "scid": "mn4:19.7"
+  },
+  "06ece066a5": {
+   "voice": "mms_guj",
+   "scid": "mn4:20.3"
+  },
+  "d58c6e089c": {
+   "voice": "mms_guj",
+   "scid": "mn4:20.8"
+  },
+  "4e2cfa1ad1": {
+   "voice": "mms_guj",
+   "scid": "mn4:20.12"
+  },
+  "834f499591": {
+   "voice": "mms_guj",
+   "scid": "mn4:21.1"
+  },
+  "9ee1945bb3": {
+   "voice": "mms_guj",
+   "scid": "mn4:22-26.2"
+  },
+  "838475cc98": {
+   "voice": "mms_guj",
+   "scid": "mn4:28.2"
+  },
+  "88dd2da70c": {
+   "voice": "mms_guj",
+   "scid": "mn4:32.2"
+  },
+  "bb09535698": {
+   "voice": "mms_guj",
+   "scid": "mn4:32.3"
+  },
+  "e2e45f7db9": {
+   "voice": "mms_guj",
+   "scid": "mn4:35.2"
+  },
+  "bd5c4a4dff": {
+   "voice": "mms_guj",
+   "scid": "mn4:35.4"
+  },
+  "d47228eaa0": {
+   "voice": "mms_guj",
+   "scid": "mn4:35.5"
+  },
+  "df406ac0fb": {
+   "voice": "mms_hin",
+   "scid": "mn4:1.1"
+  },
+  "5c1df4a269": {
+   "voice": "mms_hin",
+   "scid": "mn4:1.2"
+  },
+  "f716beadd5": {
+   "voice": "mms_hin",
+   "scid": "mn4:2.1"
+  },
+  "f39eecb67b": {
+   "voice": "mms_hin",
+   "scid": "mn4:2.2"
+  },
+  "f07550beec": {
+   "voice": "mms_hin",
+   "scid": "mn4:2.3"
+  },
+  "5480b75164": {
+   "voice": "mms_hin",
+   "scid": "mn4:2.5"
+  },
+  "84220d8cdb": {
+   "voice": "mms_hin",
+   "scid": "mn4:2.8"
+  },
+  "2c792847d7": {
+   "voice": "mms_hin",
+   "scid": "mn4:19.3"
+  },
+  "f9cd7a2782": {
+   "voice": "mms_hin",
+   "scid": "mn4:19.7"
+  },
+  "6df6c214cd": {
+   "voice": "mms_hin",
+   "scid": "mn4:20.3"
+  },
+  "9418910ffb": {
+   "voice": "mms_hin",
+   "scid": "mn4:20.8"
+  },
+  "6c27f812d4": {
+   "voice": "mms_hin",
+   "scid": "mn4:20.12"
+  },
+  "2d68dce0cb": {
+   "voice": "mms_hin",
+   "scid": "mn4:21.1"
+  },
+  "a704c3bf0d": {
+   "voice": "mms_hin",
+   "scid": "mn4:22-26.2"
+  },
+  "c89ed91cde": {
+   "voice": "mms_hin",
+   "scid": "mn4:28.2"
+  },
+  "4c33aadd78": {
+   "voice": "mms_hin",
+   "scid": "mn4:32.2"
+  },
+  "6eed52ca77": {
+   "voice": "mms_hin",
+   "scid": "mn4:32.3"
+  },
+  "870bc03439": {
+   "voice": "mms_hin",
+   "scid": "mn4:35.2"
+  },
+  "c55bed63bd": {
+   "voice": "mms_hin",
+   "scid": "mn4:35.4"
+  },
+  "24728b80b7": {
+   "voice": "mms_hin",
+   "scid": "mn4:35.5"
+  },
+  "9a6b13619c": {
+   "voice": "mms_hne",
+   "scid": "mn4:1.1"
+  },
+  "a41e61ed75": {
+   "voice": "mms_hne",
+   "scid": "mn4:1.2"
+  },
+  "0cbf969260": {
+   "voice": "mms_hne",
+   "scid": "mn4:2.1"
+  },
+  "9318086aaf": {
+   "voice": "mms_hne",
+   "scid": "mn4:2.2"
+  },
+  "aaf8c2a14c": {
+   "voice": "mms_hne",
+   "scid": "mn4:2.3"
+  },
+  "650cea0090": {
+   "voice": "mms_hne",
+   "scid": "mn4:2.5"
+  },
+  "21e4502659": {
+   "voice": "mms_hne",
+   "scid": "mn4:2.8"
+  },
+  "6695044042": {
+   "voice": "mms_hne",
+   "scid": "mn4:19.3"
+  },
+  "777d4d1173": {
+   "voice": "mms_hne",
+   "scid": "mn4:19.7"
+  },
+  "6646722272": {
+   "voice": "mms_hne",
+   "scid": "mn4:20.3"
+  },
+  "9f638e4910": {
+   "voice": "mms_hne",
+   "scid": "mn4:20.8"
+  },
+  "5c45478450": {
+   "voice": "mms_hne",
+   "scid": "mn4:20.12"
+  },
+  "2b0b273e3b": {
+   "voice": "mms_hne",
+   "scid": "mn4:21.1"
+  },
+  "67a342518d": {
+   "voice": "mms_hne",
+   "scid": "mn4:22-26.2"
+  },
+  "8737133288": {
+   "voice": "mms_hne",
+   "scid": "mn4:28.2"
+  },
+  "63a845ad61": {
+   "voice": "mms_hne",
+   "scid": "mn4:32.2"
+  },
+  "8de7984c5a": {
+   "voice": "mms_hne",
+   "scid": "mn4:32.3"
+  },
+  "78ea1b732c": {
+   "voice": "mms_hne",
+   "scid": "mn4:35.2"
+  },
+  "b08099a6e8": {
+   "voice": "mms_hne",
+   "scid": "mn4:35.4"
+  },
+  "b0bd2db25c": {
+   "voice": "mms_hne",
+   "scid": "mn4:35.5"
+  },
+  "2f9c88119e": {
+   "voice": "mms_kan",
+   "scid": "mn4:1.1"
+  },
+  "40e79bb673": {
+   "voice": "mms_kan",
+   "scid": "mn4:1.2"
+  },
+  "68fcd4e39c": {
+   "voice": "mms_kan",
+   "scid": "mn4:2.1"
+  },
+  "3fa32b633b": {
+   "voice": "mms_kan",
+   "scid": "mn4:2.2"
+  },
+  "10d56a73ee": {
+   "voice": "mms_kan",
+   "scid": "mn4:2.3"
+  },
+  "e107c179c9": {
+   "voice": "mms_kan",
+   "scid": "mn4:2.5"
+  },
+  "725a0c44a0": {
+   "voice": "mms_kan",
+   "scid": "mn4:2.8"
+  },
+  "71e79352d8": {
+   "voice": "mms_kan",
+   "scid": "mn4:19.3"
+  },
+  "a19876b7f3": {
+   "voice": "mms_kan",
+   "scid": "mn4:19.7"
+  },
+  "eb42f3b5fb": {
+   "voice": "mms_kan",
+   "scid": "mn4:20.3"
+  },
+  "de32d7e467": {
+   "voice": "mms_kan",
+   "scid": "mn4:20.8"
+  },
+  "e2ba624991": {
+   "voice": "mms_kan",
+   "scid": "mn4:20.12"
+  },
+  "3a09924de7": {
+   "voice": "mms_kan",
+   "scid": "mn4:21.1"
+  },
+  "1777bfcb95": {
+   "voice": "mms_kan",
+   "scid": "mn4:22-26.2"
+  },
+  "2c921fc9b3": {
+   "voice": "mms_kan",
+   "scid": "mn4:28.2"
+  },
+  "c83d08a992": {
+   "voice": "mms_kan",
+   "scid": "mn4:32.2"
+  },
+  "1cb2000381": {
+   "voice": "mms_kan",
+   "scid": "mn4:32.3"
+  },
+  "2d437bf28a": {
+   "voice": "mms_kan",
+   "scid": "mn4:35.2"
+  },
+  "82046c0ca4": {
+   "voice": "mms_kan",
+   "scid": "mn4:35.4"
+  },
+  "495632e585": {
+   "voice": "mms_kan",
+   "scid": "mn4:35.5"
+  },
+  "9546fc00a1": {
+   "voice": "mms_mag",
+   "scid": "mn4:1.1"
+  },
+  "cc5ecc92e8": {
+   "voice": "mms_mag",
+   "scid": "mn4:1.2"
+  },
+  "fd78eef1be": {
+   "voice": "mms_mag",
+   "scid": "mn4:2.1"
+  },
+  "1adefef2af": {
+   "voice": "mms_mag",
+   "scid": "mn4:2.2"
+  },
+  "2b63db48ba": {
+   "voice": "mms_mag",
+   "scid": "mn4:2.3"
+  },
+  "3d23373911": {
+   "voice": "mms_mag",
+   "scid": "mn4:2.5"
+  },
+  "7f9f7164d4": {
+   "voice": "mms_mag",
+   "scid": "mn4:2.8"
+  },
+  "4424da057f": {
+   "voice": "mms_mag",
+   "scid": "mn4:19.3"
+  },
+  "fc2cfb4333": {
+   "voice": "mms_mag",
+   "scid": "mn4:19.7"
+  },
+  "db6f0189ec": {
+   "voice": "mms_mag",
+   "scid": "mn4:20.3"
+  },
+  "b0d23b9d60": {
+   "voice": "mms_mag",
+   "scid": "mn4:20.8"
+  },
+  "da3e128811": {
+   "voice": "mms_mag",
+   "scid": "mn4:20.12"
+  },
+  "3c7a8a3460": {
+   "voice": "mms_mag",
+   "scid": "mn4:21.1"
+  },
+  "70702ea794": {
+   "voice": "mms_mag",
+   "scid": "mn4:22-26.2"
+  },
+  "3635c893f7": {
+   "voice": "mms_mag",
+   "scid": "mn4:28.2"
+  },
+  "3612f6a414": {
+   "voice": "mms_mag",
+   "scid": "mn4:32.2"
+  },
+  "f050a57883": {
+   "voice": "mms_mag",
+   "scid": "mn4:32.3"
+  },
+  "9e315409c7": {
+   "voice": "mms_mag",
+   "scid": "mn4:35.2"
+  },
+  "d3b8bc5956": {
+   "voice": "mms_mag",
+   "scid": "mn4:35.4"
+  },
+  "d0b762cb14": {
+   "voice": "mms_mag",
+   "scid": "mn4:35.5"
+  },
+  "c038de14a1": {
+   "voice": "mms_mai",
+   "scid": "mn4:1.1"
+  },
+  "634d71fa54": {
+   "voice": "mms_mai",
+   "scid": "mn4:1.2"
+  },
+  "5c6da431f3": {
+   "voice": "mms_mai",
+   "scid": "mn4:2.1"
+  },
+  "57533cd50d": {
+   "voice": "mms_mai",
+   "scid": "mn4:2.2"
+  },
+  "e3c226db06": {
+   "voice": "mms_mai",
+   "scid": "mn4:2.3"
+  },
+  "bf6aa09206": {
+   "voice": "mms_mai",
+   "scid": "mn4:2.5"
+  },
+  "4bd6db7e3b": {
+   "voice": "mms_mai",
+   "scid": "mn4:2.8"
+  },
+  "c983ab1eab": {
+   "voice": "mms_mai",
+   "scid": "mn4:19.3"
+  },
+  "7979fa70e1": {
+   "voice": "mms_mai",
+   "scid": "mn4:19.7"
+  },
+  "ebad038603": {
+   "voice": "mms_mai",
+   "scid": "mn4:20.3"
+  },
+  "01b425c164": {
+   "voice": "mms_mai",
+   "scid": "mn4:20.8"
+  },
+  "c35542177f": {
+   "voice": "mms_mai",
+   "scid": "mn4:20.12"
+  },
+  "5061c1376b": {
+   "voice": "mms_mai",
+   "scid": "mn4:21.1"
+  },
+  "6a8bdf17ba": {
+   "voice": "mms_mai",
+   "scid": "mn4:22-26.2"
+  },
+  "21abb86889": {
+   "voice": "mms_mai",
+   "scid": "mn4:28.2"
+  },
+  "73bd353172": {
+   "voice": "mms_mai",
+   "scid": "mn4:32.2"
+  },
+  "e8e2d392b6": {
+   "voice": "mms_mai",
+   "scid": "mn4:32.3"
+  },
+  "3f5d71d097": {
+   "voice": "mms_mai",
+   "scid": "mn4:35.2"
+  },
+  "86b1b48644": {
+   "voice": "mms_mai",
+   "scid": "mn4:35.4"
+  },
+  "ed14400134": {
+   "voice": "mms_mai",
+   "scid": "mn4:35.5"
+  },
+  "d8d744870d": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:1.1"
+  },
+  "c8b8feaa85": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:1.2"
+  },
+  "2aa2ce645c": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:2.1"
+  },
+  "2759f2a5d9": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:2.2"
+  },
+  "e36b7e844a": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:2.3"
+  },
+  "e7ff21ed12": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:2.5"
+  },
+  "1b9e08a703": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:2.8"
+  },
+  "6cf15bcadc": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:19.3"
+  },
+  "ba441142f2": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:19.7"
+  },
+  "6a2e156251": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:20.3"
+  },
+  "3d37808f58": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:20.8"
+  },
+  "6abcab4e50": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:20.12"
+  },
+  "b87e60fc8a": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:21.1"
+  },
+  "48c1cce643": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:22-26.2"
+  },
+  "b46189e9d4": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:28.2"
+  },
+  "c92bf5ef04": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:32.2"
+  },
+  "007b2b4121": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:32.3"
+  },
+  "6a90c6aace": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:35.2"
+  },
+  "97d31b08e6": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:35.4"
+  },
+  "921de9ad92": {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "scid": "mn4:35.5"
+  },
+  "e171f762e8": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:1.1"
+  },
+  "9cf2a9c117": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:2.1"
+  },
+  "db0cebb4bf": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:2.2"
+  },
+  "e342ba8c18": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:2.3"
+  },
+  "a01defb735": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:2.5"
+  },
+  "cddbb63618": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:2.8"
+  },
+  "0945b43969": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:19.3"
+  },
+  "397b489be2": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:19.7"
+  },
+  "6af018b2f1": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:20.3"
+  },
+  "051a1802b4": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:20.8"
+  },
+  "fc94e36ef2": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:20.12"
+  },
+  "0bc9a8ef6e": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:21.1"
+  },
+  "3d133a17cf": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:22-26.2"
+  },
+  "6fb526dc0c": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:28.2"
+  },
+  "93258bb7ba": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:32.2"
+  },
+  "c866e5e58d": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:32.3"
+  },
+  "3a578861e1": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:35.2"
+  },
+  "f09972a4fd": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:35.4"
+  },
+  "1cc28c31d6": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:35.5"
+  },
+  "215d7571b8": {
+   "voice": "parler_hindi_divya",
+   "scid": "mn4:1.2"
+  },
+  "db7ae95b7f": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:1.1"
+  },
+  "dfaecca1d3": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:1.2"
+  },
+  "f227e2d9ca": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:2.1"
+  },
+  "d79aa3173e": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:2.2"
+  },
+  "119dc1cda7": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:2.3"
+  },
+  "2cbf9df34c": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:2.5"
+  },
+  "d57b831f69": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:2.8"
+  },
+  "cbc7ed3a1e": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:19.3"
+  },
+  "226bf36152": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:19.7"
+  },
+  "17553e0fcb": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:20.3"
+  },
+  "96188d7150": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:20.8"
+  },
+  "1b698c2059": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:20.12"
+  },
+  "d4d255dcc4": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:21.1"
+  },
+  "5117aa434e": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:22-26.2"
+  },
+  "13f15583ce": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:28.2"
+  },
+  "69ef1a9500": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:32.2"
+  },
+  "042d71d021": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:32.3"
+  },
+  "dd829893e9": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:35.2"
+  },
+  "d13918dbdf": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:35.4"
+  },
+  "11234fbb87": {
+   "voice": "parler_hindi_rohit",
+   "scid": "mn4:35.5"
+  },
+  "3b53304916": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:1.1"
+  },
+  "dce91da211": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:1.2"
+  },
+  "66753a4c9f": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:2.1"
+  },
+  "186adb4709": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:2.2"
+  },
+  "46b479e38b": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:2.3"
+  },
+  "78577768cf": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:2.5"
+  },
+  "085b5654b2": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:2.8"
+  },
+  "a67b452329": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:19.3"
+  },
+  "b14af3e61a": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:19.7"
+  },
+  "a7b864b8a7": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:20.3"
+  },
+  "75c8199dfd": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:20.8"
+  },
+  "4de7756229": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:20.12"
+  },
+  "0f597ff305": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:21.1"
+  },
+  "3bd3fbb1a9": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:22-26.2"
+  },
+  "f62abb0bba": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:28.2"
+  },
+  "5444987826": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:32.2"
+  },
+  "65dd227bb7": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:32.3"
+  },
+  "4912ca1197": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:35.2"
+  },
+  "c085678311": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:35.4"
+  },
+  "92dd15dfe0": {
+   "voice": "parler_kannada_anu",
+   "scid": "mn4:35.5"
+  },
+  "41f7071e9d": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:1.1"
+  },
+  "2554be87fe": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:1.2"
+  },
+  "801bd5ee3b": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:2.1"
+  },
+  "eba174e87a": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:2.2"
+  },
+  "dd0a1904fc": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:2.3"
+  },
+  "c47a5fd201": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:2.5"
+  },
+  "e4c53d1c47": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:2.8"
+  },
+  "696ccbbb3f": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:19.3"
+  },
+  "fe205118df": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:19.7"
+  },
+  "adc518850d": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:20.3"
+  },
+  "c9228d4385": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:20.8"
+  },
+  "1594f8669e": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:20.12"
+  },
+  "9b08ad6304": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:21.1"
+  },
+  "26bb410e11": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:22-26.2"
+  },
+  "c8e143af37": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:28.2"
+  },
+  "3bd1d44f78": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:32.2"
+  },
+  "c618840068": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:32.3"
+  },
+  "1b4705d654": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:35.2"
+  },
+  "da74eac319": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:35.4"
+  },
+  "49d555a36b": {
+   "voice": "parler_kannada_suresh",
+   "scid": "mn4:35.5"
+  },
+  "1505e91f2b": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:1.1"
+  },
+  "f4167c1ec0": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:1.2"
+  },
+  "01404cfffb": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:2.1"
+  },
+  "741b3527dc": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:2.2"
+  },
+  "d2a8d64435": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:2.3"
+  },
+  "663af575a1": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:2.5"
+  },
+  "506fee8d4b": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:2.8"
+  },
+  "2cf0199493": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:19.3"
+  },
+  "8fe70eb636": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:19.7"
+  },
+  "91a1700d0c": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:20.3"
+  },
+  "596d4e276d": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:20.8"
+  },
+  "8254e39032": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:20.12"
+  },
+  "32ec861462": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:21.1"
+  },
+  "e4351713ff": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:22-26.2"
+  },
+  "8478049999": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:28.2"
+  },
+  "e75ac4ba01": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:32.2"
+  },
+  "89479e6d51": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:32.3"
+  },
+  "3a8a2bdb16": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:35.2"
+  },
+  "05ed9502ad": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:35.4"
+  },
+  "0351287f85": {
+   "voice": "parler_sanskrit_aryan",
+   "scid": "mn4:35.5"
+  },
+  "66a8a78407": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:1.1"
+  },
+  "a358f53719": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:1.2"
+  },
+  "6a3f2c3f11": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:2.1"
+  },
+  "ce06e1703c": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:2.2"
+  },
+  "5594bc839e": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:2.3"
+  },
+  "f97d4e00bc": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:2.5"
+  },
+  "aead0fe042": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:2.8"
+  },
+  "832a1fdc85": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:19.3"
+  },
+  "c1143f28c9": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:19.7"
+  },
+  "da0a0632fa": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:20.3"
+  },
+  "949db54236": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:20.8"
+  },
+  "ee73b98f10": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:20.12"
+  },
+  "fa6e78bac2": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:21.1"
+  },
+  "cd93ba8c82": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:22-26.2"
+  },
+  "0fd2366508": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:28.2"
+  },
+  "ba6f28bb77": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:32.2"
+  },
+  "d7783fdb9d": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:32.3"
+  },
+  "683ac33de2": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:35.2"
+  },
+  "70a7cab6bf": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:35.4"
+  },
+  "8fe9fbd6b7": {
+   "voice": "scvoice_aditi",
+   "scid": "mn4:35.5"
+  },
+  "1eef32ca10": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:1.1"
+  },
+  "73fe470bba": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:1.2"
+  },
+  "e50e5403e4": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:2.1"
+  },
+  "3607084839": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:2.2"
+  },
+  "5137b77358": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:2.3"
+  },
+  "3c73c6115b": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:2.5"
+  },
+  "3e3cc17137": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:2.8"
+  },
+  "d58f9d96b0": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:19.3"
+  },
+  "a791d15e96": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:19.7"
+  },
+  "5bb716c882": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:20.3"
+  },
+  "7538e13c23": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:20.8"
+  },
+  "a9c095c668": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:20.12"
+  },
+  "85efbc9e9e": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:21.1"
+  },
+  "f112d26226": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:22-26.2"
+  },
+  "bdb6dc8b04": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:28.2"
+  },
+  "47ca5177f8": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:32.2"
+  },
+  "ccd6f22729": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:32.3"
+  },
+  "60fb6522a5": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:35.2"
+  },
+  "6221a727de": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:35.4"
+  },
+  "15deaf38b8": {
+   "voice": "syspin_bhojpuri_f",
+   "scid": "mn4:35.5"
+  },
+  "224fff0a20": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:1.1"
+  },
+  "ec09ee097e": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:1.2"
+  },
+  "828d791c8b": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:2.1"
+  },
+  "b07e709a86": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:2.2"
+  },
+  "1d3ed63bab": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:2.3"
+  },
+  "cd88bd0ac1": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:2.5"
+  },
+  "25b428ba34": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:2.8"
+  },
+  "87e06c7ecc": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:19.3"
+  },
+  "a762d5552d": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:19.7"
+  },
+  "f7d1b8f65b": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:20.3"
+  },
+  "0d8286fbdd": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:20.8"
+  },
+  "3faa45a83c": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:20.12"
+  },
+  "ed3b4024c0": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:21.1"
+  },
+  "8c91efe77b": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:22-26.2"
+  },
+  "4261ee6d33": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:28.2"
+  },
+  "123d2ea4c6": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:32.2"
+  },
+  "8df2c56ea0": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:32.3"
+  },
+  "f071dde59d": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:35.2"
+  },
+  "ca456b1f86": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:35.4"
+  },
+  "50fea93110": {
+   "voice": "syspin_bhojpuri_m",
+   "scid": "mn4:35.5"
+  },
+  "4e88a3c2f7": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:1.1"
+  },
+  "f8685640c3": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:1.2"
+  },
+  "75d3b5138c": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:2.1"
+  },
+  "7d1c301bf4": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:2.2"
+  },
+  "f350a9cb05": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:2.3"
+  },
+  "6c465c1338": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:2.5"
+  },
+  "a0fd33cee8": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:2.8"
+  },
+  "a3d6d7d45a": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:19.3"
+  },
+  "6b234d363f": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:19.7"
+  },
+  "b49f873bdd": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:20.3"
+  },
+  "1e797b1db6": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:20.8"
+  },
+  "7cc74c34ce": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:20.12"
+  },
+  "0112e19541": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:21.1"
+  },
+  "d6bf1e1eaf": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:22-26.2"
+  },
+  "d4962e201c": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:28.2"
+  },
+  "09606a580a": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:32.2"
+  },
+  "7fe5de733e": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:32.3"
+  },
+  "efa25a8cf3": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:35.2"
+  },
+  "36a40ef39d": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:35.4"
+  },
+  "4d459f3b20": {
+   "voice": "syspin_chhattisgarhi_f",
+   "scid": "mn4:35.5"
+  },
+  "e6047e2bce": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:1.1"
+  },
+  "6152a287c7": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:1.2"
+  },
+  "c4adbe6731": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:2.1"
+  },
+  "70accb59f2": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:2.2"
+  },
+  "b0a31f2c78": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:2.3"
+  },
+  "b2a9f7970c": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:2.5"
+  },
+  "ea175566cf": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:2.8"
+  },
+  "e3eafce525": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:19.3"
+  },
+  "acb39c1641": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:19.7"
+  },
+  "05f926ede6": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:20.3"
+  },
+  "0e925a2f15": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:20.8"
+  },
+  "f88ca52cbf": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:20.12"
+  },
+  "d857663a70": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:21.1"
+  },
+  "da40941240": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:22-26.2"
+  },
+  "ac2edbd39f": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:28.2"
+  },
+  "438df96d3c": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:32.2"
+  },
+  "201ae4acc4": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:32.3"
+  },
+  "a99be8e64b": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:35.2"
+  },
+  "8c38d009ce": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:35.4"
+  },
+  "5f8296ec9e": {
+   "voice": "syspin_chhattisgarhi_m",
+   "scid": "mn4:35.5"
+  },
+  "240232f92d": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:1.1"
+  },
+  "4aeac30407": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:1.2"
+  },
+  "b460ee823d": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:2.1"
+  },
+  "155723b6f6": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:2.2"
+  },
+  "082fac19b4": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:2.3"
+  },
+  "372ee168d2": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:2.5"
+  },
+  "6c9dcaeb67": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:2.8"
+  },
+  "fb11be9973": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:19.3"
+  },
+  "d5b4677896": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:19.7"
+  },
+  "c330edaf07": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:20.3"
+  },
+  "1a0fb22192": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:20.8"
+  },
+  "16decf9762": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:20.12"
+  },
+  "da2efca0ae": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:21.1"
+  },
+  "6cbb6ab6bc": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:22-26.2"
+  },
+  "40e7f6cb81": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:28.2"
+  },
+  "d855552a75": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:32.2"
+  },
+  "d1e1f2e730": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:32.3"
+  },
+  "b8a7817bc7": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:35.2"
+  },
+  "5610e8b375": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:35.4"
+  },
+  "586297967b": {
+   "voice": "syspin_gujarati_f",
+   "scid": "mn4:35.5"
+  },
+  "b16ef43a6f": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:1.1"
+  },
+  "ad1b81fc1c": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:1.2"
+  },
+  "503323eb32": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:2.1"
+  },
+  "6d51628e89": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:2.2"
+  },
+  "d332272f3c": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:2.3"
+  },
+  "cdf02dfbb8": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:2.5"
+  },
+  "39c01481db": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:2.8"
+  },
+  "f14d684fa6": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:19.3"
+  },
+  "969a435401": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:19.7"
+  },
+  "bd69656d1b": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:20.3"
+  },
+  "4cf75e1a1e": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:20.8"
+  },
+  "ebf2a505ba": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:20.12"
+  },
+  "b5724c1638": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:21.1"
+  },
+  "7bad2ebe7c": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:22-26.2"
+  },
+  "e9edabb44c": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:28.2"
+  },
+  "a81983f8e9": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:32.2"
+  },
+  "24513bd9eb": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:32.3"
+  },
+  "6c7cec967e": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:35.2"
+  },
+  "11e0f98032": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:35.4"
+  },
+  "89eda9c8a2": {
+   "voice": "syspin_gujarati_m",
+   "scid": "mn4:35.5"
+  },
+  "18f14643f3": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:1.1"
+  },
+  "de47599134": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:1.2"
+  },
+  "c9887e625a": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:2.1"
+  },
+  "cea6c574c6": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:2.2"
+  },
+  "af4ab423d0": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:2.3"
+  },
+  "00f3794a40": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:2.5"
+  },
+  "f8d1986be1": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:2.8"
+  },
+  "e751685ecc": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:19.3"
+  },
+  "adc274f18e": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:19.7"
+  },
+  "ae70d2f819": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:20.3"
+  },
+  "62add881ad": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:20.8"
+  },
+  "f3ebb43317": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:20.12"
+  },
+  "d23555549e": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:21.1"
+  },
+  "4490546b5d": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:22-26.2"
+  },
+  "bab28681f2": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:28.2"
+  },
+  "a001890dac": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:32.2"
+  },
+  "11f01aacc1": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:32.3"
+  },
+  "d9d077e70d": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:35.2"
+  },
+  "8e3fef75ee": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:35.4"
+  },
+  "59814d3802": {
+   "voice": "syspin_hindi_f",
+   "scid": "mn4:35.5"
+  },
+  "c616f7f571": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:1.1"
+  },
+  "83c9f1ebb9": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:1.2"
+  },
+  "4660552529": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:2.1"
+  },
+  "52b4092d17": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:2.2"
+  },
+  "bb1fc15f9c": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:2.3"
+  },
+  "65026bf32c": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:2.5"
+  },
+  "c676df8a7f": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:2.8"
+  },
+  "5cbf45128f": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:19.3"
+  },
+  "c76e989938": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:19.7"
+  },
+  "59350d4d1c": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:20.3"
+  },
+  "eea60dc075": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:20.8"
+  },
+  "f19f984fa2": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:20.12"
+  },
+  "691231c980": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:21.1"
+  },
+  "7895cb2709": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:22-26.2"
+  },
+  "92976f6051": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:28.2"
+  },
+  "21d455b207": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:32.2"
+  },
+  "752d1def65": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:32.3"
+  },
+  "b0f033295d": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:35.2"
+  },
+  "89cc6b209a": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:35.4"
+  },
+  "560f14717b": {
+   "voice": "syspin_hindi_m",
+   "scid": "mn4:35.5"
+  },
+  "7a92a0e156": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:1.1"
+  },
+  "d903c13790": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:1.2"
+  },
+  "7cc7bb9350": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:2.1"
+  },
+  "9edf2e0807": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:2.2"
+  },
+  "3899dc328d": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:2.3"
+  },
+  "7942923096": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:2.5"
+  },
+  "e721a72ee0": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:2.8"
+  },
+  "7b9fb84cb5": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:19.3"
+  },
+  "3d3c0a06e6": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:19.7"
+  },
+  "43d1380be9": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:20.3"
+  },
+  "8cfbbec5e9": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:20.8"
+  },
+  "da8ae2dec3": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:20.12"
+  },
+  "4c14bc6f4f": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:21.1"
+  },
+  "0dae16b010": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:22-26.2"
+  },
+  "462f41ce9f": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:28.2"
+  },
+  "46a2633511": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:32.2"
+  },
+  "47ee3dab96": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:32.3"
+  },
+  "cfa5872483": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:35.2"
+  },
+  "e142ad6716": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:35.4"
+  },
+  "1b2daee34b": {
+   "voice": "syspin_kannada_f",
+   "scid": "mn4:35.5"
+  },
+  "2f3acf393e": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:1.1"
+  },
+  "3e53e8e2a6": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:1.2"
+  },
+  "74cff57fea": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:2.1"
+  },
+  "5e40610078": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:2.2"
+  },
+  "718faa6938": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:2.3"
+  },
+  "bb716bc5a8": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:2.5"
+  },
+  "5599ea4dab": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:2.8"
+  },
+  "279912864d": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:19.3"
+  },
+  "c77669ef3d": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:19.7"
+  },
+  "f8d5b447c7": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:20.3"
+  },
+  "57b8d0258f": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:20.8"
+  },
+  "5f4e576af8": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:20.12"
+  },
+  "e6c88bf904": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:21.1"
+  },
+  "b5aa086588": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:22-26.2"
+  },
+  "463c275b48": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:28.2"
+  },
+  "43405ef98f": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:32.2"
+  },
+  "90833ba57f": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:32.3"
+  },
+  "e102753181": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:35.2"
+  },
+  "7581801a76": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:35.4"
+  },
+  "0b99618edc": {
+   "voice": "syspin_kannada_m",
+   "scid": "mn4:35.5"
+  },
+  "0fb40a6991": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:1.1"
+  },
+  "e15cec35a1": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:1.2"
+  },
+  "abf55c753d": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:2.1"
+  },
+  "f64b63fdf0": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:2.2"
+  },
+  "14a104769f": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:2.3"
+  },
+  "179c8b7c53": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:2.5"
+  },
+  "ba5c35eb8e": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:2.8"
+  },
+  "8ee887062c": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:19.3"
+  },
+  "ea1e96af4e": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:19.7"
+  },
+  "65b6005338": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:20.3"
+  },
+  "d060c944eb": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:20.8"
+  },
+  "1f2a9fe969": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:20.12"
+  },
+  "8ad212909d": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:21.1"
+  },
+  "351d9d1f0c": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:22-26.2"
+  },
+  "b216ea802c": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:28.2"
+  },
+  "8f6c3744f7": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:32.2"
+  },
+  "54dd6a2eb8": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:32.3"
+  },
+  "2db84d942e": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:35.2"
+  },
+  "f74d0a47eb": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:35.4"
+  },
+  "fe91f87191": {
+   "voice": "syspin_magahi_f",
+   "scid": "mn4:35.5"
+  },
+  "db63492ab6": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:1.1"
+  },
+  "4de346570f": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:1.2"
+  },
+  "896189ca1e": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:2.1"
+  },
+  "cf2dd719fc": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:2.2"
+  },
+  "5658af74e4": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:2.3"
+  },
+  "e0179d88fb": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:2.5"
+  },
+  "2a538a3f16": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:2.8"
+  },
+  "a3d4b73646": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:19.3"
+  },
+  "a0b1bf4386": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:19.7"
+  },
+  "e3090de15d": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:20.3"
+  },
+  "5501c7aaf1": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:20.8"
+  },
+  "4f98f463a1": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:20.12"
+  },
+  "68911cb647": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:21.1"
+  },
+  "dfaf45235e": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:22-26.2"
+  },
+  "0677215c9b": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:28.2"
+  },
+  "685b29fc09": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:32.2"
+  },
+  "d9b444aa5a": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:32.3"
+  },
+  "23301f339d": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:35.2"
+  },
+  "dd1305ab65": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:35.4"
+  },
+  "24ba638092": {
+   "voice": "syspin_magahi_m",
+   "scid": "mn4:35.5"
+  },
+  "ba4cc671f2": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:1.1"
+  },
+  "666aff424a": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:1.2"
+  },
+  "2921da827e": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:2.1"
+  },
+  "048914b04c": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:2.2"
+  },
+  "ed0961bc96": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:2.3"
+  },
+  "16adf9a82c": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:2.5"
+  },
+  "7461388ee7": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:2.8"
+  },
+  "4e97e98490": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:19.3"
+  },
+  "34380a91ad": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:19.7"
+  },
+  "064acbf807": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:20.3"
+  },
+  "0dae78aa1f": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:20.8"
+  },
+  "64b2358dd6": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:20.12"
+  },
+  "fd927a34e4": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:21.1"
+  },
+  "5035940405": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:22-26.2"
+  },
+  "ef9d5fdcc4": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:28.2"
+  },
+  "ea5666b745": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:32.2"
+  },
+  "88176c948f": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:32.3"
+  },
+  "7250989c6b": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:35.2"
+  },
+  "8d08a427d7": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:35.4"
+  },
+  "31f385eeb4": {
+   "voice": "syspin_maithili_f",
+   "scid": "mn4:35.5"
+  },
+  "f51f8a4392": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:1.1"
+  },
+  "e019e0a359": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:1.2"
+  },
+  "91eb774390": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:2.1"
+  },
+  "fb8326c659": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:2.2"
+  },
+  "4aca5752a8": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:2.3"
+  },
+  "8db20d091e": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:2.5"
+  },
+  "bcb7169fe4": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:2.8"
+  },
+  "b80cf77e0d": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:19.3"
+  },
+  "51d0d66287": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:19.7"
+  },
+  "e6ec0e3c92": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:20.3"
+  },
+  "bf3372bd08": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:20.8"
+  },
+  "2f7f725b99": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:20.12"
+  },
+  "26336748d6": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:21.1"
+  },
+  "aa0bd30ef6": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:22-26.2"
+  },
+  "06b5d5c6c9": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:28.2"
+  },
+  "f4bc39fdd5": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:32.2"
+  },
+  "922d24805b": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:32.3"
+  },
+  "e572c8d134": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:35.2"
+  },
+  "0783278f4f": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:35.4"
+  },
+  "f1ed84b2f9": {
+   "voice": "syspin_maithili_m",
+   "scid": "mn4:35.5"
+  }
+ }
+}
