@@ -26,13 +26,22 @@ from .segments import Segment, fit_to_vocab, load_segments, to_script
 from .voices import Voice, voices_by_backend
 
 
+OUT_DIR = AUDIO_DIR  # round2.py points this at its own folder
+
+
 def _seed(scid: str) -> int:
     return zlib.crc32(scid.encode()) & 0x7FFFFFFF
 
 
+def _script_text(s, v: Voice) -> str:
+    """Text for this voice: an explicit respelling if the item has one, else converted IAST."""
+    scripts = getattr(s, "scripts", None)
+    return scripts[v.script] if scripts else to_script(s.clean_iast, v.script)
+
+
 class Cache:
     def __init__(self, voice: Voice):
-        self.dir = AUDIO_DIR / voice.id
+        self.dir = OUT_DIR / voice.id
         self.dir.mkdir(parents=True, exist_ok=True)
         self.path = self.dir / "manifest.json"
         self.data = json.loads(self.path.read_text()) if self.path.exists() else {}
@@ -69,7 +78,7 @@ def render_syspin(voices, segs):
         vocab = set(cfg["characters"]["characters"]) | set(cfg["characters"]["punctuations"])
         synth = None
         for s in segs:
-            text, subs = fit_to_vocab(to_script(s.clean_iast, v.script), vocab)
+            text, subs = fit_to_vocab(_script_text(s, v), vocab)
             if cache.fresh(s, text):
                 continue
             if synth is None:
@@ -78,7 +87,7 @@ def render_syspin(voices, segs):
                     tts_config_path=cfg_path,
                     use_cuda=False,
                 )
-            torch.manual_seed(_seed(s.scid))
+            torch.manual_seed(_seed(getattr(s, "seed_key", s.scid)))
             t0 = time.time()
             wav = synth.tts(text)
             dt = time.time() - t0
@@ -98,12 +107,12 @@ def render_mms(voices, segs):
         vocab = set(tok.get_vocab())
         model = None
         for s in segs:
-            text, subs = fit_to_vocab(to_script(s.clean_iast, v.script), vocab)
+            text, subs = fit_to_vocab(_script_text(s, v), vocab)
             if cache.fresh(s, text):
                 continue
             if model is None:
                 model = VitsModel.from_pretrained(v.model).eval()
-            torch.manual_seed(_seed(s.scid))
+            torch.manual_seed(_seed(getattr(s, "seed_key", s.scid)))
             t0 = time.time()
             with torch.no_grad():
                 wav = model(**tok(text, return_tensors="pt")).waveform[0].numpy()
@@ -136,7 +145,7 @@ def render_parler(voices, segs):
         cache = Cache(v)
         desc = v.extra["description"]
         for s in segs:
-            text = to_script(s.clean_iast, v.script)
+            text = _script_text(s, v)
             key = f"{text} || {desc}"
             if cache.fresh(s, key):
                 continue
@@ -148,7 +157,7 @@ def render_parler(voices, segs):
             p = tok(text, return_tensors="pt").to(device)
             # Sampling occasionally yields a near-silent or cut-off clip; retry with a new seed.
             for attempt in range(PARLER_TRIES):
-                torch.manual_seed(_seed(s.scid) + attempt)
+                torch.manual_seed(_seed(getattr(s, "seed_key", s.scid)) + attempt)
                 t0 = time.time()
                 with torch.no_grad():
                     out = model.generate(

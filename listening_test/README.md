@@ -65,3 +65,29 @@ with 95% CIs per voice, per language, and paired language effects within each mo
 family.
 
 Audio in `cache/` is not committed.
+
+## Round 1 result (2026-12-20, one rater, 20 clips per voice)
+
+| Voice | MOS | 95% CI |
+|---|---|---|
+| Sanskrit Aryan (Parler) | 4.75 | 4.54-4.96 |
+| Kannada F (SYSPIN) | 4.70 | 4.43-4.97 |
+| Kannada M (SYSPIN) | 4.45 | 4.06-4.84 |
+| Kannada Anu (Parler) | 4.45 | 4.17-4.73 |
+| Kannada Suresh (Parler) | 4.40 | 4.08-4.72 |
+| SC-Voice Aditi (baseline) | 1.40 | 1.16-1.64 |
+
+All voices: `results/mos_per_voice.csv`. H1 held: within SYSPIN, Kannada beat Hindi by 0.68
+(CI 0.34-1.01); within Parler, Sanskrit beat Hindi by 0.78 (CI 0.48-1.07). H2 did not: no eastern
+language beat Hindi. The ratings are overall quality, not ease of following.
+
+## Round 2: spelling, pace and ease
+
+[`notebooks/pali_second_test.ipynb`](../notebooks/pali_second_test.ipynb), top five voices.
+Part A compares three spellings each for `ññ`, `ca` and `ḷ`. Part B rates ease of following and
+pace at 100%, 85% and 70% speed. To make the clips again:
+
+```bash
+python -m listening_test.round2 --backend syspin --stretch
+conda run -n palitts-parler python -m listening_test.round2 --backend parler
+```
