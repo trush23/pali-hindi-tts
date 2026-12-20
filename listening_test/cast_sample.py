@@ -1,7 +1,7 @@
 """A short multi-voice sample: the opening of MN 4 (mn4:1.1 to 2.12).
 
 Uses what the listening tests settled: ññ spelled "ny", 85% speed, and a check for
-skipped or broken words. CASTS["chosen"] is the cast picked after the listening tests.
+skipped or broken words. DEFAULT_CAST ("suresh") is the cast Trush approved for MN 4.
 
     python -m listening_test.cast_sample --render syspin        # env: palitts
     python -m listening_test.cast_sample --render parler        # env: palitts-parler
@@ -33,7 +33,8 @@ CASTS = {
     "chosen": {"narrator": ("indicspeak_sanskrit_bharati", -2.0), "buddha": "parler_sanskrit_aryan",
                "brahmin": "indicspeak_sanskrit_aryaman",
                "_lines": {"mn4:2.3": 0.90, "mn4:2.4": 0.90}},  # his first speech was a little slow
-    # Suresh with the Parler description that asks for an older voice (about 132 Hz), at 75%
+    # Approved: Suresh with the Parler description that asks for an older voice (about 132 Hz),
+    # at 75%, so the brahmin contrasts with Aryan (Aryaman sounded too similar)
     "suresh": {"narrator": ("indicspeak_sanskrit_bharati", -2.0), "buddha": "parler_sanskrit_aryan",
                "brahmin": ("parler_kannada_suresh_prompt_older", 0.0, 0.75)},
     "narrator_kannada_f": {"narrator": "syspin_kannada_f", "buddha": "parler_sanskrit_aryan",
@@ -41,6 +42,9 @@ CASTS = {
     "narrator_bharati": {"narrator": "indicspeak_sanskrit_bharati", "buddha": "parler_sanskrit_aryan",
                          "brahmin": "parler_kannada_suresh"},
 }
+
+
+DEFAULT_CAST = "suresh"
 
 
 def _vid(entry) -> str:

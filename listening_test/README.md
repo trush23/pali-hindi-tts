@@ -146,3 +146,17 @@ take each, "deep" left Aryan and Anu unchanged and made Divya higher, while "old
 Bhanu and Divya by about 2 semitones.
 
 The word check now also finds pauses of 0.2 s or more inside a word and makes the clip again.
+
+## Approved cast for MN 4
+
+Trush approved this cast on 2026-12-20 (`DEFAULT_CAST` in `cast_sample.py`):
+
+| Role | Voice | Settings |
+|---|---|---|
+| Narrator | Bharati (Indic-Speak) | 2 semitones lower, 85% speed |
+| The Buddha | Aryan (Indic Parler-TTS) | Original voice, 85% speed |
+| The brahmin | Suresh (Indic Parler-TTS) | Description asking for an elderly man's deep, calm voice (about 132 Hz), 75% speed |
+
+The SYSPIN Kannada female narrator was dropped because of its pronunciation, and Aryaman as the
+brahmin because he sounds too much like Aryan. Suresh, the other voices on the samples page and their
+lower and older versions stay available for disciples, wanderers and other brahmins.
