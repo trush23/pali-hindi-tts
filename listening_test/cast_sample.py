@@ -22,19 +22,26 @@ from .voices import all_voices
 OUT = CACHE_DIR / "cast_sample"
 SPEED = 0.85
 SR = 24000
+# Lines read at another speed than SPEED: the brahmin's first speech was a little slow.
+LINE_SPEED = {"mn4:2.3": 0.90, "mn4:2.4": 0.90}
 
 _ids = ["1.1", "1.2"] + [f"2.{i}" for i in range(1, 13)]
 _role = ["narrator"] * 4 + ["brahmin"] * 2 + ["buddha"] * 3 + ["brahmin"] * 2 + ["buddha"] * 3
 ROLES = {f"mn4:{i}": r for i, r in zip(_ids, _role)}
 
 CASTS = {
-    "chosen": {"narrator": "syspin_kannada_f", "buddha": "parler_sanskrit_aryan",
+    # Trush's cast. A voice can be (voice id, semitones), to lower or raise it.
+    "chosen": {"narrator": ("indicspeak_sanskrit_bharati", -2.0), "buddha": "parler_sanskrit_aryan",
                "brahmin": "indicspeak_sanskrit_aryaman"},
     "narrator_kannada_f": {"narrator": "syspin_kannada_f", "buddha": "parler_sanskrit_aryan",
                            "brahmin": "parler_kannada_suresh"},
     "narrator_bharati": {"narrator": "indicspeak_sanskrit_bharati", "buddha": "parler_sanskrit_aryan",
                          "brahmin": "parler_kannada_suresh"},
 }
+
+
+def _vid(entry) -> str:
+    return entry if isinstance(entry, str) else entry[0]
 
 
 def _items(roles: set[str]) -> list[Item]:
@@ -55,7 +62,7 @@ def render(backend: str):
 
     base.OUT_DIR = OUT
     for v in all_voices() + [_voice(n) for n in EXTRA]:
-        roles = {r for c in CASTS.values() for r, vid in c.items() if vid == v.id}
+        roles = {r for c in CASTS.values() for r, vid in c.items() if _vid(vid) == v.id}
         if v.backend == backend and roles:
             base.BACKENDS[backend]([v], _items(roles))
 
@@ -76,22 +83,26 @@ def recheck():
         m.write_text(json.dumps(d, ensure_ascii=False, indent=1))
 
 
-def mix():
+def mix(only: str | None = None):
     import numpy as np
     import soundfile as sf
     from pedalboard import time_stretch
     from scipy.signal import resample_poly
 
     for name, cast in CASTS.items():
+        if only and name != only:
+            continue
         parts, prev = [], None
         for scid, role in ROLES.items():
-            d = OUT / cast[role]
+            vid, semitones = (cast[role], 0.0) if isinstance(cast[role], str) else cast[role]
+            d = OUT / vid
             clip = json.loads((d / "manifest.json").read_text())["clips"][scid]
             if clip["suspect"]:
-                print(f"  note: {cast[role]} {scid}: {clip['suspect']}")
+                print(f"  note: {vid} {scid}: {clip['suspect']}")
             assert not any("missing" in w for w in clip["suspect"]), scid
             x, sr = sf.read(d / clip["file"], dtype="float32")
-            x = time_stretch(x[np.newaxis, :], sr, stretch_factor=SPEED)[0]
+            x = time_stretch(x[np.newaxis, :], sr, stretch_factor=LINE_SPEED.get(scid, SPEED),
+                             pitch_shift_in_semitones=semitones)[0]
             g = np.gcd(sr, SR)
             x = resample_poly(x, SR // g, sr // g)
             loud = np.where(np.abs(x) > 10 ** (-45 / 20))[0]
