@@ -1,0 +1,95 @@
+"""A short multi-voice sample: the opening of MN 4 (mn4:1.1 to 2.12).
+
+Uses what the listening tests settled: ññ spelled "ny", 85% speed, and a check for
+skipped words. Two versions, differing only in the narrator.
+
+    python -m listening_test.cast_sample --render syspin        # env: palitts
+    python -m listening_test.cast_sample --render parler        # env: palitts-parler
+    python -m listening_test.cast_sample --render indicspeak    # env: palitts-indicspeak
+    python -m listening_test.cast_sample --mix                  # env: palitts
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+
+from . import CACHE_DIR
+from .round2 import Item
+from .segments import load_segments, to_script
+from .voices import all_voices
+
+OUT = CACHE_DIR / "cast_sample"
+SPEED = 0.85
+SR = 24000
+
+_ids = ["1.1", "1.2"] + [f"2.{i}" for i in range(1, 13)]
+_role = ["narrator"] * 4 + ["brahmin"] * 2 + ["buddha"] * 3 + ["brahmin"] * 2 + ["buddha"] * 3
+ROLES = {f"mn4:{i}": r for i, r in zip(_ids, _role)}
+
+CASTS = {
+    "narrator_kannada_f": {"narrator": "syspin_kannada_f", "buddha": "parler_sanskrit_aryan",
+                           "brahmin": "parler_kannada_suresh"},
+    "narrator_bharati": {"narrator": "indicspeak_sanskrit_bharati", "buddha": "parler_sanskrit_aryan",
+                         "brahmin": "parler_kannada_suresh"},
+}
+
+
+def _items(roles: set[str]) -> list[Item]:
+    out = []
+    for s in load_segments(selected=ROLES):
+        if s.role in roles:
+            text = s.clean_iast
+            scripts = {"Devanagari": to_script(text, "Devanagari").replace("ञ्ञ", "न्य"),
+                       "Kannada": to_script(text, "Kannada").replace("ಞ್ಞ", "ನ್ಯ")}
+            out.append(Item(s.scid, text, scripts, s.scid))
+    return out
+
+
+def render(backend: str):
+    from . import render as base
+
+    base.OUT_DIR = OUT
+    for v in all_voices():
+        roles = {r for c in CASTS.values() for r, vid in c.items() if vid == v.id}
+        if v.backend == backend and roles:
+            base.BACKENDS[backend]([v], _items(roles))
+
+
+def mix():
+    import numpy as np
+    import soundfile as sf
+    from pedalboard import time_stretch
+    from scipy.signal import resample_poly
+
+    for name, cast in CASTS.items():
+        parts, prev = [], None
+        for scid, role in ROLES.items():
+            d = OUT / cast[role]
+            clip = json.loads((d / "manifest.json").read_text())["clips"][scid]
+            assert not clip["suspect"], f"{cast[role]} {scid}: may skip {clip['suspect']}"
+            x, sr = sf.read(d / clip["file"], dtype="float32")
+            x = time_stretch(x[np.newaxis, :], sr, stretch_factor=SPEED)[0]
+            g = np.gcd(sr, SR)
+            x = resample_poly(x, SR // g, sr // g)
+            loud = np.where(np.abs(x) > 10 ** (-45 / 20))[0]
+            x = x[max(0, loud[0] - SR // 20): loud[-1] + SR // 10]
+            x = np.clip(x * 10 ** (-23 / 20) / np.sqrt(np.mean(x**2)), -0.99, 0.99)
+            if prev:
+                parts.append(np.zeros(int(SR * (0.8 if role != prev else 0.4))))
+            parts.append(x)
+            prev = role
+        y = np.concatenate(parts)
+        sf.write(OUT / f"mn4_opening_{name}.wav", y, SR, subtype="PCM_16")
+        print(name, round(len(y) / SR, 1), "s")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--render", choices=["syspin", "parler", "indicspeak"])
+    ap.add_argument("--mix", action="store_true")
+    a = ap.parse_args()
+    if a.render:
+        render(a.render)
+    if a.mix:
+        mix()

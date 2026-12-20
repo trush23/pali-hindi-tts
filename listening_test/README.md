@@ -119,3 +119,23 @@ Round 1 and 2 clips are kept as they were rated.
 [`notebooks/pali_redo_test.ipynb`](../notebooks/pali_redo_test.ipynb): the fixed Kannada M voice, plus
 Bharati, the female Sanskrit voice of Indic-Speak (`requirements-indicspeak.txt`). Bharati is slow on
 an 18 GB M3 Pro: about 5 to 10 times the length of the audio.
+
+### Round 3 result (2026-12-20)
+
+| Voice | Ease (3 clips; anchors 1) | Quality |
+|---|---|---|
+| Sanskrit Bharati (Indic-Speak) | 5.00 | 5.00 |
+| Sanskrit Aryan (Parler, anchor) | 5 | 5 |
+| Kannada F (SYSPIN, anchor) | 5 | 5 |
+| Kannada M (SYSPIN, skips fixed) | 3.33 | 4.67 |
+
+- Bharati says `ññ` correctly with either spelling; `ळ` is again best for `ḷ`.
+- Kannada M stayed hard to follow without the skips, and too fast even at 85%, so it is left out.
+
+## Suggested casting (not yet confirmed)
+
+Buddha: Aryan. Narrator: SYSPIN Kannada F, or Bharati. Main male speaker: Suresh.
+Female speakers: Bharati, then Anu. `cast_sample.py` makes the opening of MN 4 both ways.
+
+`voice_samples.py` makes one short labeled line in the ten best voices and five untested, deep or
+calm Indic-Speak voices (Aryaman, Chaoba, Adarsh, Deepika, Thoibi).

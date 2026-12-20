@@ -1,0 +1,9 @@
+rater,voice,scid,speed,ease,pace,quality,timestamp
+trush,syspin_kannada_m,mn4:2.3,0.85,3,too fast,5,2026-12-20T11:16:54
+trush,syspin_kannada_m,mn4:22-26.2,1.0,4,too fast,5,2026-12-20T11:17:28
+trush,syspin_kannada_m,mn4:21.1,0.7,3,too slow,4,2026-12-20T11:17:45
+trush,indicspeak_sanskrit_bharati,mn4:22-26.2,0.7,5,too slow,5,2026-12-20T11:18:13
+trush,indicspeak_sanskrit_bharati,mn4:2.3,1.0,5,too fast,5,2026-12-20T11:18:33
+trush,indicspeak_sanskrit_bharati,mn4:21.1,0.85,5,about right,5,2026-12-20T11:18:50
+trush,parler_sanskrit_aryan,mn4:22-26.2,0.85,5,about right,5,2026-12-20T11:19:06
+trush,syspin_kannada_f,mn4:2.3,0.85,5,about right,5,2026-12-20T11:19:26
