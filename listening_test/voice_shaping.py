@@ -64,18 +64,23 @@ def shape(x, sr: int, speed: float = SPEED, semitones: float = 0.0, formants: fl
                         pitch_shift_in_semitones=semitones)[0]
 
 
-def prompts():
-    from . import render as base
-
-    base.OUT_DIR = OUT
-    segs = [s for s in load_segments() if s.scid == LINE]
+def prompt_voices():
+    """Parler voices with the "deep" and "older" descriptions, as voice ids <voice>_prompt_<kind>."""
     by_id = {v.id: v for v in all_voices()}
     made = []
     for vid, name in PROMPT_VOICES.items():
         for kind, text in PROMPTS.items():
             desc = text.format(name=name, person="man" if by_id[vid].gender == "M" else "woman")
             made.append(replace(by_id[vid], id=f"{vid}_prompt_{kind}", extra={"description": desc}))
-    base.BACKENDS["parler"](made, segs)
+    return made
+
+
+def prompts():
+    from . import render as base
+
+    base.OUT_DIR = OUT
+    segs = [s for s in load_segments() if s.scid == LINE]
+    base.BACKENDS["parler"](prompt_voices(), segs)
 
 
 def process():
