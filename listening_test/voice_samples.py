@@ -1,6 +1,7 @@
 """One short labeled line (mn4:1.2) in each top-ten voice, plus untested deep, calm voices.
 
-    python -m listening_test.voice_samples --render    # env: palitts-indicspeak
+    python -m listening_test.voice_samples --render indicspeak    # env: palitts-indicspeak
+    python -m listening_test.voice_samples --render parler        # env: palitts-parler
     python -m listening_test.voice_samples --export    # env: palitts
 """
 
@@ -35,13 +36,21 @@ def _voice(name: str) -> Voice:
                  extra={"speaker": name})
 
 
-def render():
+# Their round-1 clips pause inside anāthapiṇḍikassa, so these two get a new take here
+REMAKE = ["parler_hindi_divya", "parler_chhattisgarhi_bhanu"]
+
+
+def render(backend: str):
     from . import render as base
 
     base.OUT_DIR = OUT
-    bharati = [v for v in base.voices_by_backend("indicspeak")]
     segs = [s for s in load_segments() if s.scid == LINE]
-    base.render_indicspeak(bharati + [_voice(n) for n in EXTRA], segs)
+    voices = base.voices_by_backend(backend)
+    if backend == "indicspeak":
+        voices += [_voice(n) for n in EXTRA]
+    else:
+        voices = [v for v in voices if v.id in REMAKE]
+    base.BACKENDS[backend](voices, segs)
 
 
 def export():
@@ -56,7 +65,7 @@ def export():
 
     (OUT / "page").mkdir(parents=True, exist_ok=True)
     for vid in TOP_TEN + [_voice(n).id for n in EXTRA]:
-        d = (OUT if vid.startswith("indicspeak") else AUDIO_DIR) / vid
+        d = (OUT if vid.startswith("indicspeak") or vid in REMAKE else AUDIO_DIR) / vid
         clip = json.loads((d / "manifest.json").read_text())["clips"][LINE]
         assert not clip.get("suspect"), vid
         x, sr = sf.read(io.BytesIO(normalized_wav_bytes(str(d / clip["file"]))), dtype="float32")
@@ -68,10 +77,10 @@ def export():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--render", action="store_true")
+    ap.add_argument("--render", choices=["indicspeak", "parler"])
     ap.add_argument("--export", action="store_true")
     a = ap.parse_args()
     if a.render:
-        render()
+        render(a.render)
     if a.export:
         export()

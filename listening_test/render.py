@@ -77,14 +77,14 @@ def _failed(wav, sr, iast: str) -> bool:
 
 
 def _generate(synth, sr: int, s, label: str):
-    """Call synth(seed) until no word seems to be missing. Returns (wav, info).
+    """Call synth(seed) until no word seems to be missing or broken in two. Returns (wav, info).
 
-    If every try looks incomplete, keep the one with the fewest suspect words and
+    If every try looks incomplete, keep the one with the fewest problem words and
     record them in the manifest under "suspect".
     """
     import numpy as np
 
-    from .check_words import suspect_words
+    from .check_words import problem_words
 
     best = None
     for attempt in range(TRIES):
@@ -94,13 +94,13 @@ def _generate(synth, sr: int, s, label: str):
         if _failed(wav, sr, s.clean_iast):
             print(f"  {label} {s.scid}: failed generation, attempt {attempt + 1}")
             continue
-        bad = suspect_words(wav, sr, s.clean_iast)
+        bad = problem_words(wav, sr, s.clean_iast)
         if best is None or len(bad) < len(best[1]["suspect"]):
             best = wav, {"sr": sr, "seconds": len(wav) / sr, "synth_s": round(dt, 2),
                          "attempts": attempt + 1, "suspect": bad}
         if not bad:
             break
-        print(f"  {label} {s.scid}: may skip {bad}, attempt {attempt + 1}")
+        print(f"  {label} {s.scid}: {bad}, attempt {attempt + 1}")
     if best is None:
         raise RuntimeError(f"{label} {s.scid}: no usable audio in {TRIES} tries")
     return best

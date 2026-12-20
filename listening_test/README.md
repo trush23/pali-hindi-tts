@@ -139,3 +139,10 @@ Female speakers: Bharati, then Anu. `cast_sample.py` makes the opening of MN 4 b
 
 `voice_samples.py` makes one short labeled line in the ten best voices and five untested, deep or
 calm Indic-Speak voices (Aryaman, Chaoba, Adarsh, Deepika, Thoibi).
+
+`voice_shaping.py` makes lower, older-sounding and slower versions. Processing the audio works on any
+voice and always gives the change asked for. Parler's description prompt is less predictable: with one
+take each, "deep" left Aryan and Anu unchanged and made Divya higher, while "older" lowered Suresh,
+Bhanu and Divya by about 2 semitones.
+
+The word check now also finds pauses of 0.2 s or more inside a word and makes the clip again.

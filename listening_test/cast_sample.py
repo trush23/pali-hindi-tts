@@ -56,6 +56,22 @@ def render(backend: str):
             base.BACKENDS[backend]([v], _items(roles))
 
 
+def recheck():
+    """Forget clips that fail the current word check, so the next --render makes them again."""
+    import soundfile as sf
+
+    from .check_words import problem_words
+
+    for m in OUT.glob("*/manifest.json"):
+        d = json.loads(m.read_text())
+        for i in _items(set(ROLES.values())):
+            c = d["clips"].get(i.scid)
+            if c and (bad := problem_words(*sf.read(m.parent / c["file"], dtype="float32"), i.clean_iast)):
+                print(m.parent.name, i.scid, bad)
+                del d["clips"][i.scid]
+        m.write_text(json.dumps(d, ensure_ascii=False, indent=1))
+
+
 def mix():
     import numpy as np
     import soundfile as sf
@@ -67,7 +83,9 @@ def mix():
         for scid, role in ROLES.items():
             d = OUT / cast[role]
             clip = json.loads((d / "manifest.json").read_text())["clips"][scid]
-            assert not clip["suspect"], f"{cast[role]} {scid}: may skip {clip['suspect']}"
+            if clip["suspect"]:
+                print(f"  note: {cast[role]} {scid}: {clip['suspect']}")
+            assert not any("missing" in w for w in clip["suspect"]), scid
             x, sr = sf.read(d / clip["file"], dtype="float32")
             x = time_stretch(x[np.newaxis, :], sr, stretch_factor=SPEED)[0]
             g = np.gcd(sr, SR)
@@ -87,8 +105,11 @@ def mix():
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--render", choices=["syspin", "parler", "indicspeak"])
+    ap.add_argument("--recheck", action="store_true")
     ap.add_argument("--mix", action="store_true")
     a = ap.parse_args()
+    if a.recheck:
+        recheck()
     if a.render:
         render(a.render)
     if a.mix:
