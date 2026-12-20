@@ -117,6 +117,19 @@ def all_voices() -> list[Voice]:
             license="audio served by SC-Voice",
         )
     )
+    # Added for round 3: the female Sanskrit voice
+    voices.append(
+        Voice(
+            id="indicspeak_sanskrit_bharati",
+            backend="indicspeak",
+            language="Sanskrit",
+            gender="F",
+            script="Devanagari",
+            model="bodhan-ai/indic-speak",
+            license="Indic Open Model License v1.0 + Llama 3.2 Community License",
+            extra={"speaker": "Bharati"},
+        )
+    )
     return voices
 
 

@@ -1,0 +1,91 @@
+rater,voice,issue,phrase,variant,mark,timestamp
+trush,parler_kannada_suresh,ca,ca1,as is,right,2026-12-20T09:59:35
+trush,parler_kannada_suresh,ca,ca1,extra a,almost,2026-12-20T09:59:35
+trush,parler_kannada_suresh,ca,ca1,joined to next word,right,2026-12-20T09:59:35
+trush,syspin_kannada_f,ḷ,l2,as is,right,2026-12-20T10:00:16
+trush,syspin_kannada_f,ḷ,l2,l,wrong,2026-12-20T10:00:16
+trush,syspin_kannada_f,ḷ,l2,d-flap,wrong,2026-12-20T10:00:16
+trush,parler_kannada_suresh,ññ,nn2,as is,wrong,2026-12-20T10:01:05
+trush,parler_kannada_suresh,ññ,nn2,ny,right,2026-12-20T10:01:05
+trush,parler_kannada_suresh,ññ,nn2,nny,right,2026-12-20T10:01:05
+trush,parler_kannada_anu,ca,ca2,extra a,almost,2026-12-20T10:01:44
+trush,parler_kannada_anu,ca,ca2,as is,right,2026-12-20T10:01:44
+trush,parler_kannada_anu,ca,ca2,long ā,right,2026-12-20T10:01:44
+trush,parler_kannada_anu,ca,ca1,joined to next word,right,2026-12-20T10:02:19
+trush,parler_kannada_anu,ca,ca1,as is,right,2026-12-20T10:02:19
+trush,parler_kannada_anu,ca,ca1,extra a,wrong,2026-12-20T10:02:19
+trush,parler_kannada_anu,ḷ,l1,l,wrong,2026-12-20T10:02:43
+trush,parler_kannada_anu,ḷ,l1,as is,right,2026-12-20T10:02:43
+trush,parler_kannada_anu,ḷ,l1,d-flap,wrong,2026-12-20T10:02:43
+trush,syspin_kannada_f,ññ,nn2,ny,right,2026-12-20T10:03:26
+trush,syspin_kannada_f,ññ,nn2,nny,right,2026-12-20T10:03:26
+trush,syspin_kannada_f,ññ,nn2,as is,wrong,2026-12-20T10:03:26
+trush,syspin_kannada_m,ññ,nn1,ny,right,2026-12-20T10:04:21
+trush,syspin_kannada_m,ññ,nn1,nny,right,2026-12-20T10:04:21
+trush,syspin_kannada_m,ññ,nn1,as is,right,2026-12-20T10:04:21
+trush,parler_kannada_anu,ññ,nn1,ny,right,2026-12-20T10:04:48
+trush,parler_kannada_anu,ññ,nn1,nny,right,2026-12-20T10:04:48
+trush,parler_kannada_anu,ññ,nn1,as is,wrong,2026-12-20T10:04:48
+trush,parler_kannada_suresh,ññ,nn1,as is,wrong,2026-12-20T10:05:24
+trush,parler_kannada_suresh,ññ,nn1,nny,right,2026-12-20T10:05:24
+trush,parler_kannada_suresh,ññ,nn1,ny,right,2026-12-20T10:05:24
+trush,syspin_kannada_f,ca,ca1,extra a,wrong,2026-12-20T10:05:59
+trush,syspin_kannada_f,ca,ca1,joined to next word,almost,2026-12-20T10:05:59
+trush,syspin_kannada_f,ca,ca1,as is,right,2026-12-20T10:05:59
+trush,parler_sanskrit_aryan,ññ,nn2,nny,right,2026-12-20T10:06:34
+trush,parler_sanskrit_aryan,ññ,nn2,as is,wrong,2026-12-20T10:06:34
+trush,parler_sanskrit_aryan,ññ,nn2,ny,right,2026-12-20T10:06:34
+trush,syspin_kannada_m,ḷ,l2,l,wrong,2026-12-20T10:21:47
+trush,syspin_kannada_m,ḷ,l2,as is,almost,2026-12-20T10:21:47
+trush,syspin_kannada_m,ḷ,l2,d-flap,wrong,2026-12-20T10:21:47
+trush,parler_sanskrit_aryan,ññ,nn1,nny,right,2026-12-20T10:22:22
+trush,parler_sanskrit_aryan,ññ,nn1,as is,wrong,2026-12-20T10:22:22
+trush,parler_sanskrit_aryan,ññ,nn1,ny,right,2026-12-20T10:22:22
+trush,syspin_kannada_f,ññ,nn1,as is,almost,2026-12-20T10:22:58
+trush,syspin_kannada_f,ññ,nn1,nny,almost,2026-12-20T10:22:58
+trush,syspin_kannada_f,ññ,nn1,ny,right,2026-12-20T10:22:58
+trush,parler_kannada_suresh,ḷ,l1,l,almost,2026-12-20T10:23:24
+trush,parler_kannada_suresh,ḷ,l1,as is,right,2026-12-20T10:23:24
+trush,parler_kannada_suresh,ḷ,l1,d-flap,wrong,2026-12-20T10:23:24
+trush,parler_sanskrit_aryan,ḷ,l1,l,almost,2026-12-20T10:23:47
+trush,parler_sanskrit_aryan,ḷ,l1,as is,right,2026-12-20T10:23:47
+trush,parler_sanskrit_aryan,ḷ,l1,d-flap,wrong,2026-12-20T10:23:47
+trush,parler_kannada_suresh,ca,ca2,extra a,almost,2026-12-20T10:24:21
+trush,parler_kannada_suresh,ca,ca2,long ā,almost,2026-12-20T10:24:21
+trush,parler_kannada_suresh,ca,ca2,as is,almost,2026-12-20T10:24:21
+trush,parler_sanskrit_aryan,ḷ,l2,l,wrong,2026-12-20T10:24:46
+trush,parler_sanskrit_aryan,ḷ,l2,d-flap,wrong,2026-12-20T10:24:46
+trush,parler_sanskrit_aryan,ḷ,l2,as is,right,2026-12-20T10:24:46
+trush,syspin_kannada_m,ññ,nn2,ny,right,2026-12-20T10:25:29
+trush,syspin_kannada_m,ññ,nn2,nny,almost,2026-12-20T10:25:29
+trush,syspin_kannada_m,ññ,nn2,as is,wrong,2026-12-20T10:25:29
+trush,parler_kannada_suresh,ḷ,l2,d-flap,right,2026-12-20T10:26:16
+trush,parler_kannada_suresh,ḷ,l2,l,almost,2026-12-20T10:26:16
+trush,parler_kannada_suresh,ḷ,l2,as is,right,2026-12-20T10:26:16
+trush,parler_sanskrit_aryan,ca,ca2,long ā,almost,2026-12-20T10:27:02
+trush,parler_sanskrit_aryan,ca,ca2,as is,right,2026-12-20T10:27:02
+trush,parler_sanskrit_aryan,ca,ca2,extra a,almost,2026-12-20T10:27:02
+trush,parler_sanskrit_aryan,ca,ca1,joined to next word,right,2026-12-20T10:27:38
+trush,parler_sanskrit_aryan,ca,ca1,extra a,right,2026-12-20T10:27:38
+trush,parler_sanskrit_aryan,ca,ca1,as is,right,2026-12-20T10:27:38
+trush,parler_kannada_anu,ññ,nn2,nny,right,2026-12-20T10:28:01
+trush,parler_kannada_anu,ññ,nn2,as is,wrong,2026-12-20T10:28:01
+trush,parler_kannada_anu,ññ,nn2,ny,almost,2026-12-20T10:28:01
+trush,syspin_kannada_f,ca,ca2,extra a,wrong,2026-12-20T10:28:35
+trush,syspin_kannada_f,ca,ca2,long ā,almost,2026-12-20T10:28:35
+trush,syspin_kannada_f,ca,ca2,as is,almost,2026-12-20T10:28:35
+trush,syspin_kannada_m,ca,ca1,as is,right,2026-12-20T10:29:18
+trush,syspin_kannada_m,ca,ca1,extra a,almost,2026-12-20T10:29:18
+trush,syspin_kannada_m,ca,ca1,joined to next word,almost,2026-12-20T10:29:18
+trush,parler_kannada_anu,ḷ,l2,as is,right,2026-12-20T10:29:42
+trush,parler_kannada_anu,ḷ,l2,d-flap,wrong,2026-12-20T10:29:42
+trush,parler_kannada_anu,ḷ,l2,l,almost,2026-12-20T10:29:42
+trush,syspin_kannada_f,ḷ,l1,l,almost,2026-12-20T10:30:01
+trush,syspin_kannada_f,ḷ,l1,d-flap,wrong,2026-12-20T10:30:01
+trush,syspin_kannada_f,ḷ,l1,as is,right,2026-12-20T10:30:01
+trush,syspin_kannada_m,ca,ca2,extra a,right,2026-12-20T10:30:28
+trush,syspin_kannada_m,ca,ca2,long ā,right,2026-12-20T10:30:28
+trush,syspin_kannada_m,ca,ca2,as is,wrong,2026-12-20T10:30:28
+trush,syspin_kannada_m,ḷ,l1,as is,right,2026-12-20T10:31:07
+trush,syspin_kannada_m,ḷ,l1,l,almost,2026-12-20T10:31:07
+trush,syspin_kannada_m,ḷ,l1,d-flap,right,2026-12-20T10:31:07

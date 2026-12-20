@@ -66,6 +66,46 @@ def _write_wav(path, audio, sr):
     sf.write(str(path), audio, sr, subtype="PCM_16")
 
 
+TRIES = 6
+# Coqui's default (1.0) varies sound lengths so much that SYSPIN Kannada M skips words.
+SYSPIN_DURATION_NOISE = 0.4
+
+
+def _failed(wav, sr, iast: str) -> bool:
+    """True for clips that are near-silent or far too short to contain the text."""
+    return wav.size < 2 or abs(wav).max() < 0.03 or len(iast) / (wav.size / sr) > 30
+
+
+def _generate(synth, sr: int, s, label: str):
+    """Call synth(seed) until no word seems to be missing. Returns (wav, info).
+
+    If every try looks incomplete, keep the one with the fewest suspect words and
+    record them in the manifest under "suspect".
+    """
+    import numpy as np
+
+    from .check_words import suspect_words
+
+    best = None
+    for attempt in range(TRIES):
+        t0 = time.time()
+        wav = np.asarray(synth(_seed(getattr(s, "seed_key", s.scid)) + attempt), dtype="float32").squeeze()
+        dt = time.time() - t0
+        if _failed(wav, sr, s.clean_iast):
+            print(f"  {label} {s.scid}: failed generation, attempt {attempt + 1}")
+            continue
+        bad = suspect_words(wav, sr, s.clean_iast)
+        if best is None or len(bad) < len(best[1]["suspect"]):
+            best = wav, {"sr": sr, "seconds": len(wav) / sr, "synth_s": round(dt, 2),
+                         "attempts": attempt + 1, "suspect": bad}
+        if not bad:
+            break
+        print(f"  {label} {s.scid}: may skip {bad}, attempt {attempt + 1}")
+    if best is None:
+        raise RuntimeError(f"{label} {s.scid}: no usable audio in {TRIES} tries")
+    return best
+
+
 def render_syspin(voices, segs):
     from huggingface_hub import hf_hub_download
     import torch
@@ -87,13 +127,14 @@ def render_syspin(voices, segs):
                     tts_config_path=cfg_path,
                     use_cuda=False,
                 )
-            torch.manual_seed(_seed(getattr(s, "seed_key", s.scid)))
-            t0 = time.time()
-            wav = synth.tts(text)
-            dt = time.time() - t0
-            sr = synth.output_sample_rate
-            _write_wav(cache.wav(s), wav, sr)
-            cache.put(s, text=text, subs=subs, sr=sr, seconds=len(wav) / sr, synth_s=round(dt, 2))
+                synth.tts_model.inference_noise_scale_dp = SYSPIN_DURATION_NOISE
+            def speak(seed):
+                torch.manual_seed(seed)
+                return synth.tts(text)
+
+            wav, info = _generate(speak, synth.output_sample_rate, s, v.id)
+            _write_wav(cache.wav(s), wav, info["sr"])
+            cache.put(s, text=text, subs=subs, duration_noise=SYSPIN_DURATION_NOISE, **info)
         print(f"  {v.id}: ok")
 
 
@@ -123,14 +164,6 @@ def render_mms(voices, segs):
         print(f"  {v.id}: ok")
 
 
-PARLER_TRIES = 5
-
-
-def _failed(wav, sr, iast: str) -> bool:
-    """True for clips that are near-silent or far too short to contain the text."""
-    return wav.size < 2 or abs(wav).max() < 0.03 or len(iast) / (wav.size / sr) > 30
-
-
 def render_parler(voices, segs):
     import torch
     from parler_tts import ParlerTTSForConditionalGeneration
@@ -155,10 +188,9 @@ def render_parler(voices, segs):
                 desc_tok = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
             d = desc_tok(desc, return_tensors="pt").to(device)
             p = tok(text, return_tensors="pt").to(device)
-            # Sampling occasionally yields a near-silent or cut-off clip; retry with a new seed.
-            for attempt in range(PARLER_TRIES):
-                torch.manual_seed(_seed(getattr(s, "seed_key", s.scid)) + attempt)
-                t0 = time.time()
+
+            def speak(seed):
+                torch.manual_seed(seed)
                 with torch.no_grad():
                     out = model.generate(
                         input_ids=d.input_ids,
@@ -166,16 +198,49 @@ def render_parler(voices, segs):
                         prompt_input_ids=p.input_ids,
                         prompt_attention_mask=p.attention_mask,
                     )
-                dt = time.time() - t0
-                wav = out.cpu().numpy().squeeze()
-                sr = model.config.sampling_rate
-                if not _failed(wav, sr, s.clean_iast):
-                    break
-                print(f"  {v.id} {s.scid}: failed generation, attempt {attempt + 1}")
-            else:
-                raise RuntimeError(f"{v.id} {s.scid}: no usable audio in {PARLER_TRIES} tries")
-            _write_wav(cache.wav(s), wav, sr)
-            cache.put(s, text=key, subs={}, sr=sr, seconds=len(wav) / sr, synth_s=round(dt, 2), device=device, attempts=attempt + 1)
+                return out.cpu().numpy()
+
+            wav, info = _generate(speak, model.config.sampling_rate, s, v.id)
+            _write_wav(cache.wav(s), wav, info["sr"])
+            cache.put(s, text=key, subs={}, device=device, **info)
+        print(f"  {v.id}: ok")
+
+
+def render_indicspeak(voices, segs):
+    """Indic-Speak from the official gated repo, using its own inference.py."""
+    import sys
+
+    import torch
+    from huggingface_hub import snapshot_download
+
+    repo = snapshot_download("bodhan-ai/indic-speak", ignore_patterns=["*.pyc", "*.png"])
+    sys.path.insert(0, repo)
+    tts = None
+    for v in voices:
+        cache = Cache(v)
+        for s in segs:
+            text = _script_text(s, v)
+            if cache.fresh(s, text):
+                continue
+            if tts is None:
+                from inference import TTS
+
+                # The repo loads its decoder with weights_only=False, which can run code. Force the safe mode.
+                load = torch.load
+                torch.load = lambda *a, **k: load(*a, **{**k, "weights_only": True})
+                try:
+                    tts = TTS(repo, device="mps" if torch.backends.mps.is_available() else "cpu")
+                finally:
+                    torch.load = load
+            # ~82 tokens per second of audio; the cap stops runaway generations
+            cap = int(82 * (len(s.clean_iast) / 5 + 3))
+
+            def speak(seed):
+                return tts(text, speaker=v.extra["speaker"], seed=seed, max_new_tokens=cap)
+
+            wav, info = _generate(speak, tts.sample_rate, s, v.id)
+            _write_wav(cache.wav(s), wav, info["sr"])
+            cache.put(s, text=text, subs={}, **info)
         print(f"  {v.id}: ok")
 
 
@@ -212,6 +277,7 @@ BACKENDS = {
     "mms": render_mms,
     "parler": render_parler,
     "aditi": render_aditi,
+    "indicspeak": render_indicspeak,
 }
 
 

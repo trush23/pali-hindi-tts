@@ -91,3 +91,31 @@ pace at 100%, 85% and 70% speed. To make the clips again:
 python -m listening_test.round2 --backend syspin --stretch
 conda run -n palitts-parler python -m listening_test.round2 --backend parler
 ```
+
+## Round 2 result (2026-12-20)
+
+| Voice | Ease (3 clips) |
+|---|---|
+| Sanskrit Aryan (Parler) | 4.67 |
+| Kannada F (SYSPIN) | 4.67 |
+| Kannada Anu, Suresh (Parler) | 4.33 each |
+| Kannada M (SYSPIN) | 3.00 |
+
+- `ññ`: spell it `न्य` / `ನ್ಯ`. Right in 9 of 10 clips, against 0 of 10 for `ञ्ञ`.
+- `ḷ`: keep `ळ` / `ಳ` (9 of 10 right). `ल` and `ड़` are worse.
+- `ca`: right in mid-phrase (5 of 5), weaker at the end of a phrase (2 of 5). No respelling clearly helped.
+- Pace: 85% speed was easiest to follow (4.6). 70% was mostly too slow.
+
+## Skipped words
+
+SYSPIN Kannada M sometimes skipped words. Its random sound lengths (`inference_noise_scale_dp`,
+default 1.0) were the cause, not input length. At 0.4, two runs of 265 words had no likely skips;
+the default had 11, 4 and 0. `render.py` now uses 0.4 for all SYSPIN voices. It also checks every new
+clip with forced alignment (`check_words.py`) and tries again if a word seems to be missing.
+Round 1 and 2 clips are kept as they were rated.
+
+## Round 3: redo
+
+[`notebooks/pali_redo_test.ipynb`](../notebooks/pali_redo_test.ipynb): the fixed Kannada M voice, plus
+Bharati, the female Sanskrit voice of Indic-Speak (`requirements-indicspeak.txt`). Bharati is slow on
+an 18 GB M3 Pro: about 5 to 10 times the length of the audio.

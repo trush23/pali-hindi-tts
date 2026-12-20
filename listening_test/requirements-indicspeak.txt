@@ -1,0 +1,11 @@
+# env: palitts-indicspeak (python 3.11): Indic-Speak only. Gated: accept the terms at
+# https://huggingface.co/bodhan-ai/indic-speak first. Newer torch breaks snac.
+torch==2.7.1
+torchaudio==2.7.1
+transformers>=5,<6
+accelerate
+snac
+soundfile
+numpy
+pyyaml
+aksharamukha==2.3
