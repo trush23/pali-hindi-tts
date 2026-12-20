@@ -1,7 +1,7 @@
 """A short multi-voice sample: the opening of MN 4 (mn4:1.1 to 2.12).
 
 Uses what the listening tests settled: ññ spelled "ny", 85% speed, and a check for
-skipped words. Two versions, differing only in the narrator.
+skipped or broken words. CASTS["chosen"] is the cast picked after the listening tests.
 
     python -m listening_test.cast_sample --render syspin        # env: palitts
     python -m listening_test.cast_sample --render parler        # env: palitts-parler
@@ -28,6 +28,8 @@ _role = ["narrator"] * 4 + ["brahmin"] * 2 + ["buddha"] * 3 + ["brahmin"] * 2 + 
 ROLES = {f"mn4:{i}": r for i, r in zip(_ids, _role)}
 
 CASTS = {
+    "chosen": {"narrator": "syspin_kannada_f", "buddha": "parler_sanskrit_aryan",
+               "brahmin": "indicspeak_sanskrit_aryaman"},
     "narrator_kannada_f": {"narrator": "syspin_kannada_f", "buddha": "parler_sanskrit_aryan",
                            "brahmin": "parler_kannada_suresh"},
     "narrator_bharati": {"narrator": "indicspeak_sanskrit_bharati", "buddha": "parler_sanskrit_aryan",
@@ -49,8 +51,10 @@ def _items(roles: set[str]) -> list[Item]:
 def render(backend: str):
     from . import render as base
 
+    from .voice_samples import EXTRA, _voice  # imports SPEED from here, so not at the top
+
     base.OUT_DIR = OUT
-    for v in all_voices():
+    for v in all_voices() + [_voice(n) for n in EXTRA]:
         roles = {r for c in CASTS.values() for r, vid in c.items() if vid == v.id}
         if v.backend == backend and roles:
             base.BACKENDS[backend]([v], _items(roles))
