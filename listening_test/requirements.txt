@@ -12,3 +12,4 @@ matplotlib
 ipywidgets
 ipykernel
 pedalboard  # pitch-preserving slow-down for round 2
+imageio-ffmpeg  # ffmpeg binary, to add chapters to the audiobook (sutta_audio)

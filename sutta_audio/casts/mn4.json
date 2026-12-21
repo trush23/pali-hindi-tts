@@ -1,0 +1,68 @@
+{
+ "sutta": "mn4",
+ "title": "Bhayabheravasutta (MN 4)",
+ "album": "Majjhima Nikāya",
+ "speeches": [
+  "brahmin",
+  "buddha",
+  "brahmin",
+  "buddha",
+  "brahmin"
+ ],
+ "cast": {
+  "_help": "One entry per speaker. voice: an id from 'python -m sutta_audio --voices'. speed: 1.0 = as rendered (default 0.85). semitones: pitch, negative = lower. formants: below 1 = darker, older (0.93 is a good start). prompt: Parler voices only, replaces the voice description; {name} is the speaker's name. lines: speed for single segments.",
+  "narrator": {
+   "voice": "indicspeak_sanskrit_bharati",
+   "speed": 0.85,
+   "semitones": -2
+  },
+  "buddha": {
+   "voice": "parler_sanskrit_aryan",
+   "speed": 0.85
+  },
+  "brahmin": {
+   "voice": "parler_kannada_suresh",
+   "speed": 0.75,
+   "prompt": "{name}, an elderly man with a deep, aged voice, speaks slowly, gently and calmly at a low pitch. The recording is of very high quality, very clear and close up, with no background noise."
+  }
+ },
+ "roles": {},
+ "chapters": [
+  [
+   "mn4:0.1",
+   "Bhayabheravasutta"
+  ],
+  [
+   "mn4:2.1",
+   "Jāṇussoṇi"
+  ],
+  [
+   "mn4:3.1",
+   "Soḷasapariyāya (sixteen ways)"
+  ],
+  [
+   "mn4:20.1",
+   "Bhayabherava (fear and dread)"
+  ],
+  [
+   "mn4:21.1",
+   "Asammohadhamma (not deluded)"
+  ],
+  [
+   "mn4:22-26.1",
+   "Jhāna (absorptions)"
+  ],
+  [
+   "mn4:27.1",
+   "Tisso vijjā (three knowledges)"
+  ],
+  [
+   "mn4:34.1",
+   "Dve atthavasā (two reasons)"
+  ],
+  [
+   "mn4:35.1",
+   "Saraṇagamana (going for refuge)"
+  ]
+ ]
+}
