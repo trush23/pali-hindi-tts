@@ -56,7 +56,7 @@ def main():
     rows = plan(a.sutta)  # prints notes on the speaker assignment once
     if a.plan:
         for seg, vc in rows:
-            print(f"{seg.scid:12} {seg.role:9} {vc.voice} {vc.speed:.0%} {vc.semitones:+g} st"
+            print(f"{seg.scid:12} {seg.role:9} {vc.clips} {vc.speed:.0%} {vc.semitones:+g} st"
                   f"{f' formants {vc.formants:g}' if vc.formants != 1 else ''}  {seg.iast[:40]}")
         return
     from .text import load_config
@@ -76,6 +76,10 @@ def main():
         failed = [b for b, p in procs if p.wait() != 0]
         if failed:
             sys.exit(f"rendering failed for: {', '.join(failed)}")
+    if any(vc.convert_to for _, vc in rows):
+        from .convert import convert
+
+        convert(a.sutta)
     build(a.sutta)
 
 

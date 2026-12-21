@@ -179,7 +179,13 @@
   "suttas": [
    "mn44"
   ],
-  "important": true
+  "important": true,
+  "voice": {
+   "voice": "parler_kannada_anu",
+   "convert_to": "parler_hindi_divya",
+   "speed": 0.85,
+   "treble": 3
+  }
  },
  "dhananjani": {
   "type": "woman",

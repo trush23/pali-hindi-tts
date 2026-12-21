@@ -1,0 +1,110 @@
+"""Put one voice's sound on another voice's pronunciation ("convert_to" in a cast entry).
+
+    python -m sutta_audio.convert mn44        # env: palitts (python -m sutta_audio runs it too)
+
+OpenVoice v2 (through coqui-tts) converts each rendered chunk. The target needs clips in
+cache/audio/<voice>/ from the first listening test, which serve as the reference. Conversion can lose a word the source had, so
+each chunk goes through the word check again and is converted again, up to six tries, with a new
+seed. Results are cached in cache/sutta/raw/<voice>__<target>__openvoice/ and redone only when the
+source clip changes.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+
+from listening_test import AUDIO_DIR
+
+from .render import RAW_DIR, plan
+
+MODEL = "voice_conversion_models/multilingual/multi-dataset/openvoice_v2"
+TRIES = 6
+
+
+def reference(target: str) -> str:
+    """The target's round 1 clips (MN 4), leveled and joined into one file."""
+    import numpy as np
+    import soundfile as sf
+
+    parts, sr = [], None
+    for p in sorted((AUDIO_DIR / target).glob("*.wav")):
+        x, sr = sf.read(p, dtype="float32")
+        loud = np.flatnonzero(np.abs(x) > 0.003)
+        x = x[loud[0]: loud[-1]]
+        parts += [x * 0.07 / np.sqrt(np.mean(x**2)), np.zeros(sr // 5, dtype="float32")]
+    if not parts:
+        raise FileNotFoundError(f"no reference clips for {target} in {AUDIO_DIR / target}")
+    f = RAW_DIR.parent / f"reference_{target}.wav"
+    sf.write(f, np.clip(np.concatenate(parts), -0.99, 0.99), sr)
+    return str(f)
+
+
+def _torchaudio_load(path, *_, **__):
+    """torchaudio.load without torchcodec, which needs a system FFmpeg."""
+    import soundfile as sf
+    import torch
+
+    x, sr = sf.read(str(path), dtype="float32", always_2d=True)
+    return torch.from_numpy(x.T.copy()), sr
+
+
+def convert(sutta: str, only: set[str] | None = None):
+    import soundfile as sf
+
+    jobs: dict[tuple[str, str], list] = {}
+    for seg, vc in plan(sutta, warn=lambda *_: None):
+        if vc.convert_to and (only is None or seg.scid in only):
+            jobs.setdefault((vc.voice, vc.convert_to), []).append((seg, vc))
+    model = None
+    for (source, target), rows in jobs.items():
+        src = json.loads((RAW_DIR / source / "manifest.json").read_text())["clips"]
+        out = RAW_DIR / rows[0][1].clips
+        out.mkdir(parents=True, exist_ok=True)
+        mpath = out / "manifest.json"
+        data = json.loads(mpath.read_text()) if mpath.exists() else {"source": source, "target": target, "clips": {}}
+        ref = None
+        for i in (i for seg, _ in rows for i in seg.items()):
+            clip = RAW_DIR / source / src[i.scid]["file"]
+            key = hashlib.sha1(clip.read_bytes()).hexdigest()[:16]
+            old = data["clips"].get(i.scid)
+            if old and old["from"] == key and (out / old["file"]).exists():
+                continue
+            if model is None:
+                import torch
+                import torchaudio
+                from TTS.api import TTS
+
+                from listening_test.check_words import problem_words
+
+                torchaudio.load = _torchaudio_load
+                model = TTS(MODEL)
+            ref = ref or reference(target)
+            best = None
+            for k in range(TRIES):
+                torch.manual_seed(k)
+                tmp = out / "try.wav"
+                model.voice_conversion_to_file(source_wav=str(clip), target_wav=ref, file_path=str(tmp))
+                x, sr = sf.read(tmp, dtype="float32")
+                bad = problem_words(x, sr, i.clean_iast)
+                if best is None or len(bad) < len(best[1]):
+                    best = x, bad, k + 1
+                if not bad:
+                    break
+                print(f"  {out.name} {i.scid}: {bad}, attempt {k + 1}")
+            tmp.unlink()
+            x, bad, k = best
+            sf.write(out / clip.name, x, sr, subtype="PCM_16")
+            data["clips"][i.scid] = {"file": clip.name, "from": key, "sr": sr, "seconds": len(x) / sr,
+                                     "attempts": k, "suspect": bad}
+            mpath.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+        print(f"  {out.name}: ok")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sutta")
+    ap.add_argument("--only", nargs="*", help="only these segment ids")
+    a = ap.parse_args()
+    convert(a.sutta, set(a.only) if a.only else None)

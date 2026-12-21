@@ -66,13 +66,15 @@ def segment_clip(seg, vc, clips: dict):
 
     from listening_test.voice_shaping import shape
 
-    vid = vc.voice
+    vid = vc.clips
     items = seg.items()
     missing = [i.scid for i in items if i.scid not in clips]
     if missing:
         raise FileNotFoundError(f"{vid}: not rendered yet: {', '.join(missing)}")
     entries = [clips[i.scid] for i in items]
-    key = hashlib.sha1(json.dumps([VERSION, vc.__dict__, entries], sort_keys=True,
+    # newer settings count only when used, so clips made before they existed stay valid
+    settings = {k: v for k, v in vc.__dict__.items() if v or k not in ("convert_to", "treble")}
+    key = hashlib.sha1(json.dumps([VERSION, settings, entries], sort_keys=True,
                                   ensure_ascii=False).encode()).hexdigest()[:16]
     doubts = [w for e in entries for w in e.get("suspect", [])]
     out = CLIPS_DIR / seg.scid.split(":")[0] / f"{seg.scid.replace(':', '_')}.{key}.wav"
@@ -92,6 +94,10 @@ def segment_clip(seg, vc, clips: dict):
             parts.append(np.zeros(int(SR * gap / vc.speed), dtype="float32"))
     x = np.concatenate(parts)
     x = shape(x, SR, speed=vc.speed, semitones=vc.semitones, formants=vc.formants)
+    if vc.treble:
+        from pedalboard import HighShelfFilter
+
+        x = HighShelfFilter(cutoff_frequency_hz=3000, gain_db=vc.treble)(x, SR)
     x = _trim(x, SR)
     x = np.clip(x * 10 ** (LEVEL_DB / 20) / np.sqrt(np.mean(x**2) + 1e-12), -0.99, 0.99).astype("float32")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -155,7 +161,7 @@ def build(sutta: str, keep_wav: bool = False):
     parts, report, chapters, doubts_all = [np.zeros(int(SR * LEAD_IN), dtype="float32")], [], [], []
     t, prev = LEAD_IN, None
     for seg, vc in plan(sutta):
-        vid = vc.voice
+        vid = vc.clips
         clips = manifests.setdefault(vid, _manifest(vid))
         x, doubts = segment_clip(seg, vc, clips)
         if prev is not None:

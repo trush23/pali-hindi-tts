@@ -72,6 +72,8 @@ should sound. MN 4 holds the approved cast:
 | `speed` | 1.0 = as the model made it; default 0.85 |
 | `semitones` | pitch; -2 is two semitones lower |
 | `formants` | below 1 sounds darker and older (0.93 is a good start); 1 = unchanged |
+| `convert_to` | a second voice id: keeps the first voice's pronunciation and puts the second one's sound on it (OpenVoice) |
+| `treble` | dB added above 3 kHz, for a crisper sound; 0 = unchanged |
 | `prompt` | Parler voices only: a description that replaces the voice's own; `{name}` is the speaker's name. Hit and miss, so listen before you keep it |
 | `lines` | speed of single segments, e.g. `{"mn4:2.3": 0.9}` |
 

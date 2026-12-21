@@ -30,6 +30,13 @@ class Voicing:
     speed: float = DEFAULT_SPEED
     semitones: float = 0.0
     formants: float = 1.0  # 0.93 = formants 7% lower, an older, larger-sounding voice
+    convert_to: str = ""  # put this voice's sound on the rendered clip (see convert.py)
+    treble: float = 0.0  # dB added above 3 kHz, for a crisper sound
+
+    @property
+    def clips(self) -> str:
+        """The folder under RAW_DIR with the clips to build from."""
+        return f"{self.voice}__{self.convert_to}__openvoice" if self.convert_to else self.voice
 
 
 def _prompt_voice(base, prompt: str):
@@ -66,7 +73,7 @@ def _entry(e) -> dict:
     return dict(e)
 
 
-TWEAKS = ("speed", "semitones", "formants", "prompt", "lines")
+TWEAKS = ("speed", "semitones", "formants", "treble", "prompt", "lines")
 
 
 def cast_of(cfg: dict) -> dict:
@@ -114,6 +121,8 @@ def voicing(cast: dict, role: str, scid: str, voices: dict) -> Voicing:
     "prompt" (Parler voices only) replaces the voice description, e.g. "{name}, an elderly man
     with a deep voice, speaks slowly and calmly." "lines" in an entry, or "_lines" in the cast,
     sets the speed of single segments: {"mn4:2.3": 0.9}.
+    "convert_to": a second voice id; the first voice's pronunciation gets the second one's sound.
+    "treble": dB added above 3 kHz.
     New voices from prompts are added to `voices`."""
     if role not in cast:
         raise KeyError(f"the cast has no voice for {role!r}")
@@ -129,9 +138,13 @@ def voicing(cast: dict, role: str, scid: str, voices: dict) -> Voicing:
         same = [k for k, o in voices.items() if k.startswith(vid + "_") and o.extra == v.extra]
         vid = same[0] if same else v.id
         voices.setdefault(vid, v)
+    target = entry.get("convert_to", "")
+    if target and target not in voices:
+        raise KeyError(f"cast for {role!r}: unknown voice {target!r} in convert_to")
     lines = {**cast.get("_lines", {}), **entry.get("lines", {})}
     return Voicing(vid, float(lines.get(scid, entry.get("speed", DEFAULT_SPEED))),
-                   float(entry.get("semitones", 0.0)), float(entry.get("formants", 1.0)))
+                   float(entry.get("semitones", 0.0)), float(entry.get("formants", 1.0)),
+                   target, float(entry.get("treble", 0.0)))
 
 
 def plan(sutta: str, warn=print, voices: dict | None = None):
