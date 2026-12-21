@@ -1,19 +1,96 @@
 {
- "_help": "A voice for each kind of character. A sutta's cast file and _characters.json win over this. Same entry format as a cast: voice, speed, semitones, formants, prompt (Parler only). DRAFT: the types beyond narrator, buddha and brahmin are suggestions from Trush's picks, not yet heard together.",
- "narrator": {"voice": "indicspeak_sanskrit_bharati", "speed": 0.85, "semitones": -2},
- "buddha": {"voice": "parler_sanskrit_aryan", "speed": 0.85},
- "brahmin": {"voice": "parler_kannada_suresh_prompt_older", "speed": 0.75},
- "mendicants": {"voice": "indicspeak_sanskrit_aryaman", "speed": 0.85},
- "disciple": {"voice": "indicspeak_manipuri_chaoba", "speed": 0.8},
- "wanderer": {"voice": "parler_chhattisgarhi_bhanu", "speed": 0.75},
- "jain": {"voice": "syspin_kannada_m", "speed": 0.72},
- "king": {"voice": "indicspeak_sanskrit_aryaman", "speed": 0.8, "semitones": -2, "formants": 0.93},
- "prince": {"voice": "indicspeak_sanskrit_aryaman", "speed": 0.85},
- "householder": {"voice": "parler_kannada_suresh", "speed": 0.8},
- "person": {"voice": "parler_kannada_suresh", "speed": 0.8},
- "deity": {"voice": "parler_kannada_suresh_prompt_deep", "speed": 0.8},
- "mara": {"voice": "parler_chhattisgarhi_bhanu", "speed": 0.78, "semitones": -3, "formants": 0.93},
- "nun": {"voice": "indicspeak_manipuri_thoibi", "speed": 0.85},
- "queen": {"voice": "parler_kannada_anu", "speed": 0.85},
- "woman": {"voice": "indicspeak_kannada_deepika", "speed": 0.85}
+ "_help": "A voice for each kind of character; a sutta's cast and _characters.json win over this. Entry format as in a cast: voice, speed, semitones, formants, prompt (Parler only). A type can list several voices: characters of that type in one sutta take them in turn. Only narrator, buddha and mendicants are Trush's picks; the rest are suggestions.",
+ "narrator": {
+  "voice": "indicspeak_sanskrit_bharati",
+  "speed": 0.85,
+  "semitones": -2
+ },
+ "buddha": {
+  "voice": "parler_sanskrit_aryan",
+  "speed": 0.85
+ },
+ "brahmin": [
+  {
+   "voice": "parler_kannada_suresh_prompt_older",
+   "speed": 0.75
+  },
+  {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "speed": 0.75,
+   "semitones": -1
+  }
+ ],
+ "mendicants": {
+  "voice": "parler_kannada_suresh_prompt_older",
+  "speed": 0.75
+ },
+ "disciple": {
+  "voice": "indicspeak_manipuri_chaoba",
+  "speed": 0.8
+ },
+ "wanderer": [
+  {
+   "voice": "parler_chhattisgarhi_bhanu",
+   "speed": 0.75
+  },
+  {
+   "voice": "syspin_kannada_m",
+   "speed": 0.72
+  }
+ ],
+ "jain": {
+  "voice": "syspin_kannada_m",
+  "speed": 0.72
+ },
+ "king": {
+  "voice": "indicspeak_sanskrit_aryaman",
+  "speed": 0.8,
+  "semitones": -2,
+  "formants": 0.93
+ },
+ "prince": {
+  "voice": "indicspeak_sanskrit_aryaman",
+  "speed": 0.85
+ },
+ "householder": {
+  "voice": "parler_kannada_suresh",
+  "speed": 0.8
+ },
+ "person": {
+  "voice": "parler_kannada_suresh",
+  "speed": 0.8
+ },
+ "deity": {
+  "voice": "parler_kannada_suresh_prompt_deep",
+  "speed": 0.8
+ },
+ "mara": {
+  "voice": "parler_chhattisgarhi_bhanu",
+  "speed": 0.78,
+  "semitones": -3,
+  "formants": 0.93
+ },
+ "nun": {
+  "voice": "indicspeak_manipuri_thoibi",
+  "speed": 0.85
+ },
+ "queen": {
+  "voice": "parler_kannada_anu",
+  "speed": 0.85
+ },
+ "woman": {
+  "voice": "indicspeak_kannada_deepika",
+  "speed": 0.85
+ },
+ "monk": [
+  {
+   "voice": "syspin_kannada_m",
+   "speed": 0.72
+  },
+  {
+   "voice": "indicspeak_sanskrit_aryaman",
+   "speed": 0.85,
+   "semitones": -1
+  }
+ ]
 }

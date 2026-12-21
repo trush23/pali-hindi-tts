@@ -1,5 +1,5 @@
 {
- "_help": "Recurring characters, made by survey.py. type picks the voice from _defaults.json; add \"voice\" (same format as a cast entry) to give a character a voice of their own in every sutta. Types are guesses: check them.",
+ "_help": "Characters found by survey.py, with the suttas they speak in. type picks the voice from _defaults.json. Important disciples (important: true) are meant to get a voice of their own: add \"voice\" (a cast entry), used in every sutta. Anyone else can be told apart from others of the same type with speed, semitones or formants, or \"variant\" (which voice of the type's list). Types are guesses: check them.",
  "abhaya": {
   "type": "prince",
   "suttas": [
@@ -42,7 +42,8 @@
    "mn143",
    "mn146",
    "mn152"
-  ]
+  ],
+  "important": true
  },
  "anathapindika": {
   "type": "householder",
@@ -64,19 +65,21 @@
    "mn68",
    "mn127",
    "mn128"
-  ]
+  ],
+  "important": true
  },
  "arittha": {
-  "type": "person",
+  "type": "monk",
   "suttas": [
    "mn22"
   ]
  },
  "assaji": {
-  "type": "person",
+  "type": "disciple",
   "suttas": [
    "mn35"
-  ]
+  ],
+  "important": true
  },
  "assalayana": {
   "type": "person",
@@ -97,7 +100,7 @@
   ]
  },
  "bhaddali": {
-  "type": "disciple",
+  "type": "monk",
   "suttas": [
    "mn65"
   ]
@@ -147,10 +150,11 @@
   ]
  },
  "channa": {
-  "type": "person",
+  "type": "disciple",
   "suttas": [
    "mn144"
-  ]
+  ],
+  "important": true
  },
  "dandapani": {
   "type": "person",
@@ -174,7 +178,8 @@
   "type": "nun",
   "suttas": [
    "mn44"
-  ]
+  ],
+  "important": true
  },
  "dhananjani": {
   "type": "woman",
@@ -252,10 +257,11 @@
   ]
  },
  "kassapa": {
-  "type": "person",
+  "type": "disciple",
   "suttas": [
    "mn124"
-  ]
+  ],
+  "important": true
  },
  "keniya": {
   "type": "person",
@@ -279,7 +285,8 @@
   "type": "disciple",
   "suttas": [
    "mn134"
-  ]
+  ],
+  "important": true
  },
  "madhura": {
   "type": "person",
@@ -304,7 +311,8 @@
   "suttas": [
    "mn8",
    "mn144"
-  ]
+  ],
+  "important": true
  },
  "mahakaccana": {
   "type": "disciple",
@@ -313,19 +321,22 @@
    "mn84",
    "mn133",
    "mn138"
-  ]
+  ],
+  "important": true
  },
  "mahakassapa": {
-  "type": "person",
+  "type": "disciple",
   "suttas": [
    "mn32"
-  ]
+  ],
+  "important": true
  },
  "mahakotthita": {
   "type": "disciple",
   "suttas": [
    "mn43"
-  ]
+  ],
+  "important": true
  },
  "mahamoggallana": {
   "type": "disciple",
@@ -336,7 +347,8 @@
    "mn37",
    "mn67",
    "mn69"
-  ]
+  ],
+  "important": true
  },
  "mahanama": {
   "type": "person",
@@ -351,10 +363,11 @@
   ]
  },
  "mahapajapati_gotami": {
-  "type": "woman",
+  "type": "nun",
   "suttas": [
    "mn142"
-  ]
+  ],
+  "important": true
  },
  "mallika": {
   "type": "king",
@@ -373,7 +386,8 @@
   "suttas": [
    "mn32",
    "mn37"
-  ]
+  ],
+  "important": true
  },
  "nagaravinda": {
   "type": "person",
@@ -394,10 +408,11 @@
   ]
  },
  "nandaka": {
-  "type": "person",
+  "type": "disciple",
   "suttas": [
    "mn146"
-  ]
+  ],
+  "important": true
  },
  "nandiya": {
   "type": "person",
@@ -435,7 +450,7 @@
   ]
  },
  "phagguna": {
-  "type": "person",
+  "type": "monk",
   "suttas": [
    "mn21"
   ]
@@ -468,7 +483,8 @@
   "type": "disciple",
   "suttas": [
    "mn140"
-  ]
+  ],
+  "important": true
  },
  "punna": {
   "type": "disciple",
@@ -476,7 +492,8 @@
    "mn24",
    "mn57",
    "mn145"
-  ]
+  ],
+  "important": true
  },
  "rahula": {
   "type": "disciple",
@@ -484,13 +501,15 @@
    "mn61",
    "mn62",
    "mn147"
-  ]
+  ],
+  "important": true
  },
  "ratthapala": {
   "type": "disciple",
   "suttas": [
    "mn82"
-  ]
+  ],
+  "important": true
  },
  "revata": {
   "type": "disciple",
@@ -538,10 +557,11 @@
   ]
  },
  "samiddhi": {
-  "type": "person",
+  "type": "disciple",
   "suttas": [
    "mn133"
-  ]
+  ],
+  "important": true
  },
  "sandaka": {
   "type": "wanderer",
@@ -592,10 +612,11 @@
    "mn141",
    "mn143",
    "mn144"
-  ]
+  ],
+  "important": true
  },
  "sati": {
-  "type": "person",
+  "type": "monk",
   "suttas": [
    "mn38"
   ]
@@ -655,7 +676,8 @@
    "mn59",
    "mn66",
    "mn136"
-  ]
+  ],
+  "important": true
  },
  "udena": {
   "type": "person",
@@ -670,10 +692,11 @@
   ]
  },
  "upali": {
-  "type": "householder",
+  "type": "disciple",
   "suttas": [
    "mn56"
-  ]
+  ],
+  "important": true
  },
  "upananda": {
   "type": "person",

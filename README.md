@@ -75,6 +75,15 @@ should sound. MN 4 holds the approved cast:
 | `prompt` | Parler voices only: a description that replaces the voice's own; `{name}` is the speaker's name. Hit and miss, so listen before you keep it |
 | `lines` | speed of single segments, e.g. `{"mn4:2.3": 0.9}` |
 
+Characters a sutta's cast does not name get their voice from two shared files:
+
+- `casts/_characters.json`: every character found in the Majjhima, with the suttas they speak in.
+  The important disciples (`"important": true`: Sāriputta, Ānanda, Moggallāna, Mahākaccāna, Anuruddha…)
+  are meant to get a voice of their own: add `"voice"` and it is used in every sutta. Anyone else can
+  be set apart with `speed`, `semitones` or `formants`, or `variant` (which of the type's voices).
+- `casts/_defaults.json`: a voice per character type. A type can list a few voices (brahmin, wanderer,
+  monk); characters of that type in one sutta take them in turn.
+
 Speed, pitch and formants are applied after rendering, so changing them only reprocesses the
 segments (seconds). A new voice or prompt renders that speaker's segments again. Nothing else is
 redone.

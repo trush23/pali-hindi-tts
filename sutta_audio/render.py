@@ -58,22 +58,50 @@ def _load(name: str) -> dict:
     return {k: v for k, v in d.items() if not k.startswith("_")}
 
 
+def _entry(e) -> dict:
+    if isinstance(e, str):
+        return {"voice": e}
+    if isinstance(e, (list, tuple)) and e and isinstance(e[0], str) and not isinstance(e[-1], dict):
+        return dict(zip(("voice", "semitones", "speed"), e))
+    return dict(e)
+
+
+TWEAKS = ("speed", "semitones", "formants", "prompt", "lines")
+
+
 def cast_of(cfg: dict) -> dict:
-    """The sutta's own cast, then each recurring character's voice (casts/_characters.json),
-    then the voice for the character's type (casts/_defaults.json)."""
+    """Who sounds how, in this order:
+    1. the sutta's own "cast";
+    2. a character's own voice in casts/_characters.json (meant for the important disciples);
+    3. the voice for the character's type in casts/_defaults.json. A type may list a few voices
+       (brahmin, wanderer): characters of that type in one sutta take them in turn, or the one
+       their "variant" names. A character's speed, semitones or formants in _characters.json
+       change that voice a little, so two brahmins on one voice still sound different."""
     if cfg["cast"] == "default":
         from listening_test.cast_sample import CASTS, DEFAULT_CAST
 
         return CASTS[DEFAULT_CAST]
     cast = dict(cfg["cast"])
     chars, defaults = _load("_characters.json"), _load("_defaults.json")
-    for role in set(cfg.get("speeches", [])) | set(cfg.get("roles", {}).values()) | {"narrator"}:
+    used: dict[str, int] = {}
+    order = list(dict.fromkeys(["narrator"] + cfg.get("speeches", []) + list(cfg.get("roles", {}).values())))
+    for role in order:
         if role in cast:
             continue
         ch = chars.get(role, {})
-        entry = ch.get("voice") or defaults.get(role) or defaults.get(ch.get("type", "person"))
-        if entry is None:
-            raise KeyError(f"no voice for {role!r}: add it to the cast, _characters.json or _defaults.json")
+        if ch.get("voice"):
+            entry = _entry(ch["voice"])
+        else:
+            kind = role if role in defaults else ch.get("type", "person")
+            pool = defaults.get(kind)
+            if pool is None:
+                raise KeyError(f"no voice for {role!r} (type {kind!r}): add it to the cast, "
+                               "_characters.json or _defaults.json")
+            pool = pool if isinstance(pool, list) and pool and isinstance(pool[0], dict) else [pool]
+            k = ch.get("variant", used.get(kind, 0))
+            used[kind] = used.get(kind, 0) + 1
+            entry = _entry(pool[k % len(pool)])
+        entry.update({t: ch[t] for t in TWEAKS if t in ch})
         cast[role] = entry
     return cast
 
@@ -89,11 +117,7 @@ def voicing(cast: dict, role: str, scid: str, voices: dict) -> Voicing:
     New voices from prompts are added to `voices`."""
     if role not in cast:
         raise KeyError(f"the cast has no voice for {role!r}")
-    entry = cast[role]
-    if isinstance(entry, str):
-        entry = {"voice": entry}
-    elif isinstance(entry, (list, tuple)):
-        entry = dict(zip(("voice", "semitones", "speed"), entry))
+    entry = _entry(cast[role])
     vid = entry["voice"]
     if vid not in voices:
         raise KeyError(f"cast for {role!r}: unknown voice {vid!r}")
