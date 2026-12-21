@@ -2,8 +2,8 @@
  "sutta": "mn46",
  "title": "Mahādhammasamādānasutta (MN 46)",
  "album": "Majjhima Nikāya",
- "draft": true,
- "group": "monologue",
+ "draft": false,
+ "group": "buddha_and_mendicants",
  "speeches": [
   "buddha",
   "mendicants",
@@ -14,7 +14,22 @@
   "buddha"
  ],
  "check": [],
- "cast": {},
+ "cast": {
+  "narrator": {
+   "voice": "indicspeak_sanskrit_bharati",
+   "speed": 0.85,
+   "semitones": -2
+  },
+  "buddha": {
+   "voice": "parler_sanskrit_aryan",
+   "speed": 0.85
+  },
+  "mendicants": {
+   "voice": "parler_kannada_suresh_prompt_older",
+   "speed": 0.75
+  }
+ },
  "roles": {},
- "chapters": []
+ "chapters": [],
+ "note": "Group and cast set by Trush 2026-12-21. Which speeches are the Buddha's and which the mendicants' is guessed from the narration and from who is addressed (bhante: the mendicants speak; bhikkhave: the Buddha)."
 }

@@ -147,14 +147,57 @@ def speakable(scid: str, raw: str) -> str:
     return t
 
 
+def split_runs(root: dict[str, str], speeches: list[str]) -> dict[str, list[tuple[str, str]]]:
+    """scid -> [(text, role)]: a segment that holds both narration and speech, such as
+    "Bhadante”ti te bhikkhū bhagavato paccassosuṁ", is cut where the speech starts or ends,
+    so each part gets its own voice. The quotative "ti" stays with the speech."""
+    out, depth, n = {}, 0, 0
+    for scid, text in root.items():
+        runs, cur, role = [], "", (speeches[n - 1] if depth > 0 else "narrator")
+        i = 0
+        while i < len(text):
+            ch = text[i]
+            if ch == "“" and depth == 0:
+                n += 1
+                if cur.strip():
+                    runs.append((cur, role))
+                cur, role = "", speeches[n - 1]
+            cur += ch
+            if ch == "“":
+                depth += 1
+            elif ch == "”":
+                depth -= 1
+                if depth == 0:
+                    m = re.match(r"(ti\b)?[\s.,;:!?’]*", text[i + 1:])
+                    cur += m.group(0)
+                    i += len(m.group(0))
+                    runs.append((cur, role))
+                    cur, role = "", "narrator"
+            i += 1
+        if cur.strip():
+            runs.append((cur, role))
+        merged = []
+        for t, r in runs:  # a run with no letters (a dash, a quote mark) joins its neighbour
+            if merged and (merged[-1][1] == r or not re.search(r"[a-zA-Zā-ṿ]", t)):
+                merged[-1] = (merged[-1][0] + t, merged[-1][1])
+            else:
+                merged.append((t, r))
+        out[scid] = merged or [(text, role)]
+    return out
+
+
 def load_sutta(sutta: str, warn=print) -> list[Seg]:
     cfg = load_config(sutta)
     root = load_root(sutta)
-    roles = assign_roles(root, cfg["speeches"], cfg.get("roles"), warn=warn)
+    roles = assign_roles(root, cfg["speeches"], cfg.get("roles"), warn=lambda *_: None)
+    runs = split_runs(root, cfg["speeches"])
     segs = []
     for scid, raw in root.items():
-        iast = speakable(scid, raw)
-        if not re.search(r"[a-zA-Zā-ṿ]", iast):
-            continue
-        segs.append(Seg(scid, roles[scid], raw.strip(), iast, chunk(iast)))
+        parts = runs[scid] if scid not in cfg.get("roles", {}) else [(raw, roles[scid])]
+        for k, (text, role) in enumerate(parts):
+            iast = speakable(scid, text)
+            if not re.search(r"[a-zA-Zā-ṿ]", iast):
+                continue
+            sid = scid if len(parts) == 1 else f"{scid}~{k + 1}"
+            segs.append(Seg(sid, role, text.strip(), iast, chunk(iast)))
     return segs
