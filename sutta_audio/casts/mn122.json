@@ -3,7 +3,7 @@
  "title": "Mahāsuññatasutta (MN 122)",
  "album": "Majjhima Nikāya",
  "draft": true,
- "group": "monologue",
+ "group": "not_sorted_yet",
  "speeches": [
   "buddha",
   "buddha",
@@ -17,5 +17,6 @@
  ],
  "cast": {},
  "roles": {},
- "chapters": []
+ "chapters": [],
+ "note": "Left out of the Buddha-and-mendicants group by Trush: it has a named speaker, monks who say more than a word or two, or a distinct personality."
 }
