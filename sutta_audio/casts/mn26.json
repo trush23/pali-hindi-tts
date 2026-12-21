@@ -1,0 +1,26 @@
+{
+ "sutta": "mn26",
+ "title": "Pāsarāsisutta (MN 26)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "mendicants",
+  "ananda",
+  "mendicants",
+  "buddha",
+  "ananda",
+  "buddha",
+  "ananda",
+  "ananda",
+  "buddha",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [
+  "mn26:4.8"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

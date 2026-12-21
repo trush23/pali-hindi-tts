@@ -1,0 +1,21 @@
+{
+ "sutta": "mn122",
+ "title": "Mahāsuññatasutta (MN 122)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "buddha",
+  "buddha",
+  "ananda",
+  "buddha",
+  "ananda",
+  "buddha"
+ ],
+ "check": [
+  "mn122:2.11"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

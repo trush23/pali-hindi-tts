@@ -1,0 +1,728 @@
+{
+ "_help": "Recurring characters, made by survey.py. type picks the voice from _defaults.json; add \"voice\" (same format as a cast entry) to give a character a voice of their own in every sutta. Types are guesses: check them.",
+ "abhaya": {
+  "type": "prince",
+  "suttas": [
+   "mn58"
+  ]
+ },
+ "aciravata": {
+  "type": "person",
+  "suttas": [
+   "mn125"
+  ]
+ },
+ "ananda": {
+  "type": "disciple",
+  "suttas": [
+   "mn18",
+   "mn26",
+   "mn32",
+   "mn36",
+   "mn52",
+   "mn53",
+   "mn64",
+   "mn67",
+   "mn76",
+   "mn81",
+   "mn83",
+   "mn85",
+   "mn88",
+   "mn90",
+   "mn104",
+   "mn106",
+   "mn108",
+   "mn115",
+   "mn121",
+   "mn122",
+   "mn123",
+   "mn132",
+   "mn136",
+   "mn142",
+   "mn143",
+   "mn146",
+   "mn152"
+  ]
+ },
+ "anathapindika": {
+  "type": "householder",
+  "suttas": [
+   "mn143"
+  ]
+ },
+ "angulimala": {
+  "type": "person",
+  "suttas": [
+   "mn86"
+  ]
+ },
+ "anuruddha": {
+  "type": "disciple",
+  "suttas": [
+   "mn31",
+   "mn32",
+   "mn68",
+   "mn127",
+   "mn128"
+  ]
+ },
+ "arittha": {
+  "type": "person",
+  "suttas": [
+   "mn22"
+  ]
+ },
+ "assaji": {
+  "type": "person",
+  "suttas": [
+   "mn35"
+  ]
+ },
+ "assalayana": {
+  "type": "person",
+  "suttas": [
+   "mn93"
+  ]
+ },
+ "avantiputta": {
+  "type": "king",
+  "suttas": [
+   "mn84"
+  ]
+ },
+ "balaki": {
+  "type": "person",
+  "suttas": [
+   "mn56"
+  ]
+ },
+ "bhaddali": {
+  "type": "disciple",
+  "suttas": [
+   "mn65"
+  ]
+ },
+ "bhaggava": {
+  "type": "person",
+  "suttas": [
+   "mn140"
+  ]
+ },
+ "bharadvaja": {
+  "type": "brahmin",
+  "suttas": [
+   "mn7",
+   "mn75",
+   "mn98"
+  ]
+ },
+ "bhumija": {
+  "type": "person",
+  "suttas": [
+   "mn126"
+  ]
+ },
+ "bodhi": {
+  "type": "prince",
+  "suttas": [
+   "mn85"
+  ]
+ },
+ "brahmayu": {
+  "type": "person",
+  "suttas": [
+   "mn91"
+  ]
+ },
+ "candana": {
+  "type": "person",
+  "suttas": [
+   "mn134"
+  ]
+ },
+ "canki": {
+  "type": "brahmin",
+  "suttas": [
+   "mn95"
+  ]
+ },
+ "channa": {
+  "type": "person",
+  "suttas": [
+   "mn144"
+  ]
+ },
+ "dandapani": {
+  "type": "person",
+  "suttas": [
+   "mn18"
+  ]
+ },
+ "dasama": {
+  "type": "householder",
+  "suttas": [
+   "mn52"
+  ]
+ },
+ "dhamma": {
+  "type": "person",
+  "suttas": [
+   "mn92"
+  ]
+ },
+ "dhammadinna": {
+  "type": "nun",
+  "suttas": [
+   "mn44"
+  ]
+ },
+ "dhananjani": {
+  "type": "woman",
+  "suttas": [
+   "mn97",
+   "mn100"
+  ]
+ },
+ "digha_karayana": {
+  "type": "person",
+  "suttas": [
+   "mn89"
+  ]
+ },
+ "digha_parajana": {
+  "type": "person",
+  "suttas": [
+   "mn31"
+  ]
+ },
+ "digha_tapassi": {
+  "type": "person",
+  "suttas": [
+   "mn56"
+  ]
+ },
+ "dighanakha": {
+  "type": "wanderer",
+  "suttas": [
+   "mn74"
+  ]
+ },
+ "esukari": {
+  "type": "person",
+  "suttas": [
+   "mn96"
+  ]
+ },
+ "ghotamukha": {
+  "type": "person",
+  "suttas": [
+   "mn94"
+  ]
+ },
+ "janussoni": {
+  "type": "brahmin",
+  "suttas": [
+   "mn4",
+   "mn27"
+  ]
+ },
+ "jayasena": {
+  "type": "prince",
+  "suttas": [
+   "mn125",
+   "mn126"
+  ]
+ },
+ "jeta": {
+  "type": "person",
+  "suttas": [
+   "mn143"
+  ]
+ },
+ "jivaka": {
+  "type": "person",
+  "suttas": [
+   "mn55"
+  ]
+ },
+ "kapatika": {
+  "type": "person",
+  "suttas": [
+   "mn95"
+  ]
+ },
+ "kassapa": {
+  "type": "person",
+  "suttas": [
+   "mn124"
+  ]
+ },
+ "keniya": {
+  "type": "person",
+  "suttas": [
+   "mn92"
+  ]
+ },
+ "licchavi_dummukha": {
+  "type": "person",
+  "suttas": [
+   "mn35"
+  ]
+ },
+ "licchavis": {
+  "type": "person",
+  "suttas": [
+   "mn35"
+  ]
+ },
+ "lomasakangiya": {
+  "type": "disciple",
+  "suttas": [
+   "mn134"
+  ]
+ },
+ "madhura": {
+  "type": "person",
+  "suttas": [
+   "mn84"
+  ]
+ },
+ "magandiya": {
+  "type": "wanderer",
+  "suttas": [
+   "mn75"
+  ]
+ },
+ "maghadeva": {
+  "type": "person",
+  "suttas": [
+   "mn91"
+  ]
+ },
+ "mahacunda": {
+  "type": "disciple",
+  "suttas": [
+   "mn8",
+   "mn144"
+  ]
+ },
+ "mahakaccana": {
+  "type": "disciple",
+  "suttas": [
+   "mn18",
+   "mn84",
+   "mn133",
+   "mn138"
+  ]
+ },
+ "mahakassapa": {
+  "type": "person",
+  "suttas": [
+   "mn32"
+  ]
+ },
+ "mahakotthita": {
+  "type": "disciple",
+  "suttas": [
+   "mn43"
+  ]
+ },
+ "mahamoggallana": {
+  "type": "disciple",
+  "suttas": [
+   "mn5",
+   "mn15",
+   "mn32",
+   "mn37",
+   "mn67",
+   "mn69"
+  ]
+ },
+ "mahanama": {
+  "type": "person",
+  "suttas": [
+   "mn14"
+  ]
+ },
+ "mahapajapati": {
+  "type": "person",
+  "suttas": [
+   "mn146"
+  ]
+ },
+ "mahapajapati_gotami": {
+  "type": "woman",
+  "suttas": [
+   "mn142"
+  ]
+ },
+ "mallika": {
+  "type": "king",
+  "suttas": [
+   "mn87"
+  ]
+ },
+ "mara": {
+  "type": "mara",
+  "suttas": [
+   "mn50"
+  ]
+ },
+ "moggallana": {
+  "type": "disciple",
+  "suttas": [
+   "mn32",
+   "mn37"
+  ]
+ },
+ "nagaravinda": {
+  "type": "person",
+  "suttas": [
+   "mn150"
+  ]
+ },
+ "nagasamala": {
+  "type": "disciple",
+  "suttas": [
+   "mn12"
+  ]
+ },
+ "nalijangha": {
+  "type": "brahmin",
+  "suttas": [
+   "mn87"
+  ]
+ },
+ "nandaka": {
+  "type": "person",
+  "suttas": [
+   "mn146"
+  ]
+ },
+ "nandiya": {
+  "type": "person",
+  "suttas": [
+   "mn31",
+   "mn128"
+  ]
+ },
+ "pancakanga": {
+  "type": "person",
+  "suttas": [
+   "mn59",
+   "mn127"
+  ]
+ },
+ "pasenadi": {
+  "type": "king",
+  "suttas": [
+   "mn87",
+   "mn88",
+   "mn89",
+   "mn90"
+  ]
+ },
+ "pava": {
+  "type": "person",
+  "suttas": [
+   "mn104"
+  ]
+ },
+ "pessa": {
+  "type": "person",
+  "suttas": [
+   "mn51"
+  ]
+ },
+ "phagguna": {
+  "type": "person",
+  "suttas": [
+   "mn21"
+  ]
+ },
+ "pilotika": {
+  "type": "wanderer",
+  "suttas": [
+   "mn27"
+  ]
+ },
+ "pingalakoccha": {
+  "type": "brahmin",
+  "suttas": [
+   "mn30"
+  ]
+ },
+ "potaliputta": {
+  "type": "wanderer",
+  "suttas": [
+   "mn136"
+  ]
+ },
+ "potaliya": {
+  "type": "person",
+  "suttas": [
+   "mn54"
+  ]
+ },
+ "pukkusati": {
+  "type": "disciple",
+  "suttas": [
+   "mn140"
+  ]
+ },
+ "punna": {
+  "type": "disciple",
+  "suttas": [
+   "mn24",
+   "mn57",
+   "mn145"
+  ]
+ },
+ "rahula": {
+  "type": "disciple",
+  "suttas": [
+   "mn61",
+   "mn62",
+   "mn147"
+  ]
+ },
+ "ratthapala": {
+  "type": "disciple",
+  "suttas": [
+   "mn82"
+  ]
+ },
+ "revata": {
+  "type": "disciple",
+  "suttas": [
+   "mn32"
+  ]
+ },
+ "sabhiya_kaccana": {
+  "type": "disciple",
+  "suttas": [
+   "mn127"
+  ]
+ },
+ "saccaka": {
+  "type": "jain",
+  "suttas": [
+   "mn35",
+   "mn36"
+  ]
+ },
+ "sakka": {
+  "type": "deity",
+  "suttas": [
+   "mn37"
+  ]
+ },
+ "sakuludayi": {
+  "type": "person",
+  "suttas": [
+   "mn79"
+  ]
+ },
+ "sakyans": {
+  "type": "person",
+  "suttas": [
+   "mn53",
+   "mn67"
+  ]
+ },
+ "sala": {
+  "type": "person",
+  "suttas": [
+   "mn41",
+   "mn60"
+  ]
+ },
+ "samiddhi": {
+  "type": "person",
+  "suttas": [
+   "mn133"
+  ]
+ },
+ "sandaka": {
+  "type": "wanderer",
+  "suttas": [
+   "mn76"
+  ]
+ },
+ "sangarava": {
+  "type": "person",
+  "suttas": [
+   "mn100"
+  ]
+ },
+ "sangha": {
+  "type": "person",
+  "suttas": [
+   "mn51"
+  ]
+ },
+ "sanjaya": {
+  "type": "king",
+  "suttas": [
+   "mn90"
+  ]
+ },
+ "sanjikaputta": {
+  "type": "person",
+  "suttas": [
+   "mn85"
+  ]
+ },
+ "sariputta": {
+  "type": "disciple",
+  "suttas": [
+   "mn3",
+   "mn5",
+   "mn9",
+   "mn24",
+   "mn28",
+   "mn32",
+   "mn43",
+   "mn62",
+   "mn67",
+   "mn69",
+   "mn74",
+   "mn97",
+   "mn114",
+   "mn141",
+   "mn143",
+   "mn144"
+  ]
+ },
+ "sati": {
+  "type": "person",
+  "suttas": [
+   "mn38"
+  ]
+ },
+ "savatthi": {
+  "type": "person",
+  "suttas": [
+   "mn93",
+   "mn107"
+  ]
+ },
+ "sela": {
+  "type": "person",
+  "suttas": [
+   "mn92"
+  ]
+ },
+ "seniya": {
+  "type": "person",
+  "suttas": [
+   "mn57"
+  ]
+ },
+ "sirivaddha": {
+  "type": "person",
+  "suttas": [
+   "mn88"
+  ]
+ },
+ "subha": {
+  "type": "householder",
+  "suttas": [
+   "mn99"
+  ]
+ },
+ "sunakkhatta": {
+  "type": "person",
+  "suttas": [
+   "mn12"
+  ]
+ },
+ "thullakotthika": {
+  "type": "person",
+  "suttas": [
+   "mn82"
+  ]
+ },
+ "todeyya": {
+  "type": "person",
+  "suttas": [
+   "mn135"
+  ]
+ },
+ "udayi": {
+  "type": "disciple",
+  "suttas": [
+   "mn59",
+   "mn66",
+   "mn136"
+  ]
+ },
+ "udena": {
+  "type": "person",
+  "suttas": [
+   "mn94"
+  ]
+ },
+ "uggahamana": {
+  "type": "person",
+  "suttas": [
+   "mn78"
+  ]
+ },
+ "upali": {
+  "type": "householder",
+  "suttas": [
+   "mn56"
+  ]
+ },
+ "upananda": {
+  "type": "person",
+  "suttas": [
+   "mn108"
+  ]
+ },
+ "uttara": {
+  "type": "person",
+  "suttas": [
+   "mn91"
+  ]
+ },
+ "vacchagotta": {
+  "type": "wanderer",
+  "suttas": [
+   "mn71",
+   "mn72",
+   "mn73"
+  ]
+ },
+ "vasettha": {
+  "type": "person",
+  "suttas": [
+   "mn98"
+  ]
+ },
+ "vassakara": {
+  "type": "brahmin",
+  "suttas": [
+   "mn108"
+  ]
+ },
+ "vekhanasa": {
+  "type": "wanderer",
+  "suttas": [
+   "mn80"
+  ]
+ },
+ "vesali": {
+  "type": "person",
+  "suttas": [
+   "mn12"
+  ]
+ },
+ "visakha": {
+  "type": "householder",
+  "suttas": [
+   "mn44"
+  ]
+ }
+}

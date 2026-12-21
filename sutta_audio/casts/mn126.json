@@ -1,0 +1,25 @@
+{
+ "sutta": "mn126",
+ "title": "Bhūmijasutta (MN 126)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "several",
+ "speeches": [
+  "jayasena",
+  "bhumija",
+  "jayasena",
+  "bhumija",
+  "buddha",
+  "bhumija"
+ ],
+ "check": [
+  "mn126:3.3",
+  "mn126:4.1",
+  "mn126:5.1",
+  "mn126:8.1",
+  "mn126:19.2"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

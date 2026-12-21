@@ -1,0 +1,41 @@
+{
+ "sutta": "mn18",
+ "title": "Madhupiṇḍikasutta (MN 18)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "dandapani",
+  "buddha",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "buddha",
+  "mendicants",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "mahakaccana",
+  "mendicants",
+  "buddha",
+  "ananda",
+  "buddha"
+ ],
+ "check": [
+  "mn18:3.4",
+  "mn18:4.1",
+  "mn18:8.1",
+  "mn18:11.3",
+  "mn18:12.1",
+  "mn18:13.1",
+  "mn18:14.1",
+  "mn18:14.2",
+  "mn18:21.1",
+  "mn18:22.5"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

@@ -1,0 +1,18 @@
+{
+ "sutta": "mn23",
+ "title": "Vammikasutta (MN 23)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "the_prince",
+  "the_prince",
+  "buddha"
+ ],
+ "check": [
+  "mn23:3.2"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

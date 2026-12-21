@@ -1,0 +1,39 @@
+{
+ "sutta": "mn136",
+ "title": "Mahākammavibhaṅgasutta (MN 136)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "potaliputta",
+  "buddha",
+  "potaliputta",
+  "buddha",
+  "potaliputta",
+  "buddha",
+  "ananda",
+  "buddha",
+  "buddha",
+  "udayi",
+  "buddha",
+  "ananda",
+  "buddha",
+  "ananda",
+  "buddha"
+ ],
+ "check": [
+  "mn136:2.4",
+  "mn136:2.7",
+  "mn136:2.10",
+  "mn136:2.11",
+  "mn136:2.12",
+  "mn136:2.14",
+  "mn136:3.8",
+  "mn136:7.1",
+  "mn136:7.3",
+  "mn136:7.4"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

@@ -1,0 +1,41 @@
+{
+ "sutta": "mn124",
+ "title": "Bākulasutta (MN 124)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "kassapa",
+  "buddha",
+  "kassapa",
+  "buddha",
+  "kassapa",
+  "buddha",
+  "kassapa",
+  "buddha",
+  "kassapa",
+  "kassapa",
+  "buddha",
+  "kassapa",
+  "buddha",
+  "kassapa",
+  "buddha",
+  "kassapa",
+  "buddha",
+  "kassapa",
+  "buddha",
+  "kassapa",
+  "buddha",
+  "kassapa",
+  "buddha",
+  "kassapa",
+  "buddha"
+ ],
+ "check": [
+  "mn124:3.1",
+  "mn124:6.2"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

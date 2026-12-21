@@ -1,0 +1,20 @@
+{
+ "sutta": "mn81",
+ "title": "Ghaṭikārasutta (MN 81)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "ananda",
+  "ananda",
+  "buddha",
+  "ananda",
+  "buddha"
+ ],
+ "check": [
+  "mn81:5.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

@@ -1,0 +1,20 @@
+{
+ "sutta": "mn30",
+ "title": "Cūḷasāropamasutta (MN 30)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "pingalakoccha",
+  "buddha",
+  "pingalakoccha",
+  "buddha",
+  "pingalakoccha"
+ ],
+ "check": [
+  "mn30:2.3"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

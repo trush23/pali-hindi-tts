@@ -1,0 +1,28 @@
+{
+ "sutta": "mn107",
+ "title": "Gaṇakamoggallānasutta (MN 107)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "savatthi",
+  "buddha",
+  "buddha",
+  "savatthi",
+  "buddha",
+  "savatthi",
+  "buddha",
+  "savatthi",
+  "buddha",
+  "savatthi",
+  "savatthi"
+ ],
+ "check": [
+  "mn107:2.1",
+  "mn107:12.2",
+  "mn107:15.2"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

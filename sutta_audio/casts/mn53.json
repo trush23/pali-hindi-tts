@@ -1,0 +1,23 @@
+{
+ "sutta": "mn53",
+ "title": "Sekhasutta (MN 53)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "disciples",
+ "speeches": [
+  "sakyans",
+  "sakyans",
+  "buddha",
+  "ananda",
+  "ananda",
+  "buddha"
+ ],
+ "check": [
+  "mn53:3.5",
+  "mn53:5.2",
+  "mn53:5.5"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

@@ -37,6 +37,7 @@ def main():
     ap.add_argument("--voices", action="store_true", help="list the voice ids a cast can use")
     ap.add_argument("--build-only", action="store_true")
     ap.add_argument("--plan", action="store_true", help="list each segment's speaker and voice, then stop")
+    ap.add_argument("--allow-draft", action="store_true", help="render a cast file still marked draft")
     ap.add_argument("--serial", action="store_true", help="render one backend at a time")
     a = ap.parse_args()
     if a.voices:
@@ -58,6 +59,11 @@ def main():
             print(f"{seg.scid:12} {seg.role:9} {vc.voice} {vc.speed:.0%} {vc.semitones:+g} st"
                   f"{f' formants {vc.formants:g}' if vc.formants != 1 else ''}  {seg.iast[:40]}")
         return
+    from .text import load_config
+
+    if load_config(a.sutta).get("draft") and not a.allow_draft:
+        sys.exit(f"{a.sutta}: the cast file is a draft (speakers guessed). Check it, set \"draft\": false, "
+                 "or pass --allow-draft.")
     if not a.build_only:
         procs = []
         for b in sorted(backends(a.sutta)):

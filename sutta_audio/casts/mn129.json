@@ -1,0 +1,36 @@
+{
+ "sutta": "mn129",
+ "title": "Bālapaṇḍitasutta (MN 129)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "mendicants",
+  "buddha",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [
+  "mn129:8.2",
+  "mn129:33.2"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

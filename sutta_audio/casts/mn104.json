@@ -1,0 +1,33 @@
+{
+ "sutta": "mn104",
+ "title": "Sāmagāmasutta (MN 104)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "disciples",
+ "speeches": [
+  "buddha",
+  "pava",
+  "ananda",
+  "pava",
+  "ananda",
+  "pava",
+  "ananda",
+  "pava",
+  "ananda",
+  "pava"
+ ],
+ "check": [
+  "mn104:2.3",
+  "mn104:3.2",
+  "mn104:4.4",
+  "mn104:4.6",
+  "mn104:5.1",
+  "mn104:5.4",
+  "mn104:5.8",
+  "mn104:22.2",
+  "mn104:22.3"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

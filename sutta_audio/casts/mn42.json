@@ -1,0 +1,23 @@
+{
+ "sutta": "mn42",
+ "title": "Verañjakasutta (MN 42)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "disciples",
+ "speeches": [
+  "buddha",
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha"
+ ],
+ "check": [
+  "mn42:4.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

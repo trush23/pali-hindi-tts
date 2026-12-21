@@ -1,0 +1,34 @@
+{
+ "sutta": "mn5",
+ "title": "Anaṅgaṇasutta (MN 5)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "disciples",
+ "speeches": [
+  "sariputta",
+  "mendicants",
+  "sariputta",
+  "mahamoggallana",
+  "sariputta",
+  "mahamoggallana",
+  "sariputta",
+  "mahamoggallana",
+  "sariputta",
+  "mahamoggallana",
+  "sariputta",
+  "mahamoggallana",
+  "sariputta",
+  "mahamoggallana",
+  "sariputta",
+  "mahamoggallana",
+  "mahamoggallana",
+  "sariputta",
+  "sariputta"
+ ],
+ "check": [
+  "mn5:31.4"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

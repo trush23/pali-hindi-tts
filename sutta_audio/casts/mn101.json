@@ -1,0 +1,24 @@
+{
+ "sutta": "mn101",
+ "title": "Devadahasutta (MN 101)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

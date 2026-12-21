@@ -1,0 +1,38 @@
+{
+ "sutta": "mn58",
+ "title": "Abhayarājakumārasutta (MN 58)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "abhaya",
+  "buddha",
+  "abhaya",
+  "buddha",
+  "buddha",
+  "buddha",
+  "abhaya",
+  "buddha",
+  "abhaya",
+  "buddha",
+  "abhaya",
+  "buddha",
+  "abhaya",
+  "buddha",
+  "abhaya",
+  "buddha",
+  "abhaya",
+  "buddha",
+  "abhaya",
+  "buddha",
+  "abhaya"
+ ],
+ "check": [
+  "mn58:3.1",
+  "mn58:4.3",
+  "mn58:4.5"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

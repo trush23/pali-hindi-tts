@@ -1,0 +1,37 @@
+{
+ "sutta": "mn68",
+ "title": "Naḷakapānasutta (MN 68)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "buddha",
+  "buddha",
+  "the_other",
+  "buddha",
+  "buddha",
+  "anuruddha",
+  "buddha",
+  "anuruddha",
+  "buddha",
+  "anuruddha",
+  "buddha",
+  "anuruddha",
+  "buddha"
+ ],
+ "check": [
+  "mn68:3.9",
+  "mn68:4.2",
+  "mn68:4.5",
+  "mn68:5.1",
+  "mn68:5.8",
+  "mn68:6.1",
+  "mn68:7.4",
+  "mn68:7.10",
+  "mn68:8.4",
+  "mn68:9.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

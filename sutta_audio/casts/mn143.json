@@ -1,0 +1,40 @@
+{
+ "sutta": "mn143",
+ "title": "Anāthapiṇḍikovādasutta (MN 143)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "disciples",
+ "speeches": [
+  "anathapindika",
+  "buddha",
+  "anathapindika",
+  "buddha",
+  "sariputta",
+  "anathapindika",
+  "sariputta",
+  "ananda",
+  "sariputta",
+  "ananda",
+  "sariputta",
+  "jeta",
+  "anathapindika",
+  "buddha",
+  "ananda",
+  "buddha"
+ ],
+ "check": [
+  "mn143:2.3",
+  "mn143:2.11",
+  "mn143:2.15",
+  "mn143:3.2",
+  "mn143:4.1",
+  "mn143:5.1",
+  "mn143:15.4",
+  "mn143:15.7",
+  "mn143:15.9",
+  "mn143:20.4"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

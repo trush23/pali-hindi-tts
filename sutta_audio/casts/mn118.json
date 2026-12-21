@@ -1,0 +1,19 @@
+{
+ "sutta": "mn118",
+ "title": "Ānāpānassatisutta (MN 118)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "buddha",
+  "the_other",
+  "buddha"
+ ],
+ "check": [
+  "mn118:4.1",
+  "mn118:8.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

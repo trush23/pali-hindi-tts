@@ -1,0 +1,31 @@
+{
+ "sutta": "mn96",
+ "title": "Esukārīsutta (MN 96)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "esukari",
+  "buddha",
+  "esukari",
+  "buddha",
+  "esukari",
+  "buddha",
+  "esukari",
+  "buddha",
+  "esukari",
+  "buddha",
+  "esukari",
+  "buddha",
+  "esukari",
+  "buddha",
+  "esukari",
+  "esukari"
+ ],
+ "check": [
+  "mn96:3.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

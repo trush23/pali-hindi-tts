@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 from dataclasses import dataclass, replace
 
 from listening_test import CACHE_DIR
@@ -49,12 +50,32 @@ def known_voices() -> dict:
     return {v.id: v for v in all_voices() + [_voice(n) for n in EXTRA] + prompt_voices()}
 
 
+def _load(name: str) -> dict:
+    from .text import CASTS_DIR
+
+    p = CASTS_DIR / name
+    d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    return {k: v for k, v in d.items() if not k.startswith("_")}
+
+
 def cast_of(cfg: dict) -> dict:
+    """The sutta's own cast, then each recurring character's voice (casts/_characters.json),
+    then the voice for the character's type (casts/_defaults.json)."""
     if cfg["cast"] == "default":
         from listening_test.cast_sample import CASTS, DEFAULT_CAST
 
         return CASTS[DEFAULT_CAST]
-    return cfg["cast"]
+    cast = dict(cfg["cast"])
+    chars, defaults = _load("_characters.json"), _load("_defaults.json")
+    for role in set(cfg.get("speeches", [])) | set(cfg.get("roles", {}).values()) | {"narrator"}:
+        if role in cast:
+            continue
+        ch = chars.get(role, {})
+        entry = ch.get("voice") or defaults.get(role) or defaults.get(ch.get("type", "person"))
+        if entry is None:
+            raise KeyError(f"no voice for {role!r}: add it to the cast, _characters.json or _defaults.json")
+        cast[role] = entry
+    return cast
 
 
 def voicing(cast: dict, role: str, scid: str, voices: dict) -> Voicing:

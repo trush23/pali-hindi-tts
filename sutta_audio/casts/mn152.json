@@ -1,0 +1,31 @@
+{
+ "sutta": "mn152",
+ "title": "Indriyabhāvanāsutta (MN 152)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha",
+  "buddha",
+  "ananda",
+  "buddha",
+  "ananda",
+  "buddha"
+ ],
+ "check": [
+  "mn152:2.4",
+  "mn152:2.5",
+  "mn152:2.6",
+  "mn152:2.8",
+  "mn152:3.3",
+  "mn152:3.5",
+  "mn152:3.6"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

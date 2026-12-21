@@ -1,0 +1,30 @@
+{
+ "sutta": "mn138",
+ "title": "Uddesavibhaṅgasutta (MN 138)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "disciples",
+ "speeches": [
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "buddha",
+  "mendicants",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "mahakaccana",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [
+  "mn138:6.3"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

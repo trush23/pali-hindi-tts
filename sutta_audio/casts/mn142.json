@@ -1,0 +1,27 @@
+{
+ "sutta": "mn142",
+ "title": "Dakkhiṇāvibhaṅgasutta (MN 142)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "several",
+ "speeches": [
+  "mahapajapati_gotami",
+  "buddha",
+  "mahapajapati_gotami",
+  "buddha",
+  "mahapajapati_gotami",
+  "buddha",
+  "ananda",
+  "buddha",
+  "buddha"
+ ],
+ "check": [
+  "mn142:2.2",
+  "mn142:2.8",
+  "mn142:2.11",
+  "mn142:4.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

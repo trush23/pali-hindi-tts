@@ -1,0 +1,27 @@
+{
+ "sutta": "mn66",
+ "title": "Laṭukikopamasutta (MN 66)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "udayi",
+  "udayi",
+  "buddha",
+  "udayi",
+  "buddha",
+  "udayi",
+  "buddha",
+  "udayi",
+  "buddha",
+  "udayi",
+  "buddha",
+  "udayi"
+ ],
+ "check": [
+  "mn66:6.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

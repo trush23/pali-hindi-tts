@@ -1,0 +1,42 @@
+{
+ "sutta": "mn57",
+ "title": "Kukkuravatikasutta (MN 57)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "several",
+ "speeches": [
+  "punna",
+  "buddha",
+  "punna",
+  "buddha",
+  "buddha",
+  "seniya",
+  "buddha",
+  "seniya",
+  "buddha",
+  "buddha",
+  "punna",
+  "buddha",
+  "punna",
+  "buddha",
+  "punna",
+  "seniya",
+  "buddha",
+  "seniya",
+  "buddha"
+ ],
+ "check": [
+  "mn57:2.6",
+  "mn57:2.12",
+  "mn57:4.10",
+  "mn57:4.16",
+  "mn57:6.9",
+  "mn57:6.10",
+  "mn57:14.1",
+  "mn57:14.3",
+  "mn57:15.3"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

@@ -1,0 +1,24 @@
+{
+ "sutta": "mn110",
+ "title": "Cūḷapuṇṇamasutta (MN 110)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha"
+ ],
+ "check": [
+  "mn110:3.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

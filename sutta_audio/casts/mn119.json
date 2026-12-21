@@ -1,0 +1,35 @@
+{
+ "sutta": "mn119",
+ "title": "Kāyagatāsatisutta (MN 119)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "buddha",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [
+  "mn119:2.6"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

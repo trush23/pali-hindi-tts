@@ -1,0 +1,17 @@
+{
+ "sutta": "mn121",
+ "title": "Cūḷasuññatasutta (MN 121)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "ananda",
+  "buddha"
+ ],
+ "check": [
+  "mn121:3.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

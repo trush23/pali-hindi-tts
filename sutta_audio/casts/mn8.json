@@ -1,0 +1,17 @@
+{
+ "sutta": "mn8",
+ "title": "Sallekhasutta (MN 8)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "mahacunda",
+  "buddha"
+ ],
+ "check": [
+  "mn8:3.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

@@ -1,0 +1,42 @@
+{
+ "sutta": "mn125",
+ "title": "Dantabhūmisutta (MN 125)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "several",
+ "speeches": [
+  "jayasena",
+  "aciravata",
+  "jayasena",
+  "aciravata",
+  "jayasena",
+  "aciravata",
+  "jayasena",
+  "jayasena",
+  "buddha",
+  "jayasena",
+  "buddha",
+  "jayasena",
+  "buddha",
+  "jayasena",
+  "buddha"
+ ],
+ "check": [
+  "mn125:2.4",
+  "mn125:2.6",
+  "mn125:3.1",
+  "mn125:3.2",
+  "mn125:4.1",
+  "mn125:4.3",
+  "mn125:4.6",
+  "mn125:8.4",
+  "mn125:8.5",
+  "mn125:8.6",
+  "mn125:8.7",
+  "mn125:11.2",
+  "mn125:12.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

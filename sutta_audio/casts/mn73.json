@@ -1,0 +1,43 @@
+{
+ "sutta": "mn73",
+ "title": "Mahāvacchasutta (MN 73)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "vacchagotta",
+  "buddha",
+  "vacchagotta",
+  "buddha",
+  "vacchagotta",
+  "buddha",
+  "vacchagotta",
+  "buddha",
+  "vacchagotta",
+  "buddha",
+  "vacchagotta",
+  "buddha",
+  "vacchagotta",
+  "buddha",
+  "vacchagotta",
+  "buddha",
+  "vacchagotta",
+  "buddha",
+  "vacchagotta",
+  "vacchagotta",
+  "buddha",
+  "vacchagotta",
+  "vacchagotta",
+  "buddha",
+  "vacchagotta",
+  "buddha",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [
+  "mn73:3.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

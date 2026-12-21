@@ -1,0 +1,22 @@
+{
+ "sutta": "mn105",
+ "title": "Sunakkhattasutta (MN 105)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "mendicants",
+  "buddha",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [
+  "mn105:4.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

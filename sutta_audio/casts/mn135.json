@@ -1,0 +1,23 @@
+{
+ "sutta": "mn135",
+ "title": "Cūḷakammavibhaṅgasutta (MN 135)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "todeyya",
+  "buddha",
+  "todeyya",
+  "buddha",
+  "todeyya",
+  "buddha",
+  "buddha"
+ ],
+ "check": [
+  "mn135:3.1",
+  "mn135:21.2"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

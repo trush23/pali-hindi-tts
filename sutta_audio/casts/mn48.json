@@ -1,0 +1,27 @@
+{
+ "sutta": "mn48",
+ "title": "Kosambiyasutta (MN 48)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "monologue",
+ "speeches": [
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "mendicants",
+  "buddha",
+  "buddha",
+  "mendicants",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [
+  "mn48:3.2",
+  "mn48:5.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}
