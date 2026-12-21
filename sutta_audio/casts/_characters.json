@@ -752,6 +752,10 @@
   "type": "householder",
   "suttas": [
    "mn44"
-  ]
+  ],
+  "voice": {
+   "voice": "indicspeak_sanskrit_aryaman",
+   "speed": 0.85
+  }
  }
 }

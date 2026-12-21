@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 
 NARRATOR = VOICE_B = "indicspeak_sanskrit_bharati"
-VISAKHA = "parler_kannada_suresh"
+VISAKHA = "indicspeak_sanskrit_aryaman"  # Trush's choice
 VOICE_A = "parler_kannada_anu"
 DIVYA = "parler_hindi_divya"
 
@@ -31,8 +31,8 @@ def render(backend: str):
     from . import render as base
 
     base.OUT_DIR = RAW_DIR
-    jobs = {"indicspeak": [(VOICE_B, lines("narrator", "dhammadinna"))],
-            "parler": [(VISAKHA, lines("visakha")), (VOICE_A, lines("dhammadinna"))]}[backend]
+    jobs = {"indicspeak": [(VOICE_B, lines("narrator", "dhammadinna")), (VISAKHA, lines("visakha"))],
+            "parler": [(VOICE_A, lines("dhammadinna"))]}[backend]
     for vid, items in jobs:
         base.BACKENDS[backend]([known_voices()[vid]], items)
 
