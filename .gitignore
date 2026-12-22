@@ -50,3 +50,6 @@ data/raw/
 
 # Listening test
 cache/
+
+# voice conversion references, needed on other machines (Colab)
+!sutta_audio/references/*.flac
