@@ -106,6 +106,15 @@ def _generate(synth, sr: int, s, label: str):
     return best
 
 
+def _device(mps: bool = True) -> str:
+    """cuda (Colab and other NVIDIA machines), else mps (Apple) where the model works there, else cpu."""
+    import torch
+
+    if torch.cuda.is_available():
+        return "cuda"
+    return "mps" if mps and torch.backends.mps.is_available() else "cpu"
+
+
 def render_syspin(voices, segs):
     from huggingface_hub import hf_hub_download
     import torch
@@ -125,7 +134,7 @@ def render_syspin(voices, segs):
                 synth = Synthesizer(
                     tts_checkpoint=hf_hub_download(v.model, "best_model.pth"),
                     tts_config_path=cfg_path,
-                    use_cuda=False,
+                    use_cuda=_device() == "cuda",
                 )
                 synth.tts_model.inference_noise_scale_dp = SYSPIN_DURATION_NOISE
             def speak(seed):
@@ -169,9 +178,9 @@ def render_parler(voices, segs):
     from parler_tts import ParlerTTSForConditionalGeneration
     from transformers import AutoTokenizer
 
-    # CPU on purpose: on MPS the audio decoder fails with "Output channels > 65536 not
+    # Not on MPS: there the audio decoder fails with "Output channels > 65536 not
     # supported", and PYTORCH_ENABLE_MPS_FALLBACK=1 does not avoid it (torch 2.5.1).
-    device = "cpu"
+    device = _device(mps=False)
     repo = "ai4bharat/indic-parler-tts"
     model = tok = desc_tok = None
     for v in voices:
@@ -229,7 +238,7 @@ def render_indicspeak(voices, segs):
                 load = torch.load
                 torch.load = lambda *a, **k: load(*a, **{**k, "weights_only": True})
                 try:
-                    tts = TTS(repo, device="mps" if torch.backends.mps.is_available() else "cpu")
+                    tts = TTS(repo, device=_device())
                 finally:
                     torch.load = load
             # ~82 tokens per second of audio; the cap stops runaway generations

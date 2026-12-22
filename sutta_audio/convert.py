@@ -15,19 +15,24 @@ import argparse
 import hashlib
 import json
 
-from listening_test import AUDIO_DIR
+from listening_test import AUDIO_DIR, REPO_ROOT
 
 from .render import RAW_DIR, plan
 
+REFERENCES = REPO_ROOT / "sutta_audio" / "references"
 MODEL = "voice_conversion_models/multilingual/multi-dataset/openvoice_v2"
 TRIES = 6
 
 
 def reference(target: str) -> str:
-    """The target's round 1 clips (MN 4), leveled and joined into one file."""
+    """The target's round 1 clips (MN 4), leveled and joined into one file. Kept in the repo as
+    references/<voice>.flac, so machines without those clips (Colab) use the same reference."""
     import numpy as np
     import soundfile as sf
 
+    kept = REFERENCES / f"{target}.flac"
+    if kept.exists():
+        return str(kept)
     parts, sr = [], None
     for p in sorted((AUDIO_DIR / target).glob("*.wav")):
         x, sr = sf.read(p, dtype="float32")
@@ -36,9 +41,9 @@ def reference(target: str) -> str:
         parts += [x * 0.07 / np.sqrt(np.mean(x**2)), np.zeros(sr // 5, dtype="float32")]
     if not parts:
         raise FileNotFoundError(f"no reference clips for {target} in {AUDIO_DIR / target}")
-    f = RAW_DIR.parent / f"reference_{target}.wav"
-    sf.write(f, np.clip(np.concatenate(parts), -0.99, 0.99), sr)
-    return str(f)
+    REFERENCES.mkdir(exist_ok=True)
+    sf.write(kept, np.clip(np.concatenate(parts), -0.99, 0.99), sr, subtype="PCM_16")
+    return str(kept)
 
 
 def _torchaudio_load(path, *_, **__):
@@ -75,7 +80,7 @@ def convert_items(items, source: str, target: str):
             from listening_test.check_words import problem_words
 
             torchaudio.load = _torchaudio_load
-            model = TTS(MODEL)
+            model = TTS(MODEL).to("cuda" if torch.cuda.is_available() else "cpu")
         ref = ref or reference(target)
         best = None
         for k in range(TRIES):
