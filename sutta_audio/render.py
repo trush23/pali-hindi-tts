@@ -32,6 +32,7 @@ class Voicing:
     formants: float = 1.0  # 0.93 = formants 7% lower, an older, larger-sounding voice
     convert_to: str = ""  # put this voice's sound on the rendered clip (see convert.py)
     treble: float = 0.0  # dB added above 3 kHz, for a crisper sound
+    even: bool = False  # even out this speaker's pace from line to line (build.even_pace)
 
     @property
     def clips(self) -> str:
@@ -73,7 +74,7 @@ def _entry(e) -> dict:
     return dict(e)
 
 
-TWEAKS = ("speed", "semitones", "formants", "treble", "prompt", "lines")
+TWEAKS = ("speed", "semitones", "formants", "treble", "even_pace", "prompt", "lines")
 
 
 def cast_of(cfg: dict) -> dict:
@@ -123,6 +124,8 @@ def voicing(cast: dict, role: str, scid: str, voices: dict) -> Voicing:
     sets the speed of single segments: {"mn4:2.3": 0.9}.
     "convert_to": a second voice id; the first voice's pronunciation gets the second one's sound.
     "treble": dB added above 3 kHz.
+    "even_pace": true speeds up or slows down single lines that are much slower or faster than
+    the speaker's usual pace.
     New voices from prompts are added to `voices`."""
     if role not in cast:
         raise KeyError(f"the cast has no voice for {role!r}")
@@ -144,7 +147,7 @@ def voicing(cast: dict, role: str, scid: str, voices: dict) -> Voicing:
     lines = {**cast.get("_lines", {}), **entry.get("lines", {})}
     return Voicing(vid, float(lines.get(scid, entry.get("speed", DEFAULT_SPEED))),
                    float(entry.get("semitones", 0.0)), float(entry.get("formants", 1.0)),
-                   target, float(entry.get("treble", 0.0)))
+                   target, float(entry.get("treble", 0.0)), bool(entry.get("even_pace", False)))
 
 
 def plan(sutta: str, warn=print, voices: dict | None = None):

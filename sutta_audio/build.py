@@ -73,7 +73,7 @@ def segment_clip(seg, vc, clips: dict):
         raise FileNotFoundError(f"{vid}: not rendered yet: {', '.join(missing)}")
     entries = [clips[i.scid] for i in items]
     # newer settings count only when used, so clips made before they existed stay valid
-    settings = {k: v for k, v in vc.__dict__.items() if v or k not in ("convert_to", "treble")}
+    settings = {k: v for k, v in vc.__dict__.items() if v or k not in ("convert_to", "treble", "even")}
     key = hashlib.sha1(json.dumps([VERSION, settings, entries], sort_keys=True,
                                   ensure_ascii=False).encode()).hexdigest()[:16]
     doubts = [w for e in entries for w in e.get("suspect", [])]
@@ -105,6 +105,40 @@ def segment_clip(seg, vc, clips: dict):
         old.unlink()
     sf.write(out, x, SR, subtype="PCM_16")
     return x, doubts
+
+
+EVEN_WITHIN = 0.10  # lines within 10% of the speaker's median pace are left alone
+EVEN_LIMITS = (0.85, 1.25)  # and no line is changed by more than this
+
+
+def _syllables(iast: str) -> int:
+    import re
+
+    return len(re.findall(r"[aāiīuūeo]", iast.lower()))
+
+
+def even_pace(rows, manifests: dict):
+    """For speakers with "even_pace": scale each line's speed toward the speaker's median
+    pace (syllables per second of the rendered clips)."""
+    import statistics
+    from dataclasses import replace
+
+    rate = {}
+    for seg, vc in rows:
+        if vc.even and _syllables(seg.iast) >= 6:
+            clips = manifests.setdefault(vc.clips, _manifest(vc.clips))
+            secs = sum(clips[i.scid]["seconds"] for i in seg.items() if i.scid in clips)
+            if secs:
+                rate[seg.scid] = _syllables(seg.iast) / secs
+    out = []
+    for seg, vc in rows:
+        if seg.scid in rate:
+            mid = statistics.median(r for (s, v) in rows if s.role == seg.role and (r := rate.get(s.scid)))
+            f = mid / rate[seg.scid]
+            if abs(f - 1) > EVEN_WITHIN:
+                vc = replace(vc, speed=round(vc.speed * min(max(f, EVEN_LIMITS[0]), EVEN_LIMITS[1]), 3))
+        out.append((seg, vc))
+    return out
 
 
 def _paragraph(scid: str) -> str:
@@ -160,7 +194,7 @@ def build(sutta: str, keep_wav: bool = False):
     manifests: dict[str, dict] = {}
     parts, report, chapters, doubts_all = [np.zeros(int(SR * LEAD_IN), dtype="float32")], [], [], []
     t, prev = LEAD_IN, None
-    for seg, vc in plan(sutta):
+    for seg, vc in even_pace(plan(sutta), manifests):
         vid = vc.clips
         clips = manifests.setdefault(vid, _manifest(vid))
         x, doubts = segment_clip(seg, vc, clips)

@@ -755,9 +755,10 @@
   ],
   "voice": {
    "voice": "indicspeak_sanskrit_aryaman",
-   "speed": 0.9,
+   "speed": 1.0,
    "semitones": -2,
-   "formants": 0.95
+   "formants": 0.95,
+   "even_pace": true
   }
  }
 }
