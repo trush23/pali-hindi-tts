@@ -24,6 +24,7 @@ from listening_test.segments import BILARA_RAW, _fetch_json, clean_iast, to_scri
 
 CASTS_DIR = Path(__file__).resolve().parent / "casts"
 MAX_CHARS = 160  # about 15 s of speech; well under Parler's 30 s limit
+SPLIT_CHARS = 60  # for segments listed under "split" in the cast file
 
 
 @dataclass(frozen=True)
@@ -199,5 +200,7 @@ def load_sutta(sutta: str, warn=print) -> list[Seg]:
             if not re.search(r"[a-zA-Zā-ṿ]", iast):
                 continue
             sid = scid if len(parts) == 1 else f"{scid}~{k + 1}"
-            segs.append(Seg(sid, role, text.strip(), iast, chunk(iast)))
+            # "split": segments a voice keeps cutting short, rendered in smaller pieces
+            limit = SPLIT_CHARS if sid in cfg.get("split", []) else MAX_CHARS
+            segs.append(Seg(sid, role, text.strip(), iast, chunk(iast, limit)))
     return segs
