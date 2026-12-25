@@ -59,7 +59,7 @@ should sound. MN 4 holds the approved cast:
 
 ```json
 "cast": {
- "narrator": {"voice": "indicspeak_sanskrit_bharati", "speed": 0.85, "semitones": -2},
+ "narrator": {"voice": "parler_kannada_suresh_prompt_deep", "speed": 0.85},
  "buddha":   {"voice": "parler_sanskrit_aryan", "speed": 0.85},
  "brahmin":  {"voice": "parler_kannada_suresh", "speed": 0.75,
               "prompt": "{name}, an elderly man with a deep, aged voice, speaks slowly, gently and calmly at a low pitch. ..."}
