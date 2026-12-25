@@ -17,8 +17,10 @@
    "speed": 0.85
   },
   "buddha": {
-   "voice": "parler_sanskrit_aryan",
-   "speed": 0.85
+   "voice": "indicspeak_sanskrit_aryaman",
+   "convert_to": "parler_sanskrit_aryan",
+   "speed": 0.98,
+   "even_pace": true
   },
   "brahmin": {
    "voice": "indicspeak_sanskrit_aryaman",
