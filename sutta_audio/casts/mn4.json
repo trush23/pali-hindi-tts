@@ -12,9 +12,8 @@
  "cast": {
   "_help": "One entry per speaker. voice: an id from 'python -m sutta_audio --voices'. speed: 1.0 = as rendered (default 0.85). semitones: pitch, negative = lower. formants: below 1 = darker, older (0.93 is a good start). prompt: Parler voices only, replaces the voice description; {name} is the speaker's name. lines: speed for single segments.",
   "narrator": {
-   "voice": "indicspeak_sanskrit_bharati",
-   "speed": 0.85,
-   "semitones": -2
+   "voice": "parler_kannada_suresh_prompt_deep",
+   "speed": 0.85
   },
   "buddha": {
    "voice": "parler_sanskrit_aryan",

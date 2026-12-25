@@ -16,9 +16,8 @@
  "check": [],
  "cast": {
   "narrator": {
-   "voice": "indicspeak_sanskrit_bharati",
-   "speed": 0.85,
-   "semitones": -2
+   "voice": "parler_kannada_suresh_prompt_deep",
+   "speed": 0.85
   },
   "buddha": {
    "voice": "parler_sanskrit_aryan",
