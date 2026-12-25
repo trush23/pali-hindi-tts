@@ -12,7 +12,8 @@
  "cast": {
   "_help": "One entry per speaker. voice: an id from 'python -m sutta_audio --voices'. speed: 1.0 = as rendered (default 0.85). semitones: pitch, negative = lower. formants: below 1 = darker, older (0.93 is a good start). prompt: Parler voices only, replaces the voice description; {name} is the speaker's name. lines: speed for single segments.",
   "narrator": {
-   "voice": "parler_kannada_suresh_prompt_deep",
+   "voice": "indicspeak_sanskrit_bharati",
+   "convert_to": "syspin_kannada_m",
    "speed": 0.85
   },
   "buddha": {
@@ -20,9 +21,10 @@
    "speed": 0.85
   },
   "brahmin": {
-   "voice": "parler_kannada_suresh",
-   "speed": 0.75,
-   "prompt": "{name}, an elderly man with a deep, aged voice, speaks slowly, gently and calmly at a low pitch. The recording is of very high quality, very clear and close up, with no background noise."
+   "voice": "indicspeak_sanskrit_aryaman",
+   "convert_to": "parler_kannada_suresh",
+   "speed": 0.85,
+   "even_pace": true
   }
  },
  "roles": {},

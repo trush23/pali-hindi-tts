@@ -1,7 +1,8 @@
 {
  "_help": "A voice for each kind of character; a sutta's cast and _characters.json win over this. Entry format as in a cast: voice, speed, semitones, formants, prompt (Parler only). A type can list several voices: characters of that type in one sutta take them in turn. Only narrator, buddha and mendicants are Trush's picks; the rest are suggestions.",
  "narrator": {
-  "voice": "parler_kannada_suresh_prompt_deep",
+  "voice": "indicspeak_sanskrit_bharati",
+  "convert_to": "syspin_kannada_m",
   "speed": 0.85
  },
  "buddha": {
@@ -10,17 +11,21 @@
  },
  "brahmin": [
   {
-   "voice": "parler_kannada_suresh_prompt_older",
-   "speed": 0.75
+   "voice": "indicspeak_sanskrit_aryaman",
+   "convert_to": "parler_kannada_suresh",
+   "speed": 0.85,
+   "even_pace": true
   },
   {
-   "voice": "parler_chhattisgarhi_bhanu",
-   "speed": 0.75,
-   "semitones": -1
+   "voice": "indicspeak_sanskrit_aryaman",
+   "convert_to": "parler_kannada_suresh",
+   "speed": 0.85,
+   "even_pace": true,
+   "semitones": -2
   }
  ],
  "mendicants": {
-  "voice": "parler_kannada_suresh_prompt_older",
+  "voice": "parler_kannada_suresh_prompt_deep",
   "speed": 0.75
  },
  "disciple": {

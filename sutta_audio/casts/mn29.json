@@ -10,7 +10,8 @@
  "check": [],
  "cast": {
   "narrator": {
-   "voice": "parler_kannada_suresh_prompt_deep",
+   "voice": "indicspeak_sanskrit_bharati",
+   "convert_to": "syspin_kannada_m",
    "speed": 0.85
   },
   "buddha": {
@@ -18,7 +19,7 @@
    "speed": 0.85
   },
   "mendicants": {
-   "voice": "parler_kannada_suresh_prompt_older",
+   "voice": "parler_kannada_suresh_prompt_deep",
    "speed": 0.75
   }
  },
