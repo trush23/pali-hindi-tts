@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import time
 import traceback
 import urllib.request
@@ -76,7 +77,18 @@ def _failed(wav, sr, iast: str) -> bool:
     return wav.size < 2 or abs(wav).max() < 0.03 or len(iast) / (wav.size / sr) > 30
 
 
-def _generate(synth, sr: int, s, label: str):
+# Indic-Speak sometimes holds or repeats a sound until the length cap, leaving words out;
+# the word check can miss this because the aligner stretches the words over it. Good clips
+# run at 6 or more IAST letters per second (MN 4, MN 44); such runaways at under 4.
+MIN_RATE = 4.5
+
+
+def _too_slow(wav, sr: int, iast: str) -> list[str]:
+    rate = len(iast) / (len(wav) / sr)
+    return [f"too slow ({rate:.1f} letters/s): a held or repeated sound"] if rate < MIN_RATE else []
+
+
+def _generate(synth, sr: int, s, label: str, extra=None):
     """Call synth(seed) until no word seems to be missing or broken in two. Returns (wav, info).
 
     If every try looks incomplete, keep the one with the fewest problem words and
@@ -94,7 +106,7 @@ def _generate(synth, sr: int, s, label: str):
         if _failed(wav, sr, s.clean_iast):
             print(f"  {label} {s.scid}: failed generation, attempt {attempt + 1}")
             continue
-        bad = problem_words(wav, sr, s.clean_iast)
+        bad = problem_words(wav, sr, s.clean_iast) + (extra(wav, sr, s.clean_iast) if extra else [])
         if best is None or len(bad) < len(best[1]["suspect"]):
             best = wav, {"sr": sr, "seconds": len(wav) / sr, "synth_s": round(dt, 2),
                          "attempts": attempt + 1, "suspect": bad}
@@ -215,6 +227,11 @@ def render_parler(voices, segs):
         print(f"  {v.id}: ok")
 
 
+# Lines Indic-Speak makes at once. 1 (the default) is one line at a time, as the clips so
+# far were made. On a Colab T4, 16 at once took 2.75 s per second of audio against 4.18.
+INDICSPEAK_BATCH = int(os.environ.get("PALI_INDICSPEAK_BATCH", "1"))
+
+
 def render_indicspeak(voices, segs):
     """Indic-Speak from the official gated repo, using its own inference.py."""
     import sys
@@ -227,6 +244,7 @@ def render_indicspeak(voices, segs):
     tts = None
     for v in voices:
         cache = Cache(v)
+        todo = []
         for s in segs:
             text = _script_text(s, v)
             if cache.fresh(s, text):
@@ -243,14 +261,115 @@ def render_indicspeak(voices, segs):
                     torch.load = load
             # ~82 tokens per second of audio; the cap stops runaway generations
             cap = int(82 * (len(s.clean_iast) / 5 + 3))
+            if INDICSPEAK_BATCH > 1:
+                todo.append((s, text, cap))
+                continue
 
             def speak(seed):
                 return tts(text, speaker=v.extra["speaker"], seed=seed, max_new_tokens=cap)
 
-            wav, info = _generate(speak, tts.sample_rate, s, v.id)
+            wav, info = _generate(speak, tts.sample_rate, s, v.id, extra=_too_slow)
             _write_wav(cache.wav(s), wav, info["sr"])
             cache.put(s, text=text, subs={}, **info)
+        if todo:
+            _indicspeak_batched(tts, v, cache, todo, INDICSPEAK_BATCH)
         print(f"  {v.id}: ok")
+
+
+def _indicspeak_batched(tts, v, cache, todo, batch: int):
+    """Make several lines in one generate call, with the same checks and retakes as _generate.
+
+    Lines of similar length go together, so short lines wait little for long ones. A line
+    that fails a check goes back in the queue with a new seed, up to TRIES times; if every
+    try fails, the take with the fewest problems is kept and recorded under "suspect".
+    """
+    import numpy as np
+    import torch
+    from inference import build_prompt, ids_to_codes
+
+    from .check_words import problem_words
+
+    tok, dev, sr = tts.tok, tts.device, tts.sample_rate
+    pad = tok.eos_token_id
+    stops = (tts._eos, tok.eos_token_id)
+    queue = {s.scid: dict(s=s, text=text, cap=cap, tries=0, best=None,
+                          prompt=build_prompt(tok, text, v.extra["speaker"])) for s, text, cap in todo}
+    print(f"  {v.id}: {len(queue)} lines, {batch} at a time")
+    lost = []
+
+    def run(group, seed):
+        width = max(len(j["prompt"]) for j in group)
+        ids = torch.tensor([[pad] * (width - len(j["prompt"])) + j["prompt"] for j in group], device=dev)
+        mask = torch.tensor([[0] * (width - len(j["prompt"])) + [1] * len(j["prompt"]) for j in group], device=dev)
+        torch.manual_seed(seed)
+        with torch.no_grad():
+            gen = tts.lm.generate(input_ids=ids, attention_mask=mask, max_new_tokens=max(j["cap"] for j in group),
+                                  eos_token_id=list(stops), pad_token_id=pad,
+                                  do_sample=True, temperature=0.6, top_p=0.9, top_k=50)
+        out = []
+        for r, j in enumerate(group):
+            new = gen[r].tolist()[width:]
+            end = next((k for k, t in enumerate(new) if t in stops), None)
+            useful = new[:end][: j["cap"]]  # a line's own cap, even if the group ran longer
+            try:
+                with torch.no_grad():
+                    z = tts.snac.quantizer.from_codes(ids_to_codes(useful, tts._base, dev))
+                    wav = tts.vocos(z.float())[0, 0].clamp(-1, 1).float().cpu().numpy()
+            except ValueError:  # too few codes to decode
+                wav = np.zeros(1, "float32")
+            out.append((wav, end is None or end > j["cap"]))
+        return out
+
+    while queue:
+        pending = sorted(queue.values(), key=lambda j: j["cap"])
+        k = 0
+        while k < len(pending):
+            group = pending[k:k + batch]
+            first = group[0]
+            seed = _seed(getattr(first["s"], "seed_key", first["s"].scid)) + 1000 * first["tries"]
+            t0 = time.time()
+            try:
+                rows = run(group, seed)
+            except torch.cuda.OutOfMemoryError:
+                if batch == 1:
+                    raise
+                batch = max(1, batch // 2)
+                torch.cuda.empty_cache()
+                print(f"  {v.id}: out of GPU memory, now {batch} at a time")
+                continue
+            except RuntimeError as e:  # NaN from padded rows with sdpa (seen on Apple GPUs)
+                if "probability tensor" not in str(e) or tts.lm.config._attn_implementation == "eager":
+                    raise
+                tts.lm.set_attn_implementation("eager")
+                print(f"  {v.id}: sdpa gave NaN with padding, switching to eager attention")
+                continue
+            dt = time.time() - t0
+            k += len(group)
+            for j, (wav, capped) in zip(group, rows):
+                s = j["s"]
+                j["tries"] += 1
+                if _failed(wav, sr, s.clean_iast):
+                    print(f"  {v.id} {s.scid}: failed generation, attempt {j['tries']}")
+                    bad = None
+                else:
+                    bad = problem_words(wav, sr, s.clean_iast) + _too_slow(wav, sr, s.clean_iast)
+                    if capped and not any(b.startswith("too slow") for b in bad):
+                        bad.append("ran to the length cap")
+                    if j["best"] is None or len(bad) < len(j["best"][1]["suspect"]):
+                        j["best"] = wav, {"sr": sr, "seconds": len(wav) / sr, "synth_s": round(dt / len(group), 2),
+                                          "attempts": j["tries"], "suspect": bad, "batch": len(group), "seed": seed}
+                    if bad:
+                        print(f"  {v.id} {s.scid}: {bad}, attempt {j['tries']}")
+                if bad == [] or j["tries"] >= TRIES:
+                    del queue[s.scid]
+                    if j["best"] is None:
+                        lost.append(s.scid)
+                        continue
+                    wav, info = j["best"]
+                    _write_wav(cache.wav(s), wav, sr)
+                    cache.put(s, text=j["text"], subs={}, **info)
+    if lost:
+        raise RuntimeError(f"{v.id}: no usable audio in {TRIES} tries for {', '.join(lost)}")
 
 
 SCV_API = "https://www.api.sc-voice.net/scv"
