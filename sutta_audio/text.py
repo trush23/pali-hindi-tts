@@ -216,5 +216,15 @@ def load_sutta(sutta: str, warn=print) -> list[Seg]:
             # unless the cast says "auto_split": false (suttas made before this, kept as they were)
             small = sid in cfg.get("split", []) or (cfg.get("auto_split", True) and list_like(iast))
             limit = SPLIT_CHARS if small else MAX_CHARS
-            segs.append(Seg(sid, role, text.strip(), iast, chunk(iast, limit)))
+            pieces = cfg.get("pieces", {}).get(sid)  # hand-cut pieces at natural phrase breaks
+            if pieces:  # cut the cleaned text where the hand-made pieces end, word by word
+                words, cut = iast.split(), []
+                for p in pieces:
+                    n = len(p.split())
+                    cut.append(" ".join(words[:n]))
+                    words = words[n:]
+                if words or not all(cut):
+                    raise ValueError(f"cast 'pieces' for {sid} do not match its text: {iast}")
+                pieces = tuple(cut)
+            segs.append(Seg(sid, role, text.strip(), iast, pieces or chunk(iast, limit)))
     return segs

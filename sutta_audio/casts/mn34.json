@@ -30,5 +30,17 @@
  },
  "roles": {},
  "chapters": [],
- "note": "Group and cast set by Trush 2026-12-21. Which speeches are the Buddha's and which the mendicants' is guessed from the narration and from who is addressed (bhante: the mendicants speak; bhikkhave: the Buddha)."
+ "note": "Group and cast set by Trush 2026-12-21. Which speeches are the Buddha's and which the mendicants' is guessed from the narration and from who is addressed (bhante: the mendicants speak; bhikkhave: the Buddha). 2026-12-28: 5.1 and 11.1 cut into hand-made pieces after Trush heard 5.1 sound cartoonish and words missing in 11.1.",
+ "pieces": {
+  "mn34:5.1": [
+   "So paṭhamaṁ patāresi",
+   "ye te usabhā gopitaro gopariṇāyakā."
+  ],
+  "mn34:11.1": [
+   "Ahaṁ kho pana, bhikkhave, kusalo imassa lokassa kusalo parassa lokassa,",
+   "kusalo māradheyyassa kusalo amāradheyyassa,",
+   "kusalo maccudheyyassa kusalo amaccudheyyassa.",
+   "Tassa mayhaṁ, bhikkhave, ye sotabbaṁ saddahātabbaṁ maññissanti, tesaṁ taṁ bhavissati dīgharattaṁ hitāya sukhāyā”ti."
+  ]
+ }
 }
