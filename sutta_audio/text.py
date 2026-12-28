@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -187,6 +188,17 @@ def split_runs(root: dict[str, str], speeches: list[str]) -> dict[str, list[tupl
     return out
 
 
+def list_like(iast: str, items: int = 6) -> bool:
+    """A long list whose items end alike ("sāṇānipi dhāreti, masāṇānipi dhāreti, ..."): Indic-Speak
+    tends to loop on these when they are long (MN 45 5.8), so they are made in short pieces."""
+    parts = [p.split() for p in re.split(r"[,;]", iast) if re.search(r"[a-zA-Zā-ṿ]", p)]
+    if len(parts) < items:
+        return False
+    ends = Counter(p[-1].strip(".?!:—").lower() for p in parts)
+    n = ends.most_common(1)[0][1]
+    return n >= items and n >= 0.6 * len(parts)
+
+
 def load_sutta(sutta: str, warn=print) -> list[Seg]:
     cfg = load_config(sutta)
     root = load_root(sutta)
@@ -200,7 +212,9 @@ def load_sutta(sutta: str, warn=print) -> list[Seg]:
             if not re.search(r"[a-zA-Zā-ṿ]", iast):
                 continue
             sid = scid if len(parts) == 1 else f"{scid}~{k + 1}"
-            # "split": segments a voice keeps cutting short, rendered in smaller pieces
-            limit = SPLIT_CHARS if sid in cfg.get("split", []) else MAX_CHARS
+            # "split": segments a voice keeps cutting short, rendered in smaller pieces; long lists too,
+            # unless the cast says "auto_split": false (suttas made before this, kept as they were)
+            small = sid in cfg.get("split", []) or (cfg.get("auto_split", True) and list_like(iast))
+            limit = SPLIT_CHARS if small else MAX_CHARS
             segs.append(Seg(sid, role, text.strip(), iast, chunk(iast, limit)))
     return segs

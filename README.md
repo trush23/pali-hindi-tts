@@ -32,6 +32,14 @@ python -m sutta_audio mn4 --plan     # who reads each segment
 python -m sutta_audio mn4            # render what is new or changed, then build output/mn4_pli.m4b
 ```
 
+Unattended on the Mac (keeps it awake, resumes when run again, and logs to `logs/mn46.log`, which
+ends with `FINISHED` or `STOPPED EARLY`; a stop also shows a Mac notification):
+
+```bash
+sutta_audio/overnight.sh mn46
+sutta_audio/overnight.sh status mn46   # running, finished, or stopped (also when the job just vanished)
+```
+
 How it works:
 
 1. **Text.** Every segment of the Pali root text comes from SuttaCentral's
@@ -42,7 +50,11 @@ How it works:
 3. **Rendering.** Spellings from the listening tests (ññ read as न्य, ळ kept). Segments longer than
    about 15 s are split at punctuation, because Parler stops at about 30 s. Each chunk is checked for
    skipped words and pauses inside words (`listening_test/check_words.py`) and made again, up to six
-   tries, if a word looks wrong. Raw clips are cached in `cache/sutta/raw/<voice>/` and made again only
+   tries, if a word looks wrong. Indic-Speak takes are also made again when they run far slower than
+   that voice usually speaks (under 70% of the median pace of its saved clips: a held sound or a loop),
+   and long lists whose items end alike ("sāṇānipi dhāreti, masāṇānipi dhāreti, ...") are made in
+   short pieces, each checked for an item said twice. `"auto_split": false` in a cast file keeps
+   a sutta's older, longer pieces. Raw clips are cached in `cache/sutta/raw/<voice>/` and made again only
    when their text or voice changes. Each backend runs in its own conda env, at the same time.
 4. **Segments.** The chunks of a segment are joined, slowed and pitch-shifted as the cast says,
    and leveled into one clip per segment, cached under a hash of its inputs in `cache/sutta/clips/`.
