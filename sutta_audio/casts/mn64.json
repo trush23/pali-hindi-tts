@@ -1,0 +1,28 @@
+{
+ "sutta": "mn64",
+ "title": "Mahāmālukyasutta (MN 64)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "buddha",
+  "mendicants",
+  "buddha",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "ananda",
+  "buddha",
+  "ananda",
+  "buddha",
+  "ananda",
+  "buddha"
+ ],
+ "check": [
+  "mn64:2.3"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

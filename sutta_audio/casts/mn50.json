@@ -1,0 +1,24 @@
+{
+ "sutta": "mn50",
+ "title": "Māratajjanīyasutta (MN 50)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "disciples",
+ "speeches": [
+  "mara",
+  "mara",
+  "mara",
+  "mara",
+  "mara",
+  "mara"
+ ],
+ "check": [
+  "mn50:2.4",
+  "mn50:3.4",
+  "mn50:5.2",
+  "mn50:7.3"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

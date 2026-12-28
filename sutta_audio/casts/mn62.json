@@ -1,0 +1,24 @@
+{
+ "sutta": "mn62",
+ "title": "Mahārāhulovādasutta (MN 62)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "buddha",
+  "the_other",
+  "buddha",
+  "rahula",
+  "sariputta",
+  "rahula",
+  "buddha"
+ ],
+ "check": [
+  "mn62:3.3",
+  "mn62:3.4",
+  "mn62:8.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

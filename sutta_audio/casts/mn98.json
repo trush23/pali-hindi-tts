@@ -1,0 +1,25 @@
+{
+ "sutta": "mn98",
+ "title": "Vāseṭṭhasutta (MN 98)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "several",
+ "speeches": [
+  "buddha",
+  "bharadvaja",
+  "vasettha",
+  "vasettha",
+  "bharadvaja",
+  "vasettha",
+  "buddha",
+  "bharadvaja"
+ ],
+ "check": [
+  "mn98:3.2",
+  "mn98:5.7",
+  "mn98:8.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

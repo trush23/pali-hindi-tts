@@ -1,0 +1,35 @@
+{
+ "sutta": "mn145",
+ "title": "Puṇṇovādasutta (MN 145)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "punna",
+  "buddha",
+  "punna",
+  "buddha",
+  "punna",
+  "buddha",
+  "punna",
+  "buddha",
+  "punna",
+  "buddha",
+  "punna",
+  "buddha",
+  "punna",
+  "buddha",
+  "punna",
+  "buddha",
+  "punna",
+  "buddha",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [
+  "mn145:2.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

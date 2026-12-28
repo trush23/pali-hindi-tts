@@ -1,0 +1,22 @@
+{
+ "sutta": "mn78",
+ "title": "Samaṇamuṇḍikasutta (MN 78)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "several",
+ "speeches": [
+  "buddha",
+  "the_other",
+  "uggahamana",
+  "the_other",
+  "buddha"
+ ],
+ "check": [
+  "mn78:2.3",
+  "mn78:3.5",
+  "mn78:6.3"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

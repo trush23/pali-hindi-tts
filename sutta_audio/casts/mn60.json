@@ -1,0 +1,43 @@
+{
+ "sutta": "mn60",
+ "title": "Apaṇṇakasutta (MN 60)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "not_sorted_yet",
+ "speeches": [
+  "buddha",
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha",
+  "sala"
+ ],
+ "check": [
+  "mn60:2.2",
+  "mn60:4.2",
+  "mn60:4.3",
+  "mn60:6.6",
+  "mn60:7.1",
+  "mn60:14.9",
+  "mn60:15.1",
+  "mn60:22.11",
+  "mn60:23.1",
+  "mn60:30.6",
+  "mn60:31.1",
+  "mn60:33.6",
+  "mn60:34.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": [],
+ "note": "Left out of the Buddha-and-mendicants group by Trush: it has a named speaker, monks who say more than a word or two, or a distinct personality."
+}

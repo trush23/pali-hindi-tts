@@ -1,0 +1,41 @@
+{
+ "sutta": "mn37",
+ "title": "Cūḷataṇhāsaṅkhayasutta (MN 37)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "several",
+ "speeches": [
+  "sakka",
+  "buddha",
+  "mahamoggallana",
+  "mahamoggallana",
+  "mahamoggallana",
+  "buddha",
+  "mahamoggallana",
+  "buddha",
+  "moggallana",
+  "the_deity",
+  "moggallana",
+  "the_deity",
+  "sakka",
+  "the_deity",
+  "sakka",
+  "mahamoggallana",
+  "buddha"
+ ],
+ "check": [
+  "mn37:3.1",
+  "mn37:5.3",
+  "mn37:7.4",
+  "mn37:8.3",
+  "mn37:10.4",
+  "mn37:10.6",
+  "mn37:12.4",
+  "mn37:14.4",
+  "mn37:14.6",
+  "mn37:15.3"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

@@ -1,0 +1,21 @@
+{
+ "sutta": "mn81",
+ "title": "Ghaṭikārasutta (MN 81)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "not_sorted_yet",
+ "speeches": [
+  "ananda",
+  "ananda",
+  "buddha",
+  "ananda",
+  "buddha"
+ ],
+ "check": [
+  "mn81:5.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": [],
+ "note": "Left out of the Buddha-and-mendicants group by Trush: it has a named speaker, monks who say more than a word or two, or a distinct personality."
+}

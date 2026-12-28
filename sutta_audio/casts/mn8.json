@@ -1,0 +1,18 @@
+{
+ "sutta": "mn8",
+ "title": "Sallekhasutta (MN 8)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "not_sorted_yet",
+ "speeches": [
+  "mahacunda",
+  "buddha"
+ ],
+ "check": [
+  "mn8:3.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": [],
+ "note": "Left out of the Buddha-and-mendicants group by Trush: it has a named speaker, monks who say more than a word or two, or a distinct personality."
+}

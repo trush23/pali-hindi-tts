@@ -1,0 +1,15 @@
+# Colab (Linux, CUDA): the main env. SYSPIN, voice conversion (coqui-tts), word check, building.
+# Like listening_test/requirements.txt, but torch pinned to a CUDA 12 wheel that Colab's driver
+# runs, and coqui-tts without the "codec" extra (torchcodec needs a newer torch; not needed here).
+torch==2.7.1
+torchaudio==2.7.1
+coqui-tts==0.28.0
+six
+transformers>=4.57
+aksharamukha==2.3
+soundfile
+scipy
+numpy
+pedalboard
+librosa
+imageio-ffmpeg

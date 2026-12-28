@@ -1,0 +1,36 @@
+{
+ "sutta": "mn27",
+ "title": "Cūḷahatthipadopamasutta (MN 27)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "several",
+ "speeches": [
+  "janussoni",
+  "pilotika",
+  "janussoni",
+  "pilotika",
+  "janussoni",
+  "pilotika",
+  "janussoni",
+  "pilotika",
+  "janussoni",
+  "buddha",
+  "janussoni",
+  "buddha",
+  "janussoni"
+ ],
+ "check": [
+  "mn27:2.4",
+  "mn27:2.5",
+  "mn27:2.6",
+  "mn27:2.7",
+  "mn27:2.9",
+  "mn27:2.10",
+  "mn27:2.12",
+  "mn27:3.1",
+  "mn27:9.8"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

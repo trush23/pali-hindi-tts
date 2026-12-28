@@ -1,0 +1,23 @@
+{
+ "sutta": "mn59",
+ "title": "Bahuvedanīyasutta (MN 59)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "several",
+ "speeches": [
+  "pancakanga",
+  "udayi",
+  "pancakanga",
+  "udayi",
+  "pancakanga",
+  "udayi",
+  "pancakanga",
+  "buddha"
+ ],
+ "check": [
+  "mn59:1.5"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

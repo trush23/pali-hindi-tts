@@ -1,0 +1,36 @@
+{
+ "sutta": "mn51",
+ "title": "Kandarakasutta (MN 51)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "sangha",
+  "buddha",
+  "pessa",
+  "buddha",
+  "pessa",
+  "buddha",
+  "pessa",
+  "buddha",
+  "buddha",
+  "mendicants",
+  "buddha",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [
+  "mn51:3.1",
+  "mn51:5.1",
+  "mn51:5.12",
+  "mn51:6.1",
+  "mn51:6.2",
+  "mn51:6.13",
+  "mn51:7.6",
+  "mn51:7.8",
+  "mn51:7.9"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

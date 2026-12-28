@@ -1,0 +1,39 @@
+{
+ "sutta": "mn134",
+ "title": "Lomasakaṅgiyabhaddekarattasutta (MN 134)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "several",
+ "speeches": [
+  "candana",
+  "lomasakangiya",
+  "candana",
+  "lomasakangiya",
+  "candana",
+  "lomasakangiya",
+  "candana",
+  "buddha",
+  "candana",
+  "buddha",
+  "candana",
+  "buddha",
+  "buddha"
+ ],
+ "check": [
+  "mn134:2.2",
+  "mn134:2.3",
+  "mn134:2.5",
+  "mn134:2.7",
+  "mn134:2.9",
+  "mn134:2.10",
+  "mn134:2.11",
+  "mn134:5.3",
+  "mn134:6.1",
+  "mn134:6.2",
+  "mn134:6.3",
+  "mn134:6.6"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

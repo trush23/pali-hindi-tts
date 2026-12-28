@@ -1,0 +1,33 @@
+{
+ "sutta": "mn16",
+ "title": "Cetokhilasutta (MN 16)",
+ "album": "Majjhima Nikāya",
+ "draft": false,
+ "group": "buddha_and_mendicants",
+ "speeches": [
+  "buddha",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [],
+ "cast": {
+  "narrator": {
+   "voice": "indicspeak_sanskrit_bharati",
+   "convert_to": "syspin_kannada_m",
+   "speed": 0.85
+  },
+  "buddha": {
+   "voice": "indicspeak_sanskrit_aryaman",
+   "convert_to": "parler_sanskrit_aryan",
+   "speed": 0.98,
+   "even_pace": true
+  },
+  "mendicants": {
+   "voice": "parler_kannada_suresh_prompt_deep",
+   "speed": 0.75
+  }
+ },
+ "roles": {},
+ "chapters": [],
+ "note": "Group and cast set by Trush 2026-12-21. Which speeches are the Buddha's and which the mendicants' is guessed from the narration and from who is addressed (bhante: the mendicants speak; bhikkhave: the Buddha)."
+}

@@ -1,0 +1,20 @@
+{
+ "sutta": "mn13",
+ "title": "Mahādukkhakkhandhasutta (MN 13)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "disciples",
+ "speeches": [
+  "buddha",
+  "the_wanderer",
+  "buddha",
+  "buddha",
+  "the_wanderer"
+ ],
+ "check": [
+  "mn13:3.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

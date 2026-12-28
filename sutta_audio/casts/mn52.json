@@ -1,0 +1,27 @@
+{
+ "sutta": "mn52",
+ "title": "Aṭṭhakanāgarasutta (MN 52)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "disciples",
+ "speeches": [
+  "dasama",
+  "buddha",
+  "dasama",
+  "ananda",
+  "dasama",
+  "ananda",
+  "dasama"
+ ],
+ "check": [
+  "mn52:2.2",
+  "mn52:2.4",
+  "mn52:3.2",
+  "mn52:3.3",
+  "mn52:3.4",
+  "mn52:4.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

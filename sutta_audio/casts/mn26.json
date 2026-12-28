@@ -1,0 +1,27 @@
+{
+ "sutta": "mn26",
+ "title": "Pāsarāsisutta (MN 26)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "not_sorted_yet",
+ "speeches": [
+  "mendicants",
+  "ananda",
+  "mendicants",
+  "buddha",
+  "ananda",
+  "buddha",
+  "ananda",
+  "ananda",
+  "buddha",
+  "mendicants",
+  "buddha"
+ ],
+ "check": [
+  "mn26:4.8"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": [],
+ "note": "Left out of the Buddha-and-mendicants group by Trush: it has a named speaker, monks who say more than a word or two, or a distinct personality."
+}

@@ -1,0 +1,23 @@
+{
+ "sutta": "mn3",
+ "title": "Dhammadāyādasutta (MN 3)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "buddha",
+  "mendicants",
+  "buddha",
+  "sariputta",
+  "mendicants",
+  "sariputta",
+  "mendicants",
+  "sariputta",
+  "mendicants",
+  "sariputta"
+ ],
+ "check": [],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

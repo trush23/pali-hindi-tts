@@ -1,0 +1,23 @@
+{
+ "sutta": "mn41",
+ "title": "Sāleyyakasutta (MN 41)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "buddha",
+  "sala",
+  "buddha",
+  "sala",
+  "buddha",
+  "sala",
+  "buddha",
+  "sala"
+ ],
+ "check": [
+  "mn41:4.1"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

@@ -1,0 +1,24 @@
+{
+ "sutta": "mn7",
+ "title": "Vatthasutta (MN 7)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "buddha",
+  "mendicants",
+  "buddha",
+  "bharadvaja",
+  "buddha",
+  "bharadvaja",
+  "buddha",
+  "bharadvaja",
+  "buddha"
+ ],
+ "check": [
+  "mn7:19.3"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

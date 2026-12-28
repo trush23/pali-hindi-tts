@@ -1,0 +1,23 @@
+{
+ "sutta": "mn63",
+ "title": "Cūḷamālukyasutta (MN 63)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "buddha",
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other",
+  "buddha",
+  "the_other"
+ ],
+ "check": [
+  "mn63:2.2",
+  "mn63:3.2"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

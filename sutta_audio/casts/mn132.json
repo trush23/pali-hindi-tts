@@ -1,0 +1,20 @@
+{
+ "sutta": "mn132",
+ "title": "Ānandabhaddekarattasutta (MN 132)",
+ "album": "Majjhima Nikāya",
+ "draft": true,
+ "group": "dialogue",
+ "speeches": [
+  "buddha",
+  "mendicants",
+  "buddha",
+  "ananda",
+  "buddha"
+ ],
+ "check": [
+  "mn132:2.4"
+ ],
+ "cast": {},
+ "roles": {},
+ "chapters": []
+}

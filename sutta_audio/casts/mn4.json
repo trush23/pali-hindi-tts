@@ -1,0 +1,72 @@
+{
+ "sutta": "mn4",
+ "title": "Bhayabheravasutta (MN 4)",
+ "album": "Majjhima Nikāya",
+ "speeches": [
+  "brahmin",
+  "buddha",
+  "brahmin",
+  "buddha",
+  "brahmin"
+ ],
+ "cast": {
+  "_help": "One entry per speaker. voice: an id from 'python -m sutta_audio --voices'. speed: 1.0 = as rendered (default 0.85). semitones: pitch, negative = lower. formants: below 1 = darker, older (0.93 is a good start). prompt: Parler voices only, replaces the voice description; {name} is the speaker's name. lines: speed for single segments.",
+  "narrator": {
+   "voice": "indicspeak_sanskrit_bharati",
+   "convert_to": "syspin_kannada_m",
+   "speed": 0.85
+  },
+  "buddha": {
+   "voice": "indicspeak_sanskrit_aryaman",
+   "convert_to": "parler_sanskrit_aryan",
+   "speed": 0.98,
+   "even_pace": true
+  },
+  "brahmin": {
+   "voice": "indicspeak_sanskrit_aryaman",
+   "convert_to": "parler_kannada_suresh",
+   "speed": 0.85,
+   "even_pace": true
+  }
+ },
+ "roles": {},
+ "chapters": [
+  [
+   "mn4:0.1",
+   "Bhayabheravasutta"
+  ],
+  [
+   "mn4:2.1",
+   "Jāṇussoṇi"
+  ],
+  [
+   "mn4:3.1",
+   "Soḷasapariyāya (sixteen ways)"
+  ],
+  [
+   "mn4:20.1",
+   "Bhayabherava (fear and dread)"
+  ],
+  [
+   "mn4:21.1",
+   "Asammohadhamma (not deluded)"
+  ],
+  [
+   "mn4:22-26.1",
+   "Jhāna (absorptions)"
+  ],
+  [
+   "mn4:27.1",
+   "Tisso vijjā (three knowledges)"
+  ],
+  [
+   "mn4:34.1",
+   "Dve atthavasā (two reasons)"
+  ],
+  [
+   "mn4:35.1",
+   "Saraṇagamana (going for refuge)"
+  ]
+ ],
+ "auto_split": false
+}
