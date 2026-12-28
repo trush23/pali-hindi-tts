@@ -106,10 +106,11 @@ def _generate(synth, sr: int, s, label: str, extra=None):
         if _failed(wav, sr, s.clean_iast):
             print(f"  {label} {s.scid}: failed generation, attempt {attempt + 1}")
             continue
-        bad = problem_words(wav, sr, s.clean_iast) + (extra(wav, sr, s.clean_iast) if extra else [])
+        short = []
+        bad = problem_words(wav, sr, s.clean_iast, short) + (extra(wav, sr, s.clean_iast) if extra else [])
         if best is None or len(bad) < len(best[1]["suspect"]):
             best = wav, {"sr": sr, "seconds": len(wav) / sr, "synth_s": round(dt, 2),
-                         "attempts": attempt + 1, "suspect": bad}
+                         "attempts": attempt + 1, "suspect": bad, "pauses": short}
         if not bad:
             break
         print(f"  {label} {s.scid}: {bad}, attempt {attempt + 1}")
@@ -352,12 +353,14 @@ def _indicspeak_batched(tts, v, cache, todo, batch: int):
                     print(f"  {v.id} {s.scid}: failed generation, attempt {j['tries']}")
                     bad = None
                 else:
-                    bad = problem_words(wav, sr, s.clean_iast) + _too_slow(wav, sr, s.clean_iast)
+                    short = []
+                    bad = problem_words(wav, sr, s.clean_iast, short) + _too_slow(wav, sr, s.clean_iast)
                     if capped and not any(b.startswith("too slow") for b in bad):
                         bad.append("ran to the length cap")
                     if j["best"] is None or len(bad) < len(j["best"][1]["suspect"]):
                         j["best"] = wav, {"sr": sr, "seconds": len(wav) / sr, "synth_s": round(dt / len(group), 2),
-                                          "attempts": j["tries"], "suspect": bad, "batch": len(group), "seed": seed}
+                                          "attempts": j["tries"], "suspect": bad, "pauses": short,
+                                          "batch": len(group), "seed": seed}
                     if bad:
                         print(f"  {v.id} {s.scid}: {bad}, attempt {j['tries']}")
                 if bad == [] or j["tries"] >= TRIES:

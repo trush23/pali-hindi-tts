@@ -6,7 +6,8 @@ spoken scores near 0; spoken words score about 0.8. It is a screen, not proof:
 it can miss a skip, and can flag a word that is only badly pronounced.
 
 A break is a quiet stretch inside a word. Double consonants (tth, kk) have a short
-natural closure, so only stretches of PAUSE seconds or more count. A gap before the
+natural closure, so only stretches of PAUSE seconds or more count, and only a pause past
+pause_limit (REMAKE_PAUSE, longer for very long compounds) counts as a problem. A gap before the
 last letter is ignored: there the aligner often misplaces the pause after the word.
 """
 
@@ -18,7 +19,8 @@ import re
 import unicodedata
 
 THRESHOLD = 0.25
-PAUSE = 0.2
+PAUSE = 0.2  # shortest pause inside a word that is noted
+REMAKE_PAUSE = 0.5  # shortest that causes a retake (Trush, 2026-12-28: fewer retakes)
 END_FRAMES = 6  # 10 ms each
 QUIET_DB = -35  # relative to the loud parts of the clip
 
@@ -77,11 +79,33 @@ def _align(wav, sr: int, iast: str):
         yield w, score, longest * hop / 16000
 
 
-def problem_words(wav, sr: int, iast: str) -> list[str]:
-    """Words that seem to be missing, or to have a pause in the middle."""
+def pause_limit(word: str) -> float:
+    """Longest pause inside a word that is let through: REMAKE_PAUSE, more for very long compounds
+    (12 ms a letter, so a 60-letter compound may pause 0.72 s)."""
+    return max(REMAKE_PAUSE, 0.012 * len(romanize(word)))
+
+
+def short_pause(problem: str) -> bool:
+    """True for a 'word (pause 0.31s)' entry under that word's limit (entries made before the limit existed)."""
+    m = re.fullmatch(r"(.+) \(pause ([\d.]+)s\)", problem)
+    return bool(m) and float(m[2]) < pause_limit(m[1])
+
+
+def problem_words(wav, sr: int, iast: str, short: list | None = None) -> list[str]:
+    """Words that seem to be missing, or to have a long pause in the middle (worth a retake).
+
+    Pauses from PAUSE up to the word's limit are only noted: appended to `short` when given.
+    """
     try:
         found = list(_align(wav, sr, iast))
     except (RuntimeError, ValueError):  # clip too short to hold the text
         return [f"{w} (missing)" for w in re.split(r"[\s,.;:?!]+", iast) if romanize(w)]
-    return [f"{w} (missing)" if score < THRESHOLD else f"{w} (pause {pause:.2f}s)"
-            for w, score, pause in found if score < THRESHOLD or pause >= PAUSE]
+    bad = []
+    for w, score, pause in found:
+        if score < THRESHOLD:
+            bad.append(f"{w} (missing)")
+        elif pause >= pause_limit(w):
+            bad.append(f"{w} (pause {pause:.2f}s)")
+        elif pause >= PAUSE and short is not None:
+            short.append(f"{w} (pause {pause:.2f}s)")
+    return bad

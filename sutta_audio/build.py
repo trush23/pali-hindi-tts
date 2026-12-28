@@ -76,7 +76,10 @@ def segment_clip(seg, vc, clips: dict):
     settings = {k: v for k, v in vc.__dict__.items() if v or k not in ("convert_to", "treble", "even")}
     key = hashlib.sha1(json.dumps([VERSION, settings, entries], sort_keys=True,
                                   ensure_ascii=False).encode()).hexdigest()[:16]
-    doubts = [w for e in entries for w in e.get("suspect", [])]
+    from listening_test.check_words import short_pause
+
+    # pauses under the word's limit were only noted (older clips list them under "suspect")
+    doubts = [w for e in entries for w in e.get("suspect", []) if not short_pause(w)]
     out = CLIPS_DIR / seg.scid.split(":")[0] / f"{seg.scid.replace(':', '_')}.{key}.wav"
     if out.exists():
         return sf.read(out, dtype="float32")[0], doubts
@@ -198,6 +201,10 @@ def build(sutta: str, keep_wav: bool = False):
         vid = vc.clips
         clips = manifests.setdefault(vid, _manifest(vid))
         x, doubts = segment_clip(seg, vc, clips)
+        from listening_test.check_words import short_pause
+
+        pauses = [w for i in seg.items() for w in clips[i.scid].get("pauses", [])
+                  + [w for w in clips[i.scid].get("suspect", []) if short_pause(w)]]
         if prev is not None:
             gap = (GAP_NEW_CHAPTER if seg.scid in chapter_at
                    else GAP_NEW_SPEAKER if seg.role != prev.role
@@ -211,7 +218,7 @@ def build(sutta: str, keep_wav: bool = False):
         dur = len(x) / SR
         report.append({"scid": seg.scid, "start": round(t, 3), "end": round(t + dur, 3), "role": seg.role,
                        "voice": vid, "semitones": vc.semitones, "speed": vc.speed, "formants": vc.formants, "text": seg.raw,
-                       "chunks": list(seg.chunks), "doubtful_words": doubts})
+                       "chunks": list(seg.chunks), "doubtful_words": doubts, "short_pauses": pauses})
         if doubts:
             doubts_all.append((seg.scid, vid, doubts))
         t += dur
@@ -239,6 +246,8 @@ def build(sutta: str, keep_wav: bool = False):
           f"{m4b.stat().st_size / 1e6:.1f} MB")
     for scid, vid, d in doubts_all:
         print(f"  still doubtful after retries: {scid} ({vid}): {d}")
+    if n := sum(bool(r["short_pauses"]) for r in report):
+        print(f"  {n} segments have a short pause inside a word (not retaken; listed in {sutta}_pli.json)")
     return m4b
 
 

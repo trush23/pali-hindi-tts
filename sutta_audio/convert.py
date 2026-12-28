@@ -5,7 +5,9 @@
 OpenVoice v2 (through coqui-tts) converts each rendered chunk. The target needs clips in
 cache/audio/<voice>/ from the first listening test, which serve as the reference. Conversion can lose a word the source had, so
 each chunk goes through the word check again and is converted again, up to six tries, with a new
-seed. Results are cached in cache/sutta/raw/<voice>__<target>__openvoice/ and redone only when the
+seed. Conversion keeps the source's timing, so a problem the source clip already has (a pause
+inside a word) comes back on every try: such problems do not count, and the tries stop once the
+same words have failed three times. Results are cached in cache/sutta/raw/<voice>__<target>__openvoice/ and redone only when the
 source clip changes.
 """
 
@@ -22,6 +24,7 @@ from .render import RAW_DIR, plan
 REFERENCES = REPO_ROOT / "sutta_audio" / "references"
 MODEL = "voice_conversion_models/multilingual/multi-dataset/openvoice_v2"
 TRIES = 6
+SAME = 3  # stop once the same words fail this many times: the source likely causes it
 
 
 def reference(target: str) -> str:
@@ -55,6 +58,11 @@ def _torchaudio_load(path, *_, **__):
     return torch.from_numpy(x.T.copy()), sr
 
 
+def _word(problem: str) -> str:
+    """'saññā (pause 0.20s)' -> 'saññā'"""
+    return problem.split(" (")[0]
+
+
 def convert_items(items, source: str, target: str):
     """Convert the source voice's rendered clips of these items to the target's sound."""
     import soundfile as sf
@@ -82,23 +90,31 @@ def convert_items(items, source: str, target: str):
             torchaudio.load = _torchaudio_load
             model = TTS(MODEL).to("cuda" if torch.cuda.is_available() else "cpu")
         ref = ref or reference(target)
-        best = None
+        x0, sr0 = sf.read(clip, dtype="float32")
+        inherited = {_word(b) for b in problem_words(x0, sr0, i.clean_iast)}
+        best, seen = None, []
         for k in range(TRIES):
             torch.manual_seed(k)
             tmp = out / "try.wav"
             model.voice_conversion_to_file(source_wav=str(clip), target_wav=ref, file_path=str(tmp))
             x, sr = sf.read(tmp, dtype="float32")
-            bad = problem_words(x, sr, i.clean_iast)
-            if best is None or len(bad) < len(best[1]):
-                best = x, bad, k + 1
-            if not bad:
+            short = []
+            bad = problem_words(x, sr, i.clean_iast, short)
+            new = [b for b in bad if _word(b) not in inherited]
+            if best is None or len(new) < len(best[3]):
+                best = x, bad, k + 1, new, short
+            if not new:  # only what the source already had: another try cannot fix it
                 break
             print(f"  {out.name} {i.scid}: {bad}, attempt {k + 1}")
+            seen.append(sorted(_word(b) for b in new))
+            if seen.count(seen[-1]) >= SAME:
+                print(f"  {out.name} {i.scid}: the same problem {SAME} times, keeping the best try")
+                break
         tmp.unlink()
-        x, bad, k = best
+        x, bad, k, _, short = best
         sf.write(out / clip.name, x, sr, subtype="PCM_16")
         data["clips"][i.scid] = {"file": clip.name, "from": key, "sr": sr, "seconds": len(x) / sr,
-                                 "attempts": k, "suspect": bad}
+                                 "attempts": k, "suspect": bad, "pauses": short}
         mpath.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     print(f"  {out.name}: ok")
 
