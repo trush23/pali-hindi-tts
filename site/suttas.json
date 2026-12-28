@@ -11,5 +11,5 @@
   {"id": "mn44", "pali": "Cūḷavedallasutta", "english": "The Shorter Elaboration", "about": "The layman Visākha asks the nun Dhammadinnā about difficult points, up to the highest attainments of meditation. The Buddha fully endorses her answers."},
   {"id": "mn45", "pali": "Cūḷadhammasamādānasutta", "english": "The Shorter Discourse on Taking Up Practices", "about": "Taking up a practice may feel pleasant now and hurt later, or the reverse. The simile of the creeper shows how a small temptation grows."}
  ],
- "credits_html": ""
+ "credits_html": "<p>Voices: built with Indic-Speak from Bodhan AI / AI4Bharat; Indic Parler-TTS (AI4Bharat and Hugging Face); SYSPIN (SPIRE Lab, IISc Bengaluru); OpenVoice v2 (MyShell).</p>"
 }
