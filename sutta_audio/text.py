@@ -199,6 +199,17 @@ def list_like(iast: str, items: int = 6) -> bool:
     return n >= items and n >= 0.6 * len(parts)
 
 
+def pair_like(iast: str) -> bool:
+    """Repeated pairs, "kusalo māradheyyassa kusalo amāradheyyassa, kusalo maccudheyyassa kusalo
+    amaccudheyyassa": a word said twice in a clause, in two clauses or more. Indic-Speak drops one
+    of the pair (MN 34 11.1, all six tries), so these are made in short pieces too."""
+    n = 0
+    for p in re.split(r"[,;.]", iast):
+        words = Counter(w.lower() for w in re.findall(r"[^\W\d_]+", p) if len(w) >= 3)
+        n += any(c >= 2 for c in words.values())
+    return n >= 2
+
+
 def load_sutta(sutta: str, warn=print) -> list[Seg]:
     cfg = load_config(sutta)
     root = load_root(sutta)
@@ -214,7 +225,7 @@ def load_sutta(sutta: str, warn=print) -> list[Seg]:
             sid = scid if len(parts) == 1 else f"{scid}~{k + 1}"
             # "split": segments a voice keeps cutting short, rendered in smaller pieces; long lists too,
             # unless the cast says "auto_split": false (suttas made before this, kept as they were)
-            small = sid in cfg.get("split", []) or (cfg.get("auto_split", True) and list_like(iast))
+            small = sid in cfg.get("split", []) or (cfg.get("auto_split", True) and (list_like(iast) or pair_like(iast)))
             limit = SPLIT_CHARS if small else MAX_CHARS
             pieces = cfg.get("pieces", {}).get(sid)  # hand-cut pieces at natural phrase breaks
             if pieces:  # cut the cleaned text where the hand-made pieces end, word by word

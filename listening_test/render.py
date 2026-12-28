@@ -92,8 +92,9 @@ def _too_slow(wav, sr: int, iast: str) -> list[str]:
 # A take spoken much slower than the voice usually speaks has usually looped or held a sound
 # (MN 45 5.8 said one phrase six times at 53% of the usual pace; good takes ran at 70% or more).
 # The usual pace is the median over the voice's saved clips, in letters of the text it was sent.
-PACE_SHARE = 0.7  # Trush, 2026-12-28
-PACE_MIN_CHARS = 20  # shorter pieces vary too much with their pauses
+PACE_SHARE = 0.75  # Trush, 2026-12-28 (0.7 at first; MN 34 lines at 56-66% sounded wrong once sped up)
+PACE_MIN_CHARS = 20  # clips this long or longer set the usual pace; shorter ones vary more with their pauses
+PACE_CHECK_MIN_CHARS = 8  # but pieces down to this length are checked (MN 34 12.8 was 17 letters at 56%)
 PACE_MIN_CLIPS = 20  # saved clips needed before the usual pace is trusted
 _NOT_LETTERS = re.compile(r"[\s,.;:?!।॥—–\-‘’“”'\"()]")
 
@@ -112,7 +113,7 @@ def usual_pace(clips: dict) -> float | None:
 
 
 def _slow_for_voice(seconds: float, text: str, usual: float | None) -> list[str]:
-    if usual is None or _chars(text) < PACE_MIN_CHARS:
+    if usual is None or _chars(text) < PACE_CHECK_MIN_CHARS:
         return []
     share = _chars(text) / seconds / usual
     return [f"slow for this voice ({share:.0%} of its usual pace)"] if share < PACE_SHARE else []
@@ -360,16 +361,55 @@ def _cap(s) -> int:
     return int(82 * (len(s.clean_iast) / 5 + 3))
 
 
-def _indicspeak_one(tts, v, cache, s, text, usual, first=0, keep=None):
-    """Make one line, retaking it while a check fails. `keep`: a saved take, replaced only by a better one."""
+SPLIT_RETRY_GAP = 0.25  # seconds of silence between the two halves of a line made in halves
 
+
+def _halves(iast: str, text: str):
+    """Cut a line in two, after the comma nearest its middle or else at its middle word:
+    ((iast, text), (iast, text)), or None if it is too short or its two spellings do not match word for word."""
+    w, d = iast.split(), text.split()
+    if len(w) < 4 or len(w) != len(d):
+        return None
+    mid = len(w) / 2
+    commas = [i + 1 for i, x in enumerate(w[:-1]) if x.endswith((",", ";")) and len(w) / 4 <= i + 1 <= len(w) * 3 / 4]
+    k = min(commas, key=lambda i: abs(i - mid)) if commas else round(mid)
+    return (" ".join(w[:k]), " ".join(d[:k])), (" ".join(w[k:]), " ".join(d[k:]))
+
+
+def _indicspeak_take(tts, v, s, text, usual, first=0):
     def speak(seed):
         return tts(text, speaker=v.extra["speaker"], seed=seed, max_new_tokens=_cap(s))
 
     def checks(wav, sr, iast):
         return _too_slow(wav, sr, iast) + _slow_for_voice(len(wav) / sr, text, usual) + _extra_phrases(wav, sr, iast)
 
-    wav, info = _generate(speak, tts.sample_rate, s, v.id, extra=checks, first=first)
+    return _generate(speak, tts.sample_rate, s, v.id, extra=checks, first=first)
+
+
+def _indicspeak_one(tts, v, cache, s, text, usual, first=0, keep=None):
+    """Make one line, retaking it while a check fails. `keep`: a saved take, replaced only by a better one.
+
+    If words are still missing after every try, the line is made again in two halves (each with its
+    own tries), joined with a short pause; that is kept if it has fewer problems (MN 34 11.1)."""
+    import numpy as np
+    from types import SimpleNamespace
+
+    wav, info = _indicspeak_take(tts, v, s, text, usual, first)
+    if any("(missing)" in b for b in info["suspect"]) and (halves := _halves(s.clean_iast, text)):
+        print(f"  {v.id} {s.scid}: words still missing after {TRIES} tries, making it in two halves")
+        key, parts = getattr(s, "seed_key", s.scid), []
+        for n, (iast_h, text_h) in enumerate(halves, 1):
+            sub = SimpleNamespace(scid=f"{s.scid}/{n}", clean_iast=iast_h, seed_key=f"{key}/{n}")
+            parts.append(_indicspeak_take(tts, v, sub, text_h, usual, first))
+        sr = parts[0][1]["sr"]
+        joined = np.concatenate([parts[0][0], np.zeros(int(sr * SPLIT_RETRY_GAP), dtype="float32"), parts[1][0]])
+        suspect = parts[0][1]["suspect"] + parts[1][1]["suspect"]
+        if _rank(suspect, len(joined) / sr) < _rank(info["suspect"], info["seconds"]):
+            wav, info = joined, {"sr": sr, "seconds": len(joined) / sr,
+                                 "synth_s": round(sum(p[1]["synth_s"] for p in parts), 2),
+                                 "attempts": info["attempts"] + sum(p[1]["attempts"] for p in parts),
+                                 "suspect": suspect, "pauses": parts[0][1]["pauses"] + parts[1][1]["pauses"],
+                                 "halves": [iast for iast, _ in halves]}
     if keep and _rank(info["suspect"], info["seconds"]) >= _rank(keep.get("suspect", []) +
                                                                  _slow_for_voice(keep["seconds"], text, usual),
                                                                  keep["seconds"]):

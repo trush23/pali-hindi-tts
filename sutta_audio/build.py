@@ -111,7 +111,7 @@ def segment_clip(seg, vc, clips: dict):
 
 
 EVEN_WITHIN = 0.10  # lines within 10% of the speaker's median pace are left alone
-EVEN_LIMITS = (0.85, 1.25)  # and no line is changed by more than this
+EVEN_LIMITS = (0.85, 1.15)  # and no line is changed by more than this (1.25 until MN 34: more sounded rushed)
 
 
 def _syllables(iast: str) -> int:

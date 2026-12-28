@@ -51,10 +51,13 @@ How it works:
    about 15 s are split at punctuation, because Parler stops at about 30 s. Each chunk is checked for
    skipped words and pauses inside words (`listening_test/check_words.py`) and made again, up to six
    tries, if a word looks wrong. Indic-Speak takes are also made again when they run far slower than
-   that voice usually speaks (under 70% of the median pace of its saved clips: a held sound or a loop),
-   and long lists whose items end alike ("sāṇānipi dhāreti, masāṇānipi dhāreti, ...") are made in
-   short pieces, each checked for an item said twice. `"auto_split": false` in a cast file keeps
-   a sutta's older, longer pieces. Raw clips are cached in `cache/sutta/raw/<voice>/` and made again only
+   that voice usually speaks (under 75% of the median pace of its saved clips, pieces of 8 letters or
+   more: a held sound or a loop). Long lists whose items end alike ("sāṇānipi dhāreti, masāṇānipi
+   dhāreti, ...") and lines of repeated pairs ("kusalo māradheyyassa kusalo amāradheyyassa, ...") are
+   made in short pieces, each checked for an item said twice. If words are still missing after six
+   tries, the line is made again in two halves joined by a short pause. `"auto_split": false` in a
+   cast file keeps a sutta's older, longer pieces; `"pieces"` cuts a line by hand. `even_pace` speeds
+   a slow line up by at most 15%. Raw clips are cached in `cache/sutta/raw/<voice>/` and made again only
    when their text or voice changes. Each backend runs in its own conda env, at the same time.
 4. **Segments.** The chunks of a segment are joined, slowed and pitch-shifted as the cast says,
    and leveled into one clip per segment, cached under a hash of its inputs in `cache/sutta/clips/`.
