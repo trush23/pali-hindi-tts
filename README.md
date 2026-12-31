@@ -12,11 +12,14 @@ usually between two people: the Buddha or a senior disciple, and an interlocutor
 
 ## Approach
 
-Built in Python, with Jupyter notebooks for experiments. Open-source models and texts only.
-Candidates to evaluate (not yet chosen):
+Built in Python, with Jupyter notebooks for experiments. Models with open weights and open texts only:
 
-- TTS: AI4Bharat Indic TTS / IndicF5, Bhashini
-- Texts: SuttaCentral, VRI (Vipassana Research Institute) Tipitaka
+- **Voices:** Indic-Speak, Indic Parler-TTS and SYSPIN, chosen in blind listening tests, with OpenVoice v2 to
+  give one voice's sound to another voice's pronunciation.
+- **Text:** the Pali root text from SuttaCentral's bilara-data, by segment ID. Hindi audio is not built yet.
+
+Audio is made ahead of time, one sutta at a time, not on request: about 15 minutes of work per minute of audio on an
+M3 Pro Mac, or about 6.5 on a Colab T4 GPU.
 
 ## Status
 
@@ -106,3 +109,9 @@ Characters a sutta's cast does not name get their voice from two shared files:
 Speed, pitch and formants are applied after rendering, so changing them only reprocesses the
 segments (seconds). A new voice or prompt renders that speaker's segments again. Nothing else is
 redone.
+
+## License
+
+The code, cast files and documents are under the [MIT license](LICENSE). The voice models, libraries and texts keep
+their own terms, and two of them matter for reuse: the word check uses a non-commercial model, and offering Indic-Speak
+to others as a service can need its makers' approval. See [docs/licenses-and-credits.md](docs/licenses-and-credits.md).
