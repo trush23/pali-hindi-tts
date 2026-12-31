@@ -43,6 +43,16 @@ sutta_audio/overnight.sh mn46
 sutta_audio/overnight.sh status mn46   # running, finished, or stopped (also when the job just vanished)
 ```
 
+Indic-Speak sometimes crashes partway through a long sutta. To restart by itself after each crash, up to 12 times
+or the number given:
+
+```bash
+sutta_audio/autoresume.sh mn46 20
+```
+
+If a run adds no clip, it makes the next Indic-Speak Buddha piece once on its own with new seeds, and gives up if that
+fails too. Both scripts expect conda in `/opt/anaconda3`; set `PALI_PY` and `PALI_INDIC_PY` to use other Pythons.
+
 How it works:
 
 1. **Text.** Every segment of the Pali root text comes from SuttaCentral's
