@@ -2,6 +2,8 @@
 
 Text-to-speech for Buddhist suttas in **Pali** and their **Hindi** translations.
 
+**Listen to the finished audiobooks:** [sutta-audio.github.io](https://sutta-audio.github.io)
+
 ## Goal
 
 A typical sutta opens with a narrator ("Evaṃ me sutaṃ…" / "ऐसा मैंने सुना…") and then moves into a dialogue,
