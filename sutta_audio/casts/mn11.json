@@ -28,6 +28,35 @@
   }
  },
  "roles": {},
- "chapters": [],
+ "chapters": [
+  [
+   "mn11:0.1",
+   "Cūḷasīhanādasutta"
+  ],
+  [
+   "mn11:2.1",
+   "Cattāro samaṇā (the four ascetics)"
+  ],
+  [
+   "mn11:3.1",
+   "Aññatitthiyā (answering other wanderers)"
+  ],
+  [
+   "mn11:6.1",
+   "Dve diṭṭhiyo (two views)"
+  ],
+  [
+   "mn11:9.1",
+   "Cattāri upādānāni (four kinds of grasping)"
+  ],
+  [
+   "mn11:16.1",
+   "Paṭiccasamuppāda (dependent origination)"
+  ],
+  [
+   "mn11:17.1",
+   "Vijjā (knowledge and release)"
+  ]
+ ],
  "note": "Group and cast set by Trush 2026-12-21. Which speeches are the Buddha's and which the mendicants' is guessed from the narration and from who is addressed (bhante: the mendicants speak; bhikkhave: the Buddha)."
 }
