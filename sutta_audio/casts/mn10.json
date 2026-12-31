@@ -28,6 +28,71 @@
   }
  },
  "roles": {},
- "chapters": [],
+ "chapters": [
+  [
+   "mn10:0.1",
+   "Satipaṭṭhānasutta"
+  ],
+  [
+   "mn10:2.1",
+   "Uddesa (the four kinds of mindfulness meditation)"
+  ],
+  [
+   "mn10:4.0.1",
+   "Kāyānupassanā: Ānāpāna (breathing)"
+  ],
+  [
+   "mn10:6.0",
+   "Iriyāpatha (postures)"
+  ],
+  [
+   "mn10:8.0",
+   "Sampajāna (situational awareness)"
+  ],
+  [
+   "mn10:10.0",
+   "Paṭikūlamanasikāra (the repulsive)"
+  ],
+  [
+   "mn10:12.0",
+   "Dhātumanasikāra (elements)"
+  ],
+  [
+   "mn10:14.0",
+   "Navasivathika (nine charnel grounds)"
+  ],
+  [
+   "mn10:32.0",
+   "Vedanānupassanā (feelings)"
+  ],
+  [
+   "mn10:34.0",
+   "Cittānupassanā (mind)"
+  ],
+  [
+   "mn10:36.0.1",
+   "Dhammānupassanā: Nīvaraṇa (hindrances)"
+  ],
+  [
+   "mn10:38.0",
+   "Khandha (aggregates)"
+  ],
+  [
+   "mn10:40.0",
+   "Āyatana (sense fields)"
+  ],
+  [
+   "mn10:42.0",
+   "Bojjhaṅga (awakening factors)"
+  ],
+  [
+   "mn10:44.0",
+   "Sacca (noble truths)"
+  ],
+  [
+   "mn10:46.1",
+   "Ānisaṃsa (the fruits of practice)"
+  ]
+ ],
  "note": "Group and cast set by Trush 2026-12-21. Which speeches are the Buddha's and which the mendicants' is guessed from the narration and from who is addressed (bhante: the mendicants speak; bhikkhave: the Buddha)."
 }

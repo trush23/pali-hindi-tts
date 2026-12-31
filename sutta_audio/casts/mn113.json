@@ -30,6 +30,35 @@
   }
  },
  "roles": {},
- "chapters": [],
+ "chapters": [
+  [
+   "mn113:0.1",
+   "Sappurisasutta"
+  ],
+  [
+   "mn113:3.1",
+   "Kula, yasa, lābha (family, fame and gains)"
+  ],
+  [
+   "mn113:9.1",
+   "Bahussuta, vinayadhara, dhammakathika (learning and skills)"
+  ],
+  [
+   "mn113:12.1",
+   "Dhutaṅga (ascetic practices)"
+  ],
+  [
+   "mn113:21.1",
+   "Jhāna (absorptions)"
+  ],
+  [
+   "mn113:25.1",
+   "Āruppā (formless attainments)"
+  ],
+  [
+   "mn113:29.1",
+   "Saññāvedayitanirodha (cessation)"
+  ]
+ ],
  "note": "Group and cast set by Trush 2026-12-21. Which speeches are the Buddha's and which the mendicants' is guessed from the narration and from who is addressed (bhante: the mendicants speak; bhikkhave: the Buddha)."
 }

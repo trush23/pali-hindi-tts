@@ -53,3 +53,6 @@ cache/
 
 # voice conversion references, needed on other machines (Colab)
 !sutta_audio/references/*.flac
+
+# Run logs from overnight.sh and autoresume.sh
+logs/

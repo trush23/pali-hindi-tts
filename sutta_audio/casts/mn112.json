@@ -28,6 +28,31 @@
   }
  },
  "roles": {},
- "chapters": [],
+ "chapters": [
+  [
+   "mn112:0.1",
+   "Chabbisodhanasutta"
+  ],
+  [
+   "mn112:2.1",
+   "Cattāro vohārā (four kinds of statement)"
+  ],
+  [
+   "mn112:5.1",
+   "Pañcupādānakkhandhā (five grasping aggregates)"
+  ],
+  [
+   "mn112:7.1",
+   "Cha dhātuyo (six elements)"
+  ],
+  [
+   "mn112:9.1",
+   "Ajjhattikabāhirāyatanāni (inner and outer sense fields)"
+  ],
+  [
+   "mn112:11.1",
+   "Ahaṅkāra (I-making, and the path to release)"
+  ]
+ ],
  "note": "Group and cast set by Trush 2026-12-21. Which speeches are the Buddha's and which the mendicants' is guessed from the narration and from who is addressed (bhante: the mendicants speak; bhikkhave: the Buddha)."
 }
