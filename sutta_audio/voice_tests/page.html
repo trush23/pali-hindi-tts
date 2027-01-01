@@ -37,7 +37,7 @@ they don't sway you. Rate from 5 (calm, clear, easy to follow) to 1, and skip an
 <textarea id="out" readonly aria-label="Your ratings as text"></textarea>
 </main>
 <script>
-const key = "voice-test-{{lang}}", sets = [...document.querySelectorAll("fieldset")], out = document.getElementById("out");
+const key = "voice-test-{{test}}", sets = [...document.querySelectorAll("fieldset")], out = document.getElementById("out");
 const fields = f => [f.querySelector(".rate"), f.querySelector(".role"), f.querySelector(".text")];
 function text() {
   return sets.map(f => [f.dataset.n, ...fields(f).map(e => e.value.trim())]).filter(r => r.slice(1).some(Boolean))

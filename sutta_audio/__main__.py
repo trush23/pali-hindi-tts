@@ -20,7 +20,8 @@ import sys
 
 from listening_test import REPO_ROOT
 
-ENVS = {"syspin": "palitts", "mms": "palitts", "parler": "palitts-parler", "indicspeak": "palitts-indicspeak"}
+ENVS = {"syspin": "palitts", "mms": "palitts", "parler": "palitts-parler", "indicspeak": "palitts-indicspeak",
+        "maya": "palitts-maya"}
 
 PARTIAL = 5  # untranslated segments let through: closing lines ("the second sutta is finished") are often left out
 

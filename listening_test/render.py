@@ -552,12 +552,39 @@ def render_aditi(voices, segs):
         print(f"  {v.id}: ok")
 
 
+def render_maya(voices, segs):
+    """Maya 2 Native on Apple silicon, through the MLX port maya2-mlx (Hindi, Gujarati and others)."""
+    from maya2_mlx import Maya2TTS
+
+    tts = None
+    for v in voices:
+        cache = Cache(v)
+        for s in segs:
+            text = _script_text(s, v)
+            if cache.fresh(s, text):
+                continue
+            if tts is None:
+                tts = Maya2TTS.from_pretrained(v.model)
+
+            def speak(seed):  # numbers are already words in our text, so its own rewriting stays off
+                return tts.generate(text, lang=v.extra["lang"], voice=v.extra["speaker"], normalize=False, seed=seed)
+
+            def cut(wav, sr, iast):  # its guard against loops ends a line early; so does the length cap
+                return [f"stopped early ({r})" for r in tts.last_info["stops"] if not str(r).startswith("aeos")]
+
+            wav, info = _generate(speak, 24000, s, v.id, extra=cut)
+            _write_wav(cache.wav(s), wav, info["sr"])
+            cache.put(s, text=text, subs={}, rtf=tts.last_info["rtf"], **info)
+        print(f"  {v.id}: ok")
+
+
 BACKENDS = {
     "syspin": render_syspin,
     "mms": render_mms,
     "parler": render_parler,
     "aditi": render_aditi,
     "indicspeak": render_indicspeak,
+    "maya": render_maya,
 }
 
 

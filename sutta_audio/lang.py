@@ -171,7 +171,17 @@ def voices() -> list:
             ("parler", "Gujarati", "M", "Yash"), ("parler", "Gujarati", "F", "Neha"),
             ("indicspeak", "Hindi", "M", "Amit"), ("indicspeak", "Hindi", "F", "Kavya"),
             ("indicspeak", "Gujarati", "M", "Parth"), ("indicspeak", "Gujarati", "F", "Dhara")]
-    return [_voice(f"{b}_{lang.lower()}_{n.lower()}", b, lang, g, n) for b, lang, g, n in rows]
+    return [_voice(f"{b}_{lang.lower()}_{n.lower()}", b, lang, g, n) for b, lang, g, n in rows] + _maya()
+
+
+def _maya() -> list:
+    """The calm voices of Maya 2 Native (synthetic personas), each in Hindi and in Gujarati."""
+    from listening_test.voices import Voice
+
+    return [Voice(f"maya_{l.name.lower()}_{n.lower()}", "maya", l.name, g, l.script, "maya-research/maya2-native",
+                  "Apache-2.0", extra={"speaker": n, "lang": code})
+            for code, l in LANGS.items() if code != PALI
+            for n, g in (("Vasant", "M"), ("Anirban", "M"), ("Malini", "F"), ("Vaidehi", "F"))]
 
 
 def check_script(voice, lang: str):

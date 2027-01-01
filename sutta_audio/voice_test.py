@@ -4,6 +4,9 @@
     python -m sutta_audio.voice_test --lang hi --page     # only the page, from the clips made so far
     python -m sutta_audio.voice_test --lang hi --reveal   # which voice each number was
 
+Add --test maya for a follow-up test, voice_tests/<lang>_maya.json: it has its own page and numbers, and
+uses the clips already made for voices that were in an earlier test.
+
 voice_tests/<lang>.json lists the lines (real lines of the translation) and the candidates: a voice,
 with "prompt" ("deep" or "older", Parler only) or "convert_to" (this voice's sound on the first one's
 pronunciation). The page numbers the voices in shuffled order and plays them at one loudness and about
@@ -27,8 +30,14 @@ CRASHES = 5  # runs per backend before going on without the rest
 PACE = (0.8, 1.15)  # most a voice is slowed or sped up to reach the median pace
 
 
+def _name(lang: str) -> str:
+    """"hi", or "hi_maya" for the follow-up test "maya" ($SUTTA_VOICE_TEST, so the helper processes see it)."""
+    test = os.environ.get("SUTTA_VOICE_TEST")
+    return f"{lang}_{test}" if test else lang
+
+
 def setup(lang: str) -> dict:
-    return json.loads((Path(__file__).parent / "voice_tests" / f"{lang}.json").read_text(encoding="utf-8"))
+    return json.loads((Path(__file__).parent / "voice_tests" / f"{_name(lang)}.json").read_text(encoding="utf-8"))
 
 
 def _prepare():
@@ -113,6 +122,11 @@ def _joined(folder, items):
     return np.concatenate(parts)
 
 
+def _key_path(out: Path) -> Path:
+    test = os.environ.get("SUTTA_VOICE_TEST")
+    return out / (f"key_{test}.json" if test else "key.json")
+
+
 def page(bitrate: int = 64):
     """Blind page with the audio inside: output/voice_test_<lang>.html. Returns its path."""
     import statistics
@@ -137,16 +151,16 @@ def page(bitrate: int = 64):
         sys.exit("no clips yet")
     secs = {k: sum(len(x) for x in xs) / SR for k, xs in made.items()}
     usual = statistics.median(secs.values())
-    key_path = out / "key.json"  # kept, so a page made again keeps its numbers
+    key_path = _key_path(out)  # kept, so a page made again keeps its numbers
     key = json.loads(key_path.read_text()) if key_path.exists() else []
     new = [k for k in made if k not in key]
-    random.Random(f"voice test {current()}").shuffle(new)
+    random.Random(f"voice test {_name(current())}").shuffle(new)
     key += new
     key_path.write_text(json.dumps(key, indent=1))
 
     cards = []
     with tempfile.TemporaryDirectory() as tmp:
-        for n, k in enumerate(key, 1):
+        for n, k in enumerate(key, spec.get("first", 1)):
             if k not in made:
                 continue
             speed = min(max(secs[k] / usual, PACE[0]), PACE[1])
@@ -172,9 +186,10 @@ def page(bitrate: int = 64):
         f"<option>woman or nun</option><option>nobody</option></select></label>"
         f'<label class="note">Note <input class="text" type="text"></label></div></fieldset>' for n, clips in cards)
     OUT_DIR.mkdir(exist_ok=True)
-    dest = OUT_DIR / f"voice_test_{current()}.html"
+    dest = OUT_DIR / f"voice_test_{_name(current())}.html"
     dest.write_text(template.replace("{{title}}", html.escape(spec["title"])).replace("{{lines}}", text)
-                    .replace("{{cards}}", body).replace("{{lang}}", current()), encoding="utf-8")
+                    .replace("{{cards}}", body).replace("{{lang}}", current())
+                    .replace("{{test}}", _name(current())), encoding="utf-8")
     print(f"{dest}: {len(cards)} voices, {dest.stat().st_size / 1e6:.1f} MB")
     return dest
 
@@ -182,15 +197,19 @@ def page(bitrate: int = 64):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--lang", required=True, choices=["hi", "gu"])
+    ap.add_argument("--test", help="a follow-up test: voice_tests/<lang>_<test>.json")
     ap.add_argument("--backend", help="make one backend's clips, in this env")
     ap.add_argument("--page", action="store_true")
     ap.add_argument("--reveal", action="store_true")
     a = ap.parse_args()
     os.environ["SUTTA_LANG"] = a.lang  # before .render is imported
+    if a.test:
+        os.environ["SUTTA_VOICE_TEST"] = a.test  # the helper processes inherit it
     if a.backend:
         sys.exit(1 if make(a.backend) else 0)
     if a.reveal:
-        for n, k in enumerate(json.loads((_prepare()[0] / "key.json").read_text()), 1):
+        out, spec, *_ = _prepare()
+        for n, k in enumerate(json.loads(_key_path(out).read_text()), spec.get("first", 1)):
             print(n, k)
         return
     if not a.page:
