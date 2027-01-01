@@ -377,8 +377,14 @@ def _halves(iast: str, text: str):
 
 
 def _indicspeak_take(tts, v, s, text, usual, first=0):
+    import torch
+
     def speak(seed):
-        return tts(text, speaker=v.extra["speaker"], seed=seed, max_new_tokens=_cap(s))
+        try:
+            return tts(text, speaker=v.extra["speaker"], seed=seed, max_new_tokens=_cap(s))
+        finally:  # else the Mac's GPU memory grows from line to line until it swaps
+            if torch.backends.mps.is_available():
+                torch.mps.empty_cache()
 
     def checks(wav, sr, iast):
         return _too_slow(wav, sr, iast) + _slow_for_voice(len(wav) / sr, text, usual) + _extra_phrases(wav, sr, iast)

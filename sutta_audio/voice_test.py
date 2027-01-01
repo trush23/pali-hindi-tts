@@ -196,7 +196,7 @@ def main():
     if not a.page:
         from listening_test import REPO_ROOT
 
-        from .__main__ import ENVS, _python
+        from .__main__ import ENVS, _python, helper_env
         from .text import refresh_translation
 
         for sutta in dict.fromkeys(w.split(":")[0] for w in setup(a.lang)["lines"]):
@@ -206,7 +206,7 @@ def main():
             cmd = _python(ENVS[b]) + ["-u", "-m", "sutta_audio.voice_test", "--lang", a.lang, "--backend", b]
             print("$", " ".join(cmd), flush=True)
             for _ in range(CRASHES):  # Indic-Speak sometimes crashes; clips already made are kept
-                if subprocess.run(cmd, cwd=REPO_ROOT).returncode == 0:
+                if subprocess.run(cmd, cwd=REPO_ROOT, env=helper_env()).returncode == 0:
                     break
             else:
                 print(f"  {b}: not everything was made (run this again to retry)")

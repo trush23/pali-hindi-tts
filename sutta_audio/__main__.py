@@ -25,6 +25,16 @@ ENVS = {"syspin": "palitts", "mms": "palitts", "parler": "palitts-parler", "indi
 PARTIAL = 5  # untranslated segments let through: closing lines ("the second sutta is finished") are often left out
 
 
+# Limits on the Mac's GPU memory, as shares of what Apple recommends. Without them (and without emptying
+# the cache after each line) Indic-Speak grew to 19-22 GB on an 18 GB Mac and swapped; with both, 9-13 GB.
+MPS_LIMITS = {"PYTORCH_MPS_HIGH_WATERMARK_RATIO": "0.85", "PYTORCH_MPS_LOW_WATERMARK_RATIO": "0.6"}
+
+
+def helper_env() -> dict:
+    """Environment for the helper processes of a translation. Pali runs keep the defaults: not tried there."""
+    return {**MPS_LIMITS, **os.environ} if os.environ.get("SUTTA_LANG", "pli") != "pli" else dict(os.environ)
+
+
 def _python(env: str) -> list[str]:
     """A command that runs python in a conda env. SUTTA_AUDIO_PY_<ENV> overrides it."""
     override = os.environ.get(f"SUTTA_AUDIO_PY_{env.upper().replace('-', '_')}")
@@ -91,7 +101,7 @@ def main():
         for b in sorted(backends(a.sutta)):
             cmd = _python(ENVS[b]) + ["-u", "-m", "sutta_audio.render", a.sutta, "--backend", b]
             print("$", " ".join(cmd))
-            p = subprocess.Popen(cmd, cwd=REPO_ROOT)
+            p = subprocess.Popen(cmd, cwd=REPO_ROOT, env=helper_env())
             if a.serial:
                 p.wait()
             procs.append((b, p))
