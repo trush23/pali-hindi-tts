@@ -19,7 +19,9 @@ from dataclasses import dataclass, replace
 
 from listening_test import CACHE_DIR
 
-RAW_DIR = CACHE_DIR / "sutta" / "raw"
+from .lang import PALI, check_script, current
+
+RAW_DIR = CACHE_DIR / "sutta" / ("" if current() == PALI else current()) / "raw"
 DEFAULT_SPEED = 0.85
 
 
@@ -55,7 +57,9 @@ def known_voices() -> dict:
     from listening_test.voice_shaping import prompt_voices
     from listening_test.voices import all_voices
 
-    return {v.id: v for v in all_voices() + [_voice(n) for n in EXTRA] + prompt_voices()}
+    from .lang import voices
+
+    return {v.id: v for v in all_voices() + [_voice(n) for n in EXTRA] + prompt_voices() + voices()}
 
 
 def _load(name: str) -> dict:
@@ -64,6 +68,17 @@ def _load(name: str) -> dict:
     p = CASTS_DIR / name
     d = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
     return {k: v for k, v in d.items() if not k.startswith("_")}
+
+
+def cast_files() -> tuple[dict, dict]:
+    """(characters, default voices). A translation has its own voices, in casts/<lang>/, and shares
+    with the Pali only what kind of character each one is."""
+    chars, lang = _load("_characters.json"), current()
+    if lang == PALI:
+        return chars, _load("_defaults.json")
+    own = _load(f"{lang}/_characters.json")
+    return ({k: {**{f: c[f] for f in ("type", "variant") if f in c}, **own.get(k, {})}
+             for k, c in {**own, **chars}.items()}, _load(f"{lang}/_defaults.json"))
 
 
 def _entry(e) -> dict:
@@ -90,7 +105,7 @@ def cast_of(cfg: dict) -> dict:
 
         return CASTS[DEFAULT_CAST]
     cast = dict(cfg["cast"])
-    chars, defaults = _load("_characters.json"), _load("_defaults.json")
+    chars, defaults = cast_files()
     used: dict[str, int] = {}
     order = list(dict.fromkeys(["narrator"] + cfg.get("speeches", []) + list(cfg.get("roles", {}).values())))
     for role in order:
@@ -133,6 +148,7 @@ def voicing(cast: dict, role: str, scid: str, voices: dict) -> Voicing:
     vid = entry["voice"]
     if vid not in voices:
         raise KeyError(f"cast for {role!r}: unknown voice {vid!r}")
+    check_script(voices[vid], current())
     if entry.get("prompt"):
         if voices[vid].backend != "parler":
             raise ValueError(f"cast for {role!r}: prompts only work with Parler voices, not {vid}")

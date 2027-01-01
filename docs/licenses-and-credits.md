@@ -38,6 +38,7 @@ Installed from `listening_test/requirements*.txt`; not included here.
 | Library | License | Used for |
 |---|---|---|
 | [aksharamukha](https://pypi.org/project/aksharamukha/) | AGPL-3.0 | IAST to Devanagari and Kannada script |
+| [uroman](https://github.com/isi-nlp/uroman) | MIT-style, with attribution | Latin spelling of Hindi and Gujarati for the word check |
 | [pedalboard](https://pypi.org/project/pedalboard/) | GPL-3.0 | speed, pitch, treble |
 | [coqui-tts](https://pypi.org/project/coqui-tts/) | MPL-2.0 | runs SYSPIN and OpenVoice |
 

@@ -1,0 +1,26 @@
+{
+ "title": "Hindi voices",
+ "lines": ["mn2:1.2", "mn2:8.10", "mn4:2.8"],
+ "candidates": [
+  {"voice": "indicspeak_hindi_amit"},
+  {"voice": "indicspeak_hindi_kavya"},
+  {"voice": "indicspeak_sanskrit_aryaman"},
+  {"voice": "indicspeak_manipuri_chaoba"},
+  {"voice": "parler_hindi_rohit"},
+  {"voice": "parler_hindi_rohit", "prompt": "deep"},
+  {"voice": "parler_hindi_aman"},
+  {"voice": "parler_hindi_aman", "prompt": "deep"},
+  {"voice": "parler_hindi_divya"},
+  {"voice": "parler_hindi_rani"},
+  {"voice": "parler_sanskrit_aryan"},
+  {"voice": "parler_kannada_suresh", "prompt": "deep"},
+  {"voice": "syspin_hindi_m"},
+  {"voice": "syspin_hindi_f"},
+  {"voice": "indicspeak_hindi_amit", "convert_to": "parler_sanskrit_aryan"},
+  {"voice": "indicspeak_hindi_amit", "convert_to": "parler_kannada_suresh"},
+  {"voice": "indicspeak_hindi_amit", "convert_to": "syspin_kannada_m"},
+  {"voice": "indicspeak_hindi_kavya", "convert_to": "syspin_kannada_m"},
+  {"voice": "indicspeak_hindi_kavya", "convert_to": "parler_hindi_divya"},
+  {"voice": "indicspeak_sanskrit_aryaman", "convert_to": "parler_sanskrit_aryan"}
+ ]
+}
