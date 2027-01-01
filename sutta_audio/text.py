@@ -291,6 +291,18 @@ def translated_runs(pali: list[tuple[str, str]], text: str) -> list[tuple[str, s
     return None if speakers or not out else out
 
 
+def _join_scraps(chunks: tuple[str, ...], limit: int, scrap: int = 15) -> list[str]:
+    """A lone word such as "आदरणीयों," is read with what follows it (or, at the end, what precedes it),
+    even if that runs a little over the limit."""
+    out = []
+    for c in chunks:
+        if out and min(len(out[-1]), len(c)) < scrap and len(out[-1]) + 1 + len(c) <= limit + scrap + 1:
+            out[-1] += " " + c
+        else:
+            out.append(c)
+    return out
+
+
 def _load_translated(sutta: str, lang: str, warn=print) -> list[Seg]:
     """The translation's segments. It has too few quote marks to tell who speaks, so the speakers are
     the Pali's, segment by segment."""
@@ -316,7 +328,8 @@ def _load_translated(sutta: str, lang: str, warn=print) -> list[Seg]:
             pieces = cfg.get("pieces", {}).get(sid)
             if pieces and " ".join(pieces).split() != t_spoken.split():
                 raise ValueError(f"cast 'pieces' for {sid} do not match its text: {t_spoken}")
-            chunks = tuple(pieces or chunk(t_spoken, LANGS[lang].split_chars if small else LANGS[lang].max_chars))
+            limit = LANGS[lang].split_chars if small else LANGS[lang].max_chars
+            chunks = tuple(pieces or _join_scraps(chunk(t_spoken, limit), limit))
             segs.append(Seg(sid, role, t.strip(), latin(t_spoken), chunks, tuple(latin(c) for c in chunks)))
     return segs
 

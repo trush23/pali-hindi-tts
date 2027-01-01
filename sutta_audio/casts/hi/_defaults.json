@@ -1,0 +1,55 @@
+{
+ "_help": "Hindi voices by kind of character, from Trush's blind ratings of 2027-01-01 (results/hindi_voices.csv). Speeds are those heard on the listening page. Proposed cast, to be confirmed by Trush.",
+ "narrator": {
+  "voice": "indicspeak_hindi_amit",
+  "speed": 1.03
+ },
+ "buddha": {
+  "voice": "parler_hindi_aman",
+  "prompt": "{name} speaks slowly in a very low-pitched, deep and calm voice, with a slightly expressive tone. The recording is of very high quality, very clear and close up, with no background noise.",
+  "speed": 0.93
+ },
+ "mendicants": {
+  "voice": "parler_kannada_suresh_prompt_deep",
+  "speed": 0.97
+ },
+ "monk": [
+  {
+   "voice": "parler_kannada_suresh_prompt_deep",
+   "speed": 0.97
+  }
+ ],
+ "disciple": {
+  "voice": "parler_hindi_rohit",
+  "prompt": "{name} speaks slowly in a very low-pitched, deep and calm voice, with a slightly expressive tone. The recording is of very high quality, very clear and close up, with no background noise.",
+  "speed": 0.99
+ },
+ "brahmin": [
+  {
+   "voice": "indicspeak_manipuri_chaoba",
+   "speed": 1.15
+  },
+  {
+   "voice": "syspin_hindi_m",
+   "speed": 0.94
+  }
+ ],
+ "wanderer": [
+  {
+   "voice": "syspin_hindi_m",
+   "speed": 0.94
+  },
+  {
+   "voice": "indicspeak_manipuri_chaoba",
+   "speed": 1.15
+  }
+ ],
+ "nun": {
+  "voice": "parler_hindi_divya",
+  "speed": 1.09
+ },
+ "woman": {
+  "voice": "parler_hindi_divya",
+  "speed": 1.09
+ }
+}

@@ -19,7 +19,7 @@ Built in Python, with Jupyter notebooks for experiments. Models with open weight
 - **Voices:** Indic-Speak, Indic Parler-TTS and SYSPIN, chosen in blind listening tests, with OpenVoice v2 to
   give one voice's sound to another voice's pronunciation.
 - **Text:** the Pali root text from SuttaCentral's bilara-data, by segment ID, and the Hindi and Gujarati
-  translations by Trush from the same place. The translations' voices are still being chosen.
+  translations by Trush from the same place. The Gujarati voices are still to be chosen.
 
 Audio is made ahead of time, one sutta at a time, not on request: about 15 minutes of work per minute of audio on an
 M3 Pro Mac, or about 6.5 on a Colab T4 GPU.
@@ -141,7 +141,8 @@ python -m sutta_audio.voice_test --lang hi            # blind listening page for
 - **Reading.** Numbers become words, dashes and "…" become pauses, and two typing slips that a voice would misread are
   repaired: the Gujarati digit ૨ typed for the letter ર, and a visarga typed for a colon. See `sutta_audio/lang.py`.
 - **Voices** are separate from the Pali cast: `casts/<lang>/_defaults.json` (by type of character),
-  `casts/<lang>/_characters.json` and, for a single sutta, `casts/<lang>/<sutta>.json`. None are chosen yet.
+  `casts/<lang>/_characters.json` and, for a single sutta, `casts/<lang>/<sutta>.json`. The Hindi ones come
+  from Trush's blind ratings (`results/hindi_voices.csv`); the Gujarati ones are not chosen yet.
 - **Word check.** The `uroman` package spells the text in Latin letters for the aligner (in all three envs).
 
 Text tests: `python -m pytest tests`.

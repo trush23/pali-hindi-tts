@@ -46,8 +46,14 @@ def test_whole_sutta(code, sutta, monkeypatch):
         assert " ".join(s.chunks).split() == L.spoken(s.raw, code).split()
         assert not any(c.isdigit() or c in "“”‘’…—" for c in "".join(s.chunks))
         for item, chunk in zip(s.items(), s.chunks, strict=True):
-            assert item.scripts["Devanagari"] == chunk and len(chunk) <= L.LANGS[code].max_chars
+            assert item.scripts["Devanagari"] == chunk and len(chunk) <= L.LANGS[code].max_chars + 16
             assert len(item.clean_iast.split()) == len(chunk.split()) and item.clean_iast.isascii()
+
+
+def test_a_lone_word_is_not_a_piece_of_its_own(monkeypatch):
+    monkeypatch.setenv("SUTTA_LANG", "hi")
+    seg = next(s for s in T.load_sutta("mn3") if s.scid == "mn3:5.1")
+    assert all(len(c) >= 15 for c in seg.chunks)
 
 
 def test_syspin_reads_only_its_own_script():
