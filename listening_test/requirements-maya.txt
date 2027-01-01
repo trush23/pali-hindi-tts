@@ -1,6 +1,6 @@
 # env: palitts-maya (python 3.11, Apple silicon): Maya 2 Native only
 maya2-mlx @ git+https://github.com/AkashKhamkar/maya2-mlx@b722de398cec5c51e78190017971d18fa0c90726
-mlx==0.31.1
+mlx==0.31.2
 mlx-lm==0.31.3
 mlx-audio==0.6.2
 torch  # the word check
