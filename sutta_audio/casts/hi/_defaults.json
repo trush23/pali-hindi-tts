@@ -1,5 +1,5 @@
 {
- "_help": "Hindi voices by kind of character, from Trush's blind ratings of 2027-01-01 and 2027-01-02 (results/hindi_voices.csv, results/hindi_voices_maya.csv). Speeds are those heard on the listening pages. Proposed cast, to be confirmed by Trush. The Buddha is open: this voice sounded too thin and young on a second hearing (voice_tests/hi_buddha.json has fuller, older candidates).",
+ "_help": "Hindi voices by kind of character, from Trush's blind ratings of 2027-01-01 and 2027-01-02 (results/hindi_voices*.csv). Speeds are those heard on the listening pages. Confirmed by Trush on 2027-01-02, except the Buddha, who is still open (voice_tests/hi_buddha2.json).",
  "narrator": {
   "voice": "maya_hindi_malini",
   "speed": 1.04
