@@ -1,0 +1,14 @@
+{
+ "title": "Hindi voices for the Buddha, milder",
+ "first": 41,
+ "pace": 0.93,
+ "lines": ["mn2:1.2", "mn2:8.10", "mn4:2.8"],
+ "candidates": [
+  {"voice": "parler_hindi_aman", "prompt": "deep", "semitones": -1.5, "formants": 0.93},
+  {"voice": "parler_hindi_aman", "prompt": "deep", "semitones": -1, "formants": 0.95},
+  {"voice": "parler_hindi_aman", "prompt": "deep", "semitones": -0.5, "formants": 0.97},
+  {"voice": "parler_hindi_aman", "prompt": "deep", "semitones": 0, "formants": 0.94},
+  {"voice": "maya_hindi_vasant", "semitones": -2, "formants": 0.95},
+  {"voice": "parler_hindi_rohit", "prompt": "deep", "semitones": -2.5, "formants": 0.95}
+ ]
+}
