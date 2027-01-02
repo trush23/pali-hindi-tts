@@ -1,5 +1,5 @@
 {
- "_help": "Hindi voices by kind of character, from Trush's blind ratings of 2027-01-01 and 2027-01-02 (results/hindi_voices*.csv). Speeds are those heard on the listening pages. Confirmed by Trush on 2027-01-02, except the Buddha, who is still open (voice_tests/hi_buddha2.json).",
+ "_help": "Hindi voices by kind of character, from Trush's blind ratings of 2027-01-01 and 2027-01-02 (results/hindi_voices*.csv). Speeds are those heard on the listening pages. Provisional (Trush, 2027-01-02): to be finalized after hearing a sample of a sutta. The Buddha is still open (voice_tests/hi_buddha2.json).",
  "narrator": {
   "voice": "maya_hindi_malini",
   "speed": 1.04
