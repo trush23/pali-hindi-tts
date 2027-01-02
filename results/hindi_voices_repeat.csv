@@ -1,0 +1,21 @@
+number,voice,rating,would_suit,first_rating,first_would_suit
+1,parler_hindi_divya,5,woman or nun,4,woman or nun
+2,indicspeak_hindi_amit,4,monks,4,narrator
+3,indicspeak_sanskrit_aryaman,2,,2,nobody
+4,indicspeak_hindi_amit+parler_sanskrit_aryan,4,disciple,4,disciple
+5,indicspeak_hindi_kavya,1,,2,nobody
+6,indicspeak_sanskrit_aryaman+parler_sanskrit_aryan,1,,3,nobody
+7,syspin_hindi_m,2,narrator,4,brahmin
+8,parler_hindi_rani,3,woman or nun,3,woman or nun
+9,parler_hindi_aman,4,Buddha; disciple,4,disciple
+10,indicspeak_hindi_amit+parler_kannada_suresh,4,monks,4,monks
+11,parler_hindi_rohit:deep,1,,4,disciple
+12,indicspeak_manipuri_chaoba,4,monks,4,brahmin
+13,indicspeak_hindi_kavya+parler_hindi_divya,4,narrator,4,woman or nun
+14,parler_kannada_suresh:deep,3,brahmin,4,monks
+15,indicspeak_hindi_kavya+syspin_kannada_m,4,Buddha,4,disciple
+16,indicspeak_hindi_amit+syspin_kannada_m,4,disciple,4,brahmin
+17,parler_sanskrit_aryan,1,nobody,2,nobody
+18,parler_hindi_rohit,1,nobody,4,brahmin
+19,syspin_hindi_f,4,narrator,4,woman or nun
+20,parler_hindi_aman:deep,5,Buddha,5,Buddha
