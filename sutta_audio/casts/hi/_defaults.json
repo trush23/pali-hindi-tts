@@ -1,8 +1,8 @@
 {
- "_help": "Hindi voices by kind of character, from Trush's blind ratings of 2027-01-01 and 2027-01-02 (results/hindi_voices*.csv). Speeds are 0.9 of those heard on the listening pages: Trush wants a recitation pace, not a conversational one. Provisional (Trush, 2027-01-02): to be finalized after hearing a sample of a sutta. The Buddha is still being compared (samples/hi_mn3.json).",
+ "_help": "Hindi voices by kind of character, from Trush's blind ratings of 2027-01-01 and 2027-01-02 (results/hindi_voices*.csv). Trush wants a recitation pace, not a conversational one: the speeds bring every voice to about the same pace (the three test lines in about 29 s), the Buddha slower (33 s). Chosen by Trush: Buddha, second brahmin, nuns. The narrator is being compared (samples/hi_mn3.json). Final only once Trush has heard the sample.",
  "narrator": {
-  "voice": "maya_hindi_malini",
-  "speed": 0.94
+  "voice": "syspin_hindi_f",
+  "speed": 0.91
  },
  "buddha": {
   "voice": "parler_hindi_aman",
@@ -30,13 +30,13 @@
   },
   {
    "voice": "indicspeak_manipuri_chaoba",
-   "speed": 1.04
+   "speed": 1.15
   }
  ],
  "wanderer": [
   {
    "voice": "indicspeak_manipuri_chaoba",
-   "speed": 1.04
+   "speed": 1.15
   },
   {
    "voice": "indicspeak_hindi_amit",
@@ -45,7 +45,7 @@
  ],
  "nun": {
   "voice": "parler_hindi_divya",
-  "speed": 0.98
+  "speed": 1.09
  },
  "woman": {
   "voice": "maya_hindi_vaidehi",

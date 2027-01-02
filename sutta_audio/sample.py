@@ -66,6 +66,19 @@ def make(sutta: str, backend: str):
             base.BACKENDS[backend]([voices[vid]], list(items.values()))
 
 
+def mix(sutta: str):
+    """Put another voice's sound on the clips of the voices that have "convert_to"."""
+    from .convert import convert_items
+    from .render import known_voices
+
+    jobs: dict[tuple, dict] = {}
+    for seg, vc in _every_row(sutta, known_voices()):
+        if vc.convert_to:
+            jobs.setdefault((vc.voice, vc.convert_to), {}).update({i.scid: i for i in seg.items()})
+    for (voice, target), items in jobs.items():
+        convert_items(list(items.values()), voice, target)
+
+
 def _audio(rows):
     import numpy as np
 
@@ -155,6 +168,7 @@ def main():
             print("$", " ".join(cmd), flush=True)
             if subprocess.run(cmd, cwd=REPO_ROOT, env=helper_env()).returncode:
                 sys.exit(f"{b} failed; run this again to go on from the clips already made")
+        mix(a.sutta)
     page(a.sutta)
 
 
