@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sutta recorder</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15110f);--ink:light-dark(#1d1512,#f5eeea);--soft:light-dark(#6a5b54,#b3a39b);--line:light-dark(#ddd2cc,#3a302b);--field:light-dark(#f6f1ee,#221b18);--robe:light-dark(#7d2418,#e9a08f);--onrobe:light-dark(#fff,#2a0c06);--rec:#c8102e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--field);cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+button.main{background:var(--robe);color:var(--onrobe);border-color:transparent;font-weight:600}
+button.rec{background:var(--rec);color:#fff;border-color:transparent;font-weight:600}
+select{width:100%;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+:focus-visible{outline:3px solid var(--robe);outline-offset:2px}
+label>span{display:block;margin-bottom:4px;font-size:15px;color:var(--soft)}
+h1{font-size:34px;line-height:1.1;margin:0 0 8px}h2{font-size:21px;margin:36px 0 10px}
+p{margin:0 0 12px}.soft{color:var(--soft);font-size:15px}
+kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:5px;padding:0 5px}
+#home{max-width:680px;margin:0 auto;padding:clamp(24px,6vw,64px) 18px 40px}
+#pick{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 18px}
+#pick label{flex:1 1 200px}#pick .wide{flex-basis:100%}a{color:var(--robe)}#now:focus{outline:0}
+#msg,#toast{color:var(--rec);font-weight:600}
+:root{--err:light-dark(#b00d28,#ff8f9c)}#msg{color:var(--err)}
+#saved li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+#saved{list-style:none;padding:0;margin:0}#saved small{display:block;color:var(--soft)}
+#read{height:100%;display:grid;grid-template-rows:auto 1fr auto;max-width:1100px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+header b{flex:1 1 160px}header select{width:auto;min-height:44px}
+#bar{height:4px;background:var(--line);flex-basis:100%;border-radius:2px;overflow:hidden}#bar i{display:block;height:100%;background:var(--robe)}
+#stage{overflow-y:auto;padding:20px clamp(16px,5vw,60px);display:flex;flex-direction:column}
+#stage>div{margin:auto 0;padding:10px 0}
+#prev,#next{color:var(--soft);font-size:calc(var(--fs)*.62);line-height:1.45}
+#now{font-size:var(--fs);line-height:1.5;margin:10px 0 22px;font-weight:500;overflow-wrap:break-word}
+#id{margin-top:18px;color:var(--soft);font-size:15px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#state{font-weight:600}#state.on{color:var(--err)}#state.ok{color:var(--robe)}
+footer{border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row .main,.row .rec{flex:1 1 180px;min-height:60px;font-size:19px}
+#meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden}#meter i{display:block;height:100%;width:0;background:var(--robe)}#meter.hot i{background:var(--rec)}
+#takes{display:flex;gap:8px;flex-wrap:wrap}#takes>span{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#takes .cur{border-color:var(--robe);box-shadow:0 0 0 1px var(--robe)}#takes button{border:0;border-radius:0;padding:6px 12px}
+dialog{width:min(560px,calc(100vw - 24px));max-height:88vh;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);padding:20px}
+dialog::backdrop{background:#0009}dialog h2{margin:0 0 12px}
+dialog label{display:block;margin:0 0 14px}input[type=range]{width:100%;accent-color:var(--robe)}input[type=checkbox]{width:20px;height:20px;accent-color:var(--robe);vertical-align:-4px;margin-right:8px}
+#lines{list-style:none;margin:0 0 14px;padding:0}#lines button{width:100%;text-align:left;border:0;border-radius:6px;background:none;display:grid;grid-template-columns:5.5em 1.6em 1fr;gap:4px;min-height:40px;padding:6px 4px}#lines button:hover{background:var(--field)}#lines .cur{background:var(--field);font-weight:600}
+@media(max-width:600px){header{padding:8px 12px;gap:8px}header button,header select{padding:6px 10px}header b{flex-basis:200px;font-size:15px}#script2{flex:1 1 90px}#read.on header>:not(b):not(#bar){display:none}#all,#save{font-size:15px}footer{padding:10px 12px}.row .main,.row .rec{order:-1;flex-basis:100%}#idle #from{flex:1}#live button{flex:1}#live #go{flex:1 0 100%}.keys,kbd{display:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+  <h1>Sutta recorder</h1>
+  <p>Read a sutta aloud one line at a time. Each line is recorded separately, so you can redo any of them and join them all at the end.</p>
+  <div id="pick">
+    <label><span>Language to read</span><select id="lang"></select></label>
+    <label id="scriptL"><span>Script</span><select id="script"></select></label>
+    <label class="wide"><span>Book</span><select id="book"></select></label>
+    <label id="chapL" class="wide" hidden><span>Chapter</span><select id="chap"></select></label>
+    <label class="wide"><span>Sutta</span><select id="sutta"></select></label>
+    <label id="byL" class="wide" hidden><span>Translator</span><select id="by"></select></label>
+  </div>
+  <p id="avail" class="soft" role="status"></p>
+  <button id="open" class="main">Open sutta</button>
+  <p id="msg" role="alert"></p>
+  <section id="savedS" hidden><h2>Your recordings</h2><ul id="saved"></ul></section>
+  <h2>Where your recordings are kept</h2>
+  <p class="soft">Only in this browser, on this device. Nothing is uploaded. Clearing the browser's data deletes them, and Safari may delete them if you don't open this page for a week, so save the audio files when you finish a sitting.</p>
+  <p class="soft">Pali text: Mahāsaṅgīti edition. Pali and translations are fetched from <a href="https://github.com/suttacentral/bilara-data">SuttaCentral's bilara-data</a> each time you open a sutta. Each translation belongs to the translator named beside it. MP3 files are made with <a href="https://github.com/shijinyu/lamejs">lamejs</a> (LGPL).</p>
+</main>
+
+<div id="read" hidden>
+  <header>
+    <button id="back">Back</button><b id="name"></b>
+    <select id="script2" aria-label="Script"></select>
+    <button id="small" aria-label="Smaller text">A−</button><button id="big" aria-label="Larger text">A+</button>
+    <button id="all">All lines</button><button id="save">Save audio</button>
+    <div id="bar"><i></i></div>
+  </header>
+  <div id="stage"><div>
+    <div id="prev"></div>
+    <div id="id"><span id="num"></span><span id="state" role="status"></span></div>
+    <div id="now" lang="pi" tabindex="-1"></div>
+    <div id="next"></div>
+  </div></div>
+  <footer>
+    <div id="takes" aria-label="Takes of this line"></div>
+    <div id="meter" aria-hidden="true"><i></i></div>
+    <div class="row" id="idle">
+      <button id="left" aria-label="Previous line">←</button>
+      <button id="rec" class="rec">Record <kbd>space</kbd></button>
+      <button id="from">Play from here</button>
+      <button id="right" aria-label="Next line">→</button>
+    </div>
+    <div class="row" id="live" hidden>
+      <button id="redo">Start line again <kbd>R</kbd></button>
+      <button id="stop">Stop <kbd>S</kbd></button>
+      <button id="go" class="main">Next line <kbd>space</kbd></button>
+    </div>
+    <div class="soft keys">Keys: <kbd>space</kbd> record, then next line · <kbd>S</kbd> stop · <kbd>R</kbd> start line again · <kbd>P</kbd> play · <kbd>←</kbd> <kbd>→</kbd> move</div>
+  </footer>
+</div>
+
+<dialog id="dLines"><h2>All lines</h2><ul id="lines"></ul><button data-close>Close</button></dialog>
+<dialog id="dSave">
+  <h2>Save audio</h2>
+  <p id="have"></p>
+  <label><span>File type</span><select id="fmt"><option value="mp3">MP3 (small)</option><option value="wav">WAV (uncompressed, for editing)</option></select></label>
+  <label><span>Pause between lines: <output id="gapO"></output> s</span><input type="range" id="gap" min="0" max="2" step="0.1" value="0.5"></label>
+  <label><input type="checkbox" id="trim" checked>Trim silence before and after each line</label>
+  <label><input type="checkbox" id="even" checked>Even out the loudness between lines</label>
+  <div class="row"><button id="one" class="main">One file</button><button id="zip">One file per line (zip)</button></div>
+  <p id="prog" class="soft" role="status" style="margin-top:12px"></p>
+  <button data-close>Close</button>
+</dialog>
+<dialog id="dAsk"><p id="ask"></p><div class="row"><button id="yes" class="rec">Delete</button><button data-close>Keep</button></div></dialog>
+
+<script id="index" type="application/json">/*INDEX*/</script>
+<script id="lame" type="text/plain">/*LAME*/</script>
+<script>/*SCRIPTS*/</script>
+<script>/*AUDIO*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
