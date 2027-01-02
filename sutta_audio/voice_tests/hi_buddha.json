@@ -1,0 +1,16 @@
+{
+ "title": "Hindi voices for the Buddha",
+ "first": 31,
+ "pace": 0.93,
+ "lines": ["mn2:1.2", "mn2:8.10", "mn4:2.8"],
+ "candidates": [
+  {"voice": "parler_hindi_aman", "prompt": "deep", "semitones": -1.5, "formants": 0.93},
+  {"voice": "parler_hindi_aman", "prompt": "deep", "semitones": -2.5, "formants": 0.88},
+  {"voice": "maya_hindi_vasant", "semitones": -4, "formants": 0.92},
+  {"voice": "maya_hindi_vasant", "semitones": -5, "formants": 0.88},
+  {"voice": "maya_hindi_anirban", "semitones": -4.5, "formants": 0.9},
+  {"voice": "parler_hindi_rohit", "prompt": "deep", "semitones": -5, "formants": 0.9},
+  {"voice": "parler_kannada_suresh", "prompt": "deep", "semitones": -5, "formants": 0.9},
+  {"voice": "syspin_hindi_m", "semitones": -4.5, "formants": 0.9}
+ ]
+}

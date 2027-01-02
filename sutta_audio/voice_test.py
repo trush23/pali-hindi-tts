@@ -9,7 +9,7 @@ uses the clips already made for voices that were in an earlier test.
 
 voice_tests/<lang>.json lists the lines (real lines of the translation) and the candidates: a voice,
 with "prompt" ("deep" or "older", Parler only) or "convert_to" (this voice's sound on the first one's
-pronunciation). The page numbers the voices in shuffled order and plays them at one loudness and about
+pronunciation), and "semitones" and "formants" as in a cast. "pace" below 1 has every voice speak slower. The page numbers the voices in shuffled order and plays them at one loudness and about
 one pace, so neither gives a voice an edge. Clips go to cache/sutta/<lang>/voice_test/, apart from the
 clips of finished suttas. A candidate that fails is left out and reported; the others carry on.
 """
@@ -122,6 +122,11 @@ def _joined(folder, items):
     return np.concatenate(parts)
 
 
+def _label(c) -> str:
+    """The clips' folder, plus the processing if there is any: two candidates can share one folder."""
+    return c.clips + (f" {c.semitones:+g} st, formants {c.formants:g}" if c.semitones or c.formants != 1 else "")
+
+
 def _key_path(out: Path) -> Path:
     test = os.environ.get("SUTTA_VOICE_TEST")
     return out / (f"key_{test}.json" if test else "key.json")
@@ -136,17 +141,20 @@ def page(bitrate: int = 64):
     import soundfile as sf
     from pedalboard import time_stretch
 
+    from listening_test.voice_shaping import shape
+
     from .build import LEVEL_DB, OUT_DIR, SR, _ffmpeg
     from .lang import current
 
     out, spec, cast, _, lines = _prepare()
-    made = {}
+    made, tweak = {}, {}
     for c in cast:
         xs = [_joined(out / c.clips, its) for _, _, its in lines]
         if any(x is None for x in xs):
             print(f"  left out, not all clips made: {c.clips}")
         else:
-            made[c.clips] = xs
+            made[_label(c)] = xs
+            tweak[_label(c)] = c
     if not made:
         sys.exit("no clips yet")
     secs = {k: sum(len(x) for x in xs) / SR for k, xs in made.items()}
@@ -163,10 +171,13 @@ def page(bitrate: int = 64):
         for n, k in enumerate(key, spec.get("first", 1)):
             if k not in made:
                 continue
-            speed = min(max(secs[k] / usual, PACE[0]), PACE[1])
+            speed = min(max(secs[k] / usual, PACE[0]), PACE[1]) * spec.get("pace", 1.0)
             players = []
             for j, x in enumerate(made[k]):
-                x = time_stretch(x[np.newaxis, :], SR, stretch_factor=speed)[0]
+                if "formants" in k:
+                    x = shape(x, SR, speed=speed, semitones=tweak[k].semitones, formants=tweak[k].formants)
+                else:
+                    x = time_stretch(x[np.newaxis, :], SR, stretch_factor=speed)[0]
                 x = np.clip(x * 10 ** (LEVEL_DB / 20) / np.sqrt(np.mean(x**2) + 1e-12), -0.99, 0.99)
                 sf.write(f"{tmp}/a.wav", x, SR, subtype="PCM_16")
                 subprocess.run([_ffmpeg(), "-v", "error", "-y", "-i", f"{tmp}/a.wav", "-b:a", f"{bitrate}k",
