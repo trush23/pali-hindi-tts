@@ -1,0 +1,16 @@
+{
+ "title": "Hindi MN 3: two narrators",
+ "sutta": "mn3",
+ "parts": [
+  {"title": "Opening: narrator, monks and the Buddha", "from": "mn3:1.1", "to": "mn3:2.14",
+   "versions": [
+    {"label": "Narrator 13, opening", "cast": {"narrator": {"voice": "indicspeak_hindi_kavya", "convert_to": "parler_hindi_divya", "speed": 0.94}}},
+    {"label": "Narrator 19, opening", "cast": {"narrator": {"voice": "syspin_hindi_f", "speed": 0.91}}}
+   ]},
+  {"title": "Later: narrator, Sāriputta and the monks", "from": "mn3:4.1", "to": "mn3:6.4",
+   "versions": [
+    {"label": "Narrator 13, later passage", "cast": {"narrator": {"voice": "indicspeak_hindi_kavya", "convert_to": "parler_hindi_divya", "speed": 0.94}}},
+    {"label": "Narrator 19, later passage", "cast": {"narrator": {"voice": "syspin_hindi_f", "speed": 0.91}}}
+   ]}
+ ]
+}

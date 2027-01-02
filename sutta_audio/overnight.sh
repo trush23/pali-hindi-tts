@@ -7,6 +7,8 @@
 # "FINISHED" or "STOPPED EARLY"; a stop also shows a Mac notification. If the job vanishes
 # without a word (the Mac shut down, or the job was killed outright), "status" says so.
 set -o pipefail
+[ "$SUTTA_LANG" = pli ] && unset SUTTA_LANG
+ext=${SUTTA_LANG:+_$SUTTA_LANG}  # a translation (SUTTA_LANG=hi) has its own log: logs/mn2_hi.log
 cd "$(dirname "$0")/.." || exit 1
 export PATH=/opt/anaconda3/bin:/opt/homebrew/bin:$PATH
 PY=${PALI_PY:-/opt/anaconda3/envs/palitts/bin/python}
@@ -14,20 +16,20 @@ mkdir -p logs
 
 if [ "$1" = status ]; then
   sutta=${2:?usage: overnight.sh status SUTTA}
-  st=logs/$sutta.status
+  st=logs/$sutta$ext.status
   [ -f "$st" ] || { echo "$sutta: never started"; exit 1; }
   read -r state pid rest < "$st"
   if [ "$state" = running ] && ! kill -0 "$pid" 2>/dev/null; then
     echo "$sutta: STOPPED EARLY, the job is gone (the Mac shut down or it was killed); started $rest"
     exit 1
   fi
-  echo "$sutta: $state $rest"; tail -n 3 "logs/$sutta.log"
+  echo "$sutta: $state $rest"; tail -n 3 "logs/$sutta$ext.log"
   [ "$state" != stopped ]; exit
 fi
 
 sutta=${1:?usage: overnight.sh SUTTA   or   overnight.sh status SUTTA}
-log=logs/$sutta.log
-st=logs/$sutta.status
+log=logs/$sutta$ext.log
+st=logs/$sutta$ext.status
 now() { date '+%H:%M:%S'; }
 notify() { osascript -e "display notification \"$1\" with title \"Sutta audio\"" >/dev/null 2>&1; }
 job=

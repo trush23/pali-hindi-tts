@@ -18,7 +18,8 @@ Built in Python, with Jupyter notebooks for experiments. Models with open weight
 
 - **Voices:** Indic-Speak, Indic Parler-TTS and SYSPIN, chosen in blind listening tests, with OpenVoice v2 to
   give one voice's sound to another voice's pronunciation.
-- **Text:** the Pali root text from SuttaCentral's bilara-data, by segment ID. Hindi audio is not built yet.
+- **Text:** the Pali root text from SuttaCentral's bilara-data, by segment ID, and the Hindi and Gujarati
+  translations by Trush from the same place. The Gujarati voices are still to be chosen.
 
 Audio is made ahead of time, one sutta at a time, not on request: about 15 minutes of work per minute of audio on an
 M3 Pro Mac, or about 6.5 on a Colab T4 GPU.
@@ -121,6 +122,32 @@ Characters a sutta's cast does not name get their voice from two shared files:
 Speed, pitch and formants are applied after rendering, so changing them only reprocesses the
 segments (seconds). A new voice or prompt renders that speaker's segments again. Nothing else is
 redone.
+
+### Hindi and Gujarati translations
+
+The same pipeline reads the Hindi (`hi`) and Gujarati (`gu`) translations in bilara-data:
+
+```bash
+python -m sutta_audio mn2 --lang hi --plan            # who reads each segment, as the voice will read it
+python -m sutta_audio mn2 --lang hi                   # output/mn2_hi.m4b
+SUTTA_LANG=hi sutta_audio/autoresume.sh mn2           # unattended; logs/mn2_hi.log
+python -m sutta_audio.voice_test --lang hi            # blind listening page for choosing voices
+python -m sutta_audio.voice_test --lang hi --test maya   # follow-up page, Maya voices (env: palitts-maya)
+python -m sutta_audio.sample mn3 --lang hi                # short sample of a sutta with its whole cast
+```
+
+- **Text.** The newest translation is fetched from GitHub on every run; only changed lines are made again. A sutta
+  with more than five untranslated segments stops with a message (`--allow-partial` makes it anyway).
+- **Speakers** are copied from the Pali by segment ID, because the translations have too few quote marks to tell. Where
+  one segment holds both speech and narration, the translation's own quote marks say where to change voice.
+- **Reading.** Numbers become words, dashes and "…" become pauses, and two typing slips that a voice would misread are
+  repaired: the Gujarati digit ૨ typed for the letter ર, and a visarga typed for a colon. See `sutta_audio/lang.py`.
+- **Voices** are separate from the Pali cast: `casts/<lang>/_defaults.json` (by type of character),
+  `casts/<lang>/_characters.json` and, for a single sutta, `casts/<lang>/<sutta>.json`. The Hindi ones come
+  from Trush's blind ratings (`results/hindi_voices.csv`); the Gujarati ones are not chosen yet.
+- **Word check.** The `uroman` package spells the text in Latin letters for the aligner (in all three envs).
+
+Text tests: `python -m pytest tests`.
 
 ## License
 

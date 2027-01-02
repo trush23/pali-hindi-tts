@@ -1,0 +1,15 @@
+number,voice,semitones,formants,median_pitch_hz,verdict
+31,maya_hindi_vasant,-5,0.88,94,too deep and creepy
+32,syspin_hindi_m,-4.5,0.9,98,too deep and creepy
+33,maya_hindi_anirban,-4.5,0.9,94,too deep and creepy
+34,parler_kannada_suresh:deep,-5,0.9,101,too deep and creepy
+35,parler_hindi_rohit:deep,-5,0.9,97,too deep and creepy
+36,parler_hindi_aman:deep,-2.5,0.88,90,too deep and creepy
+37,maya_hindi_vasant,-4,0.92,97,too deep and creepy
+38,parler_hindi_aman:deep,-1.5,0.93,96,the only reasonable candidate
+41,maya_hindi_vasant,-2,0.95,108,4; brahmin or senior old disciples
+42,parler_hindi_rohit:deep,-2.5,0.95,113,1
+43,parler_hindi_aman:deep,-1.5,0.93,96,4; Buddha; play at about 0.8 of the page's speed
+44,parler_hindi_aman:deep,0,0.94,105,4; disciple or brahmin
+45,parler_hindi_aman:deep,-1,0.95,99,4; Buddha or disciples
+46,parler_hindi_aman:deep,-0.5,0.97,102,4; disciple

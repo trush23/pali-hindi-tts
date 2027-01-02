@@ -1,0 +1,21 @@
+number,voice,rating,would_suit,median_pitch_hz,note
+1,parler_hindi_divya,4,woman or nun,145,
+2,indicspeak_hindi_amit,4,narrator,150,
+3,indicspeak_sanskrit_aryaman,2,nobody,138,too stylized and theatrical
+4,indicspeak_hindi_amit+parler_sanskrit_aryan,4,disciple,138,
+5,indicspeak_hindi_kavya,2,nobody,215,too shrill
+6,indicspeak_sanskrit_aryaman+parler_sanskrit_aryan,3,nobody,146,too stylized and theatrical
+7,syspin_hindi_m,4,brahmin,126,
+8,parler_hindi_rani,3,woman or nun,198,
+9,parler_hindi_aman,4,disciple,114,
+10,indicspeak_hindi_amit+parler_kannada_suresh,4,monks,147,
+11,parler_hindi_rohit:deep,4,disciple,130,
+12,indicspeak_manipuri_chaoba,4,brahmin,129,
+13,indicspeak_hindi_kavya+parler_hindi_divya,4,woman or nun,145,
+14,parler_kannada_suresh:deep,4,monks,134,
+15,indicspeak_hindi_kavya+syspin_kannada_m,4,disciple,124,
+16,indicspeak_hindi_amit+syspin_kannada_m,4,brahmin,124,
+17,parler_sanskrit_aryan,2,nobody,126,too stylized
+18,parler_hindi_rohit,4,brahmin,130,
+19,syspin_hindi_f,4,woman or nun,132,
+20,parler_hindi_aman:deep,5,Buddha,104,

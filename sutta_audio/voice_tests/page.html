@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}: blind comparison</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#faf8f4, #1b1a18); --fg: light-dark(#262420, #ece8e0);
+  --line: light-dark(#d5cfc3, #45413a); --accent: light-dark(#7a4a12, #e0ae6c); }
+body { font: 1.05rem/1.55 system-ui, sans-serif; background: var(--bg); color: var(--fg); margin: 0; }
+main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 6rem; }
+h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+ol { padding-left: 1.4rem; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 1.25rem; padding: .75rem 1rem 1rem; min-width: 0; }
+legend { font-weight: 650; padding: 0 .4rem; }
+.clip { display: flex; align-items: center; gap: .75rem; margin: .35rem 0; }
+.clip span { flex: none; }
+audio { flex: 1; min-width: 0; height: 40px; }
+.row { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: .75rem; }
+.note { flex: 1 1 14rem; display: flex; gap: .5rem; align-items: center; }
+select, input, button, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: .35rem .5rem; box-sizing: border-box; }
+input { flex: 1; min-width: 0; }
+button { background: var(--accent); color: var(--bg); border-color: var(--accent); padding: .5rem 1rem; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+textarea { width: 100%; min-height: 9rem; margin-top: .75rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>{{title}}: blind comparison</h1>
+<p>Every voice reads the same three lines, at the same loudness and about the same pace. The names are hidden so
+they don't sway you. Rate from 5 (calm, clear, easy to follow) to 1, and skip any voice you rule out early.</p>
+<ol>{{lines}}</ol>
+{{cards}}
+<button id="copy" type="button">Copy my ratings</button> <span id="said" role="status"></span>
+<textarea id="out" readonly aria-label="Your ratings as text"></textarea>
+</main>
+<script>
+const key = "voice-test-{{test}}", sets = [...document.querySelectorAll("fieldset")], out = document.getElementById("out");
+const fields = f => [f.querySelector(".rate"), f.querySelector(".role"), f.querySelector(".text")];
+function text() {
+  return sets.map(f => [f.dataset.n, ...fields(f).map(e => e.value.trim())]).filter(r => r.slice(1).some(Boolean))
+    .map(([n, rate, role, note]) => `Voice ${n}: ${[rate && rate + "/5", role, note].filter(Boolean).join(", ")}`).join("\n");
+}
+function save() {
+  out.value = text();
+  try { localStorage.setItem(key, JSON.stringify(sets.map(f => fields(f).map(e => e.value)))); } catch {}
+}
+try { (JSON.parse(localStorage.getItem(key)) || []).forEach((v, i) => sets[i] && fields(sets[i]).forEach((e, j) => e.value = v[j])); } catch {}
+document.addEventListener("input", save);
+document.addEventListener("play", e => document.querySelectorAll("audio").forEach(a => a !== e.target && a.pause()), true);
+document.getElementById("copy").addEventListener("click", async () => {
+  save();
+  const said = document.getElementById("said");
+  try { await navigator.clipboard.writeText(out.value); said.textContent = "Copied. Paste it in the thread."; }
+  catch { out.select(); said.textContent = "Select the text below and copy it."; }
+});
+save();
+</script>
+</body>
+</html>

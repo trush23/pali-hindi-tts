@@ -7,9 +7,9 @@ and leveled. The result is cached in cache/sutta/clips/<sutta>/ under a hash of 
 so a segment is processed again only when its audio or its settings change.
 
 Output, in output/:
-  <sutta>_pli.m4b        AAC, 48 kbps mono, with chapter markers (plays in any player; rename
+  <sutta>_<lang>.m4b     AAC, 48 kbps mono, with chapter markers (plays in any player; rename
                          to .m4a if a player ignores .m4b)
-  <sutta>_pli.json       start and end time of every segment, its speaker, voice and text,
+  <sutta>_<lang>.json    start and end time of every segment, its speaker, voice and text,
                          and any word the check still doubts
 """
 
@@ -24,6 +24,7 @@ import tempfile
 
 from listening_test import REPO_ROOT
 
+from .lang import LANGS, PALI, current
 from .render import RAW_DIR, plan
 
 CLIPS_DIR = RAW_DIR.parent / "clips"
@@ -228,18 +229,21 @@ def build(sutta: str, keep_wav: bool = False):
     total = len(y) / SR
 
     OUT_DIR.mkdir(exist_ok=True)
-    wav = OUT_DIR / f"{sutta}_pli.wav"
+    name = f"{sutta}_{current()}"
+    wav = OUT_DIR / f"{name}.wav"
     sf.write(wav, y, SR, subtype="PCM_16")
     cast = sorted({(r["role"], r["voice"]) for r in report})
+    source = ("Pali root text: SuttaCentral bilara-data (Mahāsaṅgīti)." if current() == PALI else
+              f"{LANGS[current()].name} translation: {LANGS[current()].translator}, SuttaCentral bilara-data (CC0).")
     meta = {"title": cfg.get("title", sutta), "album": cfg.get("album", ""), "artist": "pali-hindi-tts",
-            "genre": "Audiobook", "language": "pli",
-            "comment": "Pali root text: SuttaCentral bilara-data (Mahāsaṅgīti). Voices: "
+            "genre": "Audiobook", "language": current(),
+            "comment": source + " Voices: "
                        + "; ".join(f"{r}: {v}" for r, v in cast)}
-    m4b = OUT_DIR / f"{sutta}_pli.m4b"
+    m4b = OUT_DIR / f"{name}.m4b"
     _encode(wav, m4b, chapters, total, meta)
     if not keep_wav:
         wav.unlink()
-    (OUT_DIR / f"{sutta}_pli.json").write_text(json.dumps(
+    (OUT_DIR / f"{name}.json").write_text(json.dumps(
         {"sutta": sutta, "seconds": round(total, 2), "chapters": [{"start": round(s, 3), "title": n} for s, n in chapters],
          "segments": report}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{m4b.name}: {total / 60:.1f} min, {len(report)} segments, {len(chapters)} chapters, "
@@ -247,7 +251,7 @@ def build(sutta: str, keep_wav: bool = False):
     for scid, vid, d in doubts_all:
         print(f"  still doubtful after retries: {scid} ({vid}): {d}")
     if n := sum(bool(r["short_pauses"]) for r in report):
-        print(f"  {n} segments have a short pause inside a word (not retaken; listed in {sutta}_pli.json)")
+        print(f"  {n} segments have a short pause inside a word (not retaken; listed in {name}.json)")
     return m4b
 
 

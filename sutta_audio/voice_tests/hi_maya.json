@@ -1,0 +1,13 @@
+{
+ "title": "Hindi voices, second test",
+ "first": 21,
+ "lines": ["mn2:1.2", "mn2:8.10", "mn4:2.8"],
+ "candidates": [
+  {"voice": "maya_hindi_vasant"},
+  {"voice": "maya_hindi_anirban"},
+  {"voice": "maya_hindi_malini"},
+  {"voice": "maya_hindi_vaidehi"},
+  {"voice": "parler_hindi_aman", "prompt": "deep"},
+  {"voice": "indicspeak_hindi_amit"}
+ ]
+}
