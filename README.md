@@ -29,8 +29,6 @@ M3 Pro Mac, or about 6.5 on a Colab T4 GPU.
 - `listening_test/` + `notebooks/pali_voice_listening_test.ipynb`: blind MOS test of candidate voices for Pali (see [listening_test/README.md](listening_test/README.md)).
 - `sutta_audio/`: the full-sutta pipeline, which turns a whole sutta into one audiobook file with a voice for each speaker (below).
 
-- `recorder/`: a web page for reading suttas aloud and recording them line by line (see [recorder/README.md](recorder/README.md)).
-
 ## Full-sutta audiobooks (`sutta_audio/`)
 
 ```bash
