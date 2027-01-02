@@ -1,0 +1,15 @@
+{
+ "title": "Hindi MN 3: sample with the whole cast",
+ "sutta": "mn3",
+ "parts": [
+  {"title": "Opening: narrator, monks and the Buddha", "from": "mn3:1.1", "to": "mn3:2.14",
+   "versions": [
+    {"label": "Buddha A: voice 43 at 0.80", "cast": {"buddha": {"voice": "parler_hindi_aman", "prompt": "deep", "semitones": -1.5, "formants": 0.93, "speed": 0.744}}},
+    {"label": "Buddha B: voice 43 at 0.85", "cast": {"buddha": {"voice": "parler_hindi_aman", "prompt": "deep", "semitones": -1.5, "formants": 0.93, "speed": 0.79}}},
+    {"label": "Buddha C: voice 45 at 0.80", "cast": {"buddha": {"voice": "parler_hindi_aman", "prompt": "deep", "semitones": -1, "formants": 0.95, "speed": 0.744}}},
+    {"label": "Buddha D: voice 45 at 0.85", "cast": {"buddha": {"voice": "parler_hindi_aman", "prompt": "deep", "semitones": -1, "formants": 0.95, "speed": 0.79}}}
+   ]},
+  {"title": "Later: narrator, Sāriputta and the monks", "from": "mn3:4.1", "to": "mn3:6.4",
+   "versions": [{"label": "Sāriputta's teaching", "cast": {}}]}
+ ]
+}

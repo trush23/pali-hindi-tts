@@ -133,6 +133,7 @@ python -m sutta_audio mn2 --lang hi                   # output/mn2_hi.m4b
 SUTTA_LANG=hi sutta_audio/autoresume.sh mn2           # unattended; logs/mn2_hi.log
 python -m sutta_audio.voice_test --lang hi            # blind listening page for choosing voices
 python -m sutta_audio.voice_test --lang hi --test maya   # follow-up page, Maya voices (env: palitts-maya)
+python -m sutta_audio.sample mn3 --lang hi                # short sample of a sutta with its whole cast
 ```
 
 - **Text.** The newest translation is fetched from GitHub on every run; only changed lines are made again. A sutta
