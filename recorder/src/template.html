@@ -55,17 +55,20 @@ dialog label{display:block;margin:0 0 14px}input[type=range]{width:100%;accent-c
   <h1>Sutta recorder</h1>
   <p>Read a sutta aloud one line at a time. Each line is recorded separately, so you can redo any of them and join them all at the end.</p>
   <div id="pick">
-    <label><span>Book</span><select id="book"></select></label>
-    <label id="chapL" hidden><span>Chapter</span><select id="chap"></select></label>
-    <label><span>Script</span><select id="script"></select></label>
+    <label><span>Language to read</span><select id="lang"></select></label>
+    <label id="scriptL"><span>Script</span><select id="script"></select></label>
+    <label class="wide"><span>Book</span><select id="book"></select></label>
+    <label id="chapL" class="wide" hidden><span>Chapter</span><select id="chap"></select></label>
     <label class="wide"><span>Sutta</span><select id="sutta"></select></label>
+    <label id="byL" class="wide" hidden><span>Translator</span><select id="by"></select></label>
   </div>
+  <p id="avail" class="soft" role="status"></p>
   <button id="open" class="main">Open sutta</button>
   <p id="msg" role="alert"></p>
   <section id="savedS" hidden><h2>Your recordings</h2><ul id="saved"></ul></section>
   <h2>Where your recordings are kept</h2>
   <p class="soft">Only in this browser, on this device. Nothing is uploaded. Clearing the browser's data deletes them, and Safari may delete them if you don't open this page for a week, so save the audio files when you finish a sitting.</p>
-  <p class="soft">Pali text: Mahāsaṅgīti edition, fetched from <a href="https://github.com/suttacentral/bilara-data">SuttaCentral's bilara-data</a> each time you open a sutta. MP3 files are made with <a href="https://github.com/shijinyu/lamejs">lamejs</a> (LGPL).</p>
+  <p class="soft">Pali text: Mahāsaṅgīti edition. Pali and translations are fetched from <a href="https://github.com/suttacentral/bilara-data">SuttaCentral's bilara-data</a> each time you open a sutta. Each translation belongs to the translator named beside it. MP3 files are made with <a href="https://github.com/shijinyu/lamejs">lamejs</a> (LGPL).</p>
 </main>
 
 <div id="read" hidden>

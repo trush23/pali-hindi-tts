@@ -1,7 +1,7 @@
 {
 const $ = id => document.getElementById(id);
-const BOOKS = JSON.parse($('index').textContent);
-const SOURCE = 'https://raw.githubusercontent.com/suttacentral/bilara-data/published/root/pli/ms/sutta/';
+const { books: BOOKS, translations: TR } = JSON.parse($('index').textContent);
+const SOURCE = 'https://raw.githubusercontent.com/suttacentral/bilara-data/published/';
 const store = { get: (k, d) => { try { return localStorage.getItem('rec.' + k) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('rec.' + k, v); } catch {} } };
 const fill = (sel, rows, value) => { sel.replaceChildren(...rows.map(([v, t]) => new Option(t, v))); if (rows.some(r => String(r[0]) === String(value))) sel.value = value; };
 
@@ -35,28 +35,87 @@ const putTake = async (take, pcm) => {
 const dropTakes = ids => tx(['takes', 'sound'], 'readwrite', (t, s) => { ids.forEach(i => { t.delete(i); s.delete(i); }); });
 
 // ---------- start page ----------
+// Recordings are filed under a text id: "mn4" for the Pali, "mn4/hi/trush" for a translation.
 const scripts = PaliScripts.LIST;
 let script = store.get('script', 'latn'), size = +store.get('size', innerWidth < 600 ? 26 : 34);
 fill($('script'), scripts, script); fill($('script2'), scripts, script);
-fill($('book'), BOOKS.map((b, i) => [i, `${b.code} · ${b.name}`]), store.get('book', 1));
-const book = () => BOOKS[+$('book').value];
+const LANGS = [...new Map(TR.map(t => [t.lang, t.name]))].sort((a, b) => a[1].localeCompare(b[1]));
+fill($('lang'), [['', 'Pali'], ...LANGS], store.get('lang', ''));
+const book = () => BOOKS[+$('book').value], lang = () => $('lang').value;
 const chaptered = b => b.code === 'SN' || b.code === 'AN';
+const uidOf = (b, it) => b.dir.split('/').pop() + it[0];
+const find = uid => { uid = uid.split('/')[0]; for (const b of BOOKS) { const i = b.items.findIndex(it => uidOf(b, it) === uid); if (i >= 0) return [b, i]; } return []; };
+const trOf = uid => { const [, l, by] = uid.split('/'); return l && (TR.find(t => t.lang === l && t.by === by) || { lang: l, by, name: l, who: by }); };
+const fullName = uid => { const [b, i] = find(uid), t = trOf(uid); return (b ? `${b.code} ${b.items[i][0]} · ${b.items[i][2]}` : uid) + (t ? ` · ${t.name.split(' (')[0]}, ${t.who}` : ''); };
+const pathOf = (b, it, t) => `${t ? `translation/${t.lang}/${t.by}` : 'root/pli/ms'}/sutta/${b.dir}/${it[1] ? it[1] + '/' : ''}${uidOf(b, it)}_${t ? `translation-${t.lang}-${t.by}` : 'root-pli-ms'}.json`;
+const inRuns = (runs, i) => { for (let k = 0; k < (runs?.length || 0); k += 2) if (i >= runs[k] && i <= runs[k + 1]) return true; return false; };
+// Which suttas of a book the chosen language had when this page was made.
+const listed = (b, l = lang()) => { const n = BOOKS.indexOf(b), ts = TR.filter(t => t.lang === l); return b.items.map((_, i) => !l || ts.some(t => inRuns(t.has[n], i))); };
+const option = ([v, t]) => new Option(t, v);
+
 const showSuttas = want => {
-  const b = book(), c = $('chap').value;
-  fill($('sutta'), b.items.map((it, i) => [i, it]).filter(([, it]) => !chaptered(b) || it[1] === c)
-    .map(([i, it]) => [i, `${b.code} ${it[0]}${it[2] ? ' · ' + it[2] : ''}`]), want);
+  const b = book(), c = $('chap').value, has = listed(b), l = $('lang').selectedOptions[0].text;
+  const rows = b.items.map((it, i) => [i, `${b.code} ${it[0]}${it[2] ? ' · ' + it[2] : ''}`]).filter(([i]) => !chaptered(b) || b.items[i][1] === c);
+  const yes = rows.filter(r => has[r[0]]), no = rows.filter(r => !has[r[0]]), box = (label, rs) => { const g = document.createElement('optgroup'); g.label = label; g.append(...rs.map(option)); return g; };
+  $('sutta').replaceChildren(...(lang() ? [[`In ${l}`, yes], ['No translation known to this page', no]].filter(x => x[1].length).map(x => box(...x)) : rows.map(option)));
+  const pick = rows.some(r => r[0] === +want) && want !== undefined ? want : (yes[0] || rows[0])[0];
+  $('sutta').value = pick; showBy();
 };
+const share = (has, idx) => lang() ? ` (${idx.filter(i => has[i]).length} of ${idx.length})` : '';
 const showBook = want => {
-  const b = book(), on = chaptered(b); $('chapL').hidden = !on;
+  const b = book(), on = chaptered(b), has = listed(b); $('chapL').hidden = !on;
   if (on) {
-    const dirs = [...new Set(b.items.map(i => i[1]))];
-    fill($('chap'), dirs.map(d => [d, d.replace(/^([a-z]+)/, b.code + ' ')]), b.items[want]?.[1]);
+    const old = $('chap').value, dirs = new Map(); b.items.forEach((it, i) => dirs.set(it[1], [...(dirs.get(it[1]) || []), i]));
+    const first = b.items[has.indexOf(true)]?.[1];
+    fill($('chap'), [...dirs].map(([d, idx]) => [d, d.replace(/^([a-z]+)/, b.code + ' ') + share(has, idx)]), b.items[want]?.[1] ?? (dirs.has(old) ? old : first));
   }
   showSuttas(want);
 };
-$('book').onchange = () => showBook(); $('chap').onchange = () => showSuttas();
-const uidOf = (b, it) => b.dir.split('/').pop() + it[0];
-const find = uid => { for (const b of BOOKS) { const i = b.items.findIndex(it => uidOf(b, it) === uid); if (i >= 0) return [b, i]; } return []; };
+const showLang = (bookWant, want) => {
+  $('scriptL').hidden = !!lang();
+  fill($('book'), BOOKS.map((b, i) => [i, `${b.code} · ${b.name}${share(listed(b), b.items.map((_, k) => k))}`]), bookWant);
+  showBook(want);
+};
+
+// Translators of the chosen sutta. The list built into the page shows at once; GitHub is then asked for the current state,
+// so newer files by a translator already active in this book appear too, and each one shows how many lines it covers.
+const letters = s => /\p{L}/u.test(s);
+const clean = s => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '\u00a0').replace(/(?<=[\u0a81-\u0ae5])\u0ae8|\u0ae8(?=[\u0a81-\u0ae5])/g, '\u0ab0').trim();   // the digit ૨ typed for the letter ર
+const count = text => Object.values(text).filter(s => letters(clean(s))).length;
+const peeked = new Map();
+const peek = path => {
+  if (!peeked.has(path)) peeked.set(path, fetch(SOURCE + path, { signal: AbortSignal.timeout(20000) })
+    .then(async r => { if (r.status === 404) return 0; if (!r.ok) throw new Error(r.status); return count(await r.json()); })
+    .catch(() => { peeked.delete(path); return null; }));                 // null: could not be checked
+  return peeked.get(path);
+};
+let asked = 0, timer = 0;
+function showBy(wanted = store.get('by.' + lang())) {
+  const me = ++asked, l = lang(), b = book(), i = +$('sutta').value, it = b.items[i], n = BOOKS.indexOf(b);
+  clearTimeout(timer); $('byL').hidden = !l; $('avail').textContent = ''; $('open').disabled = opening;
+  if (!l) return;
+  const known = TR.filter(t => t.lang === l && inRuns(t.has[n], i)), maybe = TR.filter(t => t.lang === l && !known.includes(t) && (t.has[n] || TR.filter(x => x.lang === l).length < 3));
+  const draw = (ts, note) => { const keep = $('by').value && !$('byL').hidden && ts.some(t => t.by === $('by').value) && $('by').dataset.for === `${l}/${n}/${i}` ? $('by').value : wanted; fill($('by'), ts.map(t => [t.by, t.who + (note?.get(t) || '')]), keep); $('by').dataset.for = `${l}/${n}/${i}`; $('open').disabled = opening || !ts.length; };
+  draw(known); $('avail').textContent = 'Checking what is translated…';
+  timer = setTimeout(async () => {
+    const ts = [...known, ...maybe], [total, ...got] = await Promise.all([null, ...ts].map(t => peek(pathOf(b, it, t))));
+    if (me !== asked) return;
+    const note = new Map(); ts.forEach((t, k) => { if (got[k] && total) note.set(t, ` · ${got[k]} of ${total} lines`); });
+    const live = ts.filter((t, k) => got[k] || (got[k] === null && known.includes(t)));
+    draw(live, note);
+    const name = $('lang').selectedOptions[0].text.split(' (')[0], other = TR.filter(t => inRuns(t.has[n], i) && t.lang !== l).map(t => t.name.split(' (')[0]);
+    $('avail').textContent = got.includes(null) && !live.length ? 'Could not check for translations. Check the internet connection.'
+      : live.length ? (got.includes(null) ? 'The line counts could not be checked.' : '')
+      : `${b.code} ${it[0]} has no ${name} translation on SuttaCentral's GitHub.` + (other.length ? ` It has: ${[...new Set(other)].join(', ')}.` : '');
+  }, 300);
+}
+$('lang').onchange = () => {
+  store.set('lang', lang());
+  if (listed(book()).includes(true)) showLang($('book').value, $('sutta').value);
+  else showLang(BOOKS.findIndex(b => listed(b).includes(true)));       // nothing in this book: go to one that has some
+};
+$('book').onchange = () => showBook(); $('chap').onchange = () => showSuttas(); $('sutta').onchange = () => showBy();
+$('by').onchange = () => store.set('by.' + lang(), $('by').value);
 
 async function showSaved() {
   let all = [];
@@ -64,12 +123,12 @@ async function showSaved() {
   const by = {}; all.forEach(t => (by[t.uid] ||= []).push(t));
   $('savedS').hidden = !all.length;
   $('saved').replaceChildren(...Object.entries(by).sort((a, b) => b[1].at(-1).made - a[1].at(-1).made).map(([uid, ts]) => {
-    const [b, i] = find(uid), li = document.createElement('li'), name = b ? `${b.code} ${b.items[i][0]} · ${b.items[i][2]}` : uid;
+    const [b, i] = find(uid), li = document.createElement('li'), name = fullName(uid);
     const info = document.createElement('div'), sub = document.createElement('small'), row = document.createElement('div');
     info.textContent = name; sub.textContent = `${new Set(ts.map(t => t.seg)).size} of ${ts.at(-1).of} lines recorded`; info.append(sub);
     const go = document.createElement('button'), del = document.createElement('button');
     go.textContent = 'Continue'; go.ariaLabel = 'Continue ' + name; del.textContent = 'Delete'; del.ariaLabel = 'Delete ' + name; row.className = 'row';
-    go.onclick = () => open(b, i);
+    go.onclick = () => open(b, i, trOf(uid));
     del.onclick = () => confirmThen(`Delete all ${ts.length} recordings of ${name}? This can't be undone.`, async () => { await dropTakes(ts.map(t => t.id)); showSaved(); });
     row.append(go, del); li.append(info, row); return li;
   }));
@@ -81,35 +140,37 @@ document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => b.clo
 
 // ---------- opening a sutta ----------
 let cur = null;      // {uid, name, segs: [{id, text, takes: [], pick}]}
-let at = 0;
-async function open(b, i) {
+let at = 0, opening = false;
+async function open(b, i, tr) {
   if (!b) { $('msg').textContent = 'This sutta is no longer in the list.'; return; }
-  const it = b.items[i], uid = uidOf(b, it);
-  $('msg').textContent = ''; $('open').disabled = true; $('open').textContent = 'Fetching the text…';
+  const it = b.items[i], uid = uidOf(b, it) + (tr ? `/${tr.lang}/${tr.by}` : '');
+  $('msg').textContent = ''; opening = true; $('open').disabled = true; $('open').textContent = 'Fetching the text…';
   try {
     let text, old = false;
     try {
-      const r = await fetch(`${SOURCE}${b.dir}/${it[1] ? it[1] + '/' : ''}${uid}_root-pli-ms.json`, { cache: 'no-cache', signal: AbortSignal.timeout(20000) });
-      if (!r.ok) throw new Error(r.status === 404 ? 'SuttaCentral has moved or renamed this text.' : `GitHub answered ${r.status}.`);
+      const r = await fetch(SOURCE + pathOf(b, it, tr), { cache: 'no-cache', signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw new Error(r.status === 404 ? `SuttaCentral no longer has this ${tr ? 'translation' : 'text'} at its old address.` : `GitHub answered ${r.status}.`);
       text = await r.json(); tx(['texts'], 'readwrite', t => t.put(text, uid)).catch(() => {});
     } catch (e) {
       text = await tx(['texts'], 'readonly', t => t.get(uid)).catch(() => null); old = true;
       if (!text) throw new Error(/Sutta|GitHub/.test(e.message) ? e.message : 'The text could not be fetched. Check the internet connection and try again.');
     }
-    const segs = Object.entries(text).map(([id, s]) => ({ id, text: s.replace(/<[^>]+>/g, '').trim(), takes: [] })).filter(s => /\p{L}/u.test(s.text));
+    const segs = Object.entries(text).map(([id, s]) => ({ id, text: clean(s), takes: [] })).filter(s => letters(s.text));
+    if (!segs.length) throw new Error('GitHub has a file for this translation, but it is still empty.');
     const byId = new Map(segs.map(s => [s.id, s]));
     const takes = await tx(['takes'], 'readonly', t => t.index('uid').getAll(uid)).catch(() => []);
     takes.forEach(t => byId.get(t.seg)?.takes.push(t));
-    cur = { uid, name: `${b.code} ${it[0]} · ${it[2]}`, segs };
+    cur = { uid, tr, name: fullName(uid), file: uid.replace('/', '_').replace('/', '-'), segs };
     store.set('book', BOOKS.indexOf(b)); store.set('sutta', i);
+    const code = tr ? { jpn: 'ja' }[tr.lang] || tr.lang : 'pi'; ['prev', 'now', 'next', 'lines'].forEach(x => { $(x).lang = code; }); $('script2').hidden = !!tr;
     const mark = segs.findIndex(s => s.id === store.get('at.' + uid));
     at = mark >= 0 ? mark : 0;
     $('home').hidden = true; $('read').hidden = false; $('name').textContent = cur.name; document.title = cur.name;
     note = old ? 'Offline: showing the copy from your last visit.' : ''; draw(); $('now').focus();
   } catch (e) { $('msg').textContent = e.message; }
-  $('open').disabled = false; $('open').textContent = 'Open sutta';
+  opening = false; $('open').disabled = !!lang() && !$('by').value; $('open').textContent = 'Open sutta';
 }
-$('open').onclick = () => { if ($('sutta').value !== '') open(book(), +$('sutta').value); };
+$('open').onclick = () => { if ($('sutta').value === '') return; const t = TR.find(x => x.lang === lang() && x.by === $('by').value); if (!lang() || t) open(book(), +$('sutta').value, t); };
 $('back').onclick = async () => {
   if (recording) await stop(); halt(); micOff();
   $('read').hidden = true; $('home').hidden = false; document.title = 'Sutta recorder'; cur = null; showSaved();
@@ -118,7 +179,7 @@ $('back').onclick = async () => {
 // ---------- reading view ----------
 let note = '';
 const picked = s => s.takes.find(t => t.pick) || s.takes.at(-1);
-const show = s => s ? PaliScripts.convert(s.text, script) : '';
+const show = s => !s ? '' : cur.tr ? s.text : PaliScripts.convert(s.text, script);
 const num = s => s.id.replace(':', ' : ');
 function draw() {
   if (!cur) return;
@@ -303,10 +364,10 @@ async function build(zipped) {
       const fade = Math.min(Math.round(t.rate * 0.008), pcm.length >> 1); for (let k = 0; k < fade; k++) { pcm[k] *= k / fade; pcm[pcm.length - 1 - k] *= k / fade; }
       await add(await resample(pcm, t.rate, rate));
       if (zipped) {
-        files.push({ name: `${segs[i].id.replace(':', '_')}.${ext}`, data: new Uint8Array(await (await finish()).arrayBuffer()) }); if (mp3) await enc.begin();
+        files.push({ name: `${segs[i].id.replace(':', '_')}${cur.tr ? `_${cur.tr.lang}-${cur.tr.by}` : ''}.${ext}`, data: new Uint8Array(await (await finish()).arrayBuffer()) }); if (mp3) await enc.begin();
       } else if (i + 1 < segs.length) await add(new Int16Array(Math.round(rate * gap * (group(segs[i].id) === group(segs[i + 1].id) ? 1 : 2))));
     }
-    return zipped ? [SuttaAudio.zip(files), `${cur.uid}_lines_${ext}.zip`] : [await finish(), `${cur.uid}.${ext}`];
+    return zipped ? [SuttaAudio.zip(files), `${cur.file}_lines_${ext}.zip`] : [await finish(), `${cur.file}.${ext}`];
   } finally { enc?.close(); }
 }
 const exportAs = zipped => async () => {
@@ -320,5 +381,5 @@ const exportAs = zipped => async () => {
 };
 $('one').onclick = exportAs(false); $('zip').onclick = exportAs(true);
 
-showBook(store.get('sutta', 0)); showSaved();
+showLang(store.get('book', 1), store.get('sutta', 0)); showSaved();
 }

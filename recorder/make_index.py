@@ -1,4 +1,4 @@
-"""Write src/index.json, the list of suttas the menus show, from a bilara-data checkout.
+"""Write src/index.json, the list of suttas and translations the menus show, from a bilara-data checkout.
 
     git clone --depth 1 --branch published https://github.com/suttacentral/bilara-data
     python make_index.py path/to/bilara-data
@@ -6,6 +6,7 @@
 Only file names and titles are kept. The text itself is fetched from GitHub when a sutta is opened.
 """
 import json, re, sys
+from itertools import groupby
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) / "root/pli/ms/sutta"
@@ -38,6 +39,31 @@ for folder, code, name in BOOKS:
         items.append([uid[len(folder.split("/")[-1]):], str(f.parent.relative_to(ROOT / folder)).replace(".", ""), title(f)])
     books.append({"code": code, "name": name, "dir": folder, "items": items})
     print(code, len(items), items[0], items[-1])
+
+# Languages: bilara-data's own name for each, plus the English one. Code "jpn" is not a standard web code, so the page maps it.
+ENGLISH = {"cs": "Czech", "de": "German", "en": "English", "es": "Spanish", "et": "Estonian", "fi": "Finnish", "fr": "French",
+           "gsw": "Swiss German", "gu": "Gujarati", "hi": "Hindi", "it": "Italian", "jpn": "Japanese", "ka": "Georgian",
+           "lt": "Lithuanian", "my": "Burmese", "pl": "Polish", "pt": "Portuguese", "ru": "Russian", "sr": "Serbian",
+           "ta": "Tamil", "th": "Thai", "tr": "Turkish", "vi": "Vietnamese"}
+DATA = Path(sys.argv[1])
+native, authors = (json.loads((DATA / n).read_text(encoding="utf-8")) for n in ("_language.json", "_author.json"))
+translations = []
+for who in sorted((DATA / "translation").glob("*/*")):
+    lang, author = who.parts[-2:]
+    has = {}
+    for n, b in enumerate(books):
+        code = b["dir"].split("/")[-1]
+        got = [i for i, it in enumerate(b["items"])
+               if (who / "sutta" / b["dir"] / it[1] / f"{code}{it[0]}_translation-{lang}-{author}.json").exists()]
+        if got:   # as runs: [first, last, first, last, ...]
+            runs = [[x for _, x in g] for _, g in groupby(enumerate(got), lambda p: p[1] - p[0])]
+            has[n] = [x for run in runs for x in (run[0], run[-1])]
+    if has:
+        eng = ENGLISH.get(lang, lang)
+        nat = (native.get(lang) or {}).get("name", "").replace("\u0301", "")
+        translations.append({"lang": lang, "name": eng if nat in (eng, "") else f"{eng} ({nat})", "by": author,
+                             "who": (authors.get(author) or {}).get("name") or author, "has": has})
+        print(lang, author, {books[n]["code"]: sum(r[i + 1] - r[i] + 1 for i in range(0, len(r), 2)) for n, r in has.items()})
 out = Path(__file__).parent / "src/index.json"
-out.write_text(json.dumps(books, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+out.write_text(json.dumps({"books": books, "translations": translations}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 print(out, out.stat().st_size)
